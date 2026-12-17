@@ -26,6 +26,11 @@ export interface InteriorNav {
   frontDoor: Vector3;
   /** floor index and room name at a feet position, or null outside the rooms */
   room(p: Vector3): { floor: number; name: string } | null;
+  /**
+   * the floor hotspot to go to for a click at `p` (feet height `p.y` picks the floor): the nearest
+   * spot of the room it falls in, or null outside the rooms / before the interior is built
+   */
+  spotFor(p: Vector3): { feet: Vector3; look: Vector3 } | null;
   /** walking waypoints (feet positions) from `from` to `to`, through doors and stairs */
   route(from: Vector3, to: Vector3): Vector3[];
   /** standing pose for a named spot */

@@ -100,6 +100,8 @@ export const rigEvents = {
   walkTo: (_p: Vector3) => {},
   /** walk the door-to-door route to a hotspot of the visited villa, then face `look` (world) */
   goTo: (_p: Vector3, _look: Vector3) => {},
+  /** a click on a villa's house from outside: walk in through its main door to the ground floor */
+  enterHouse: (_v: VillaRecord) => {},
 };
 
 /** within this distance (m) of a villa's front door, its interior opens up to the walker */
@@ -486,8 +488,19 @@ export function CameraRig() {
       const r = rig.current;
       if (r.mode !== 'walk') return;
       const w = r.walk;
-      // inside the rooms, the floor hotspots are the way to move (no walking into corners / furniture)
-      if (r.nav && r.nav.contains(p.x, p.z) && r.nav.indoors(p)) {
+      // inside the rooms, the floor hotspots are the way to move (no walking into corners / furniture):
+      // a click on a room's floor goes to its nearest hotspot. The click lands on the ground plane, so
+      // find where the view ray crosses the walker's own floor first.
+      const c = camera.position;
+      const h = w.pos.y;
+      const k = c.y - p.y > 0.05 ? MathUtils.clamp((c.y - h) / (c.y - p.y), 0, 1) : 1;
+      const q = new Vector3(c.x + (p.x - c.x) * k, h, c.z + (p.z - c.z) * k);
+      if (r.nav && r.nav.contains(q.x, q.z) && r.nav.indoors(q)) {
+        const spot = r.nav.spotFor(q);
+        if (spot) {
+          rigEvents.goTo(spot.feet, spot.look);
+          return;
+        }
         if (performance.now() - r.lastSpotHint > 6000) {
           r.lastSpotHint = performance.now();
           useTourStore.getState().showToast('Click a circle on the floor to move inside the house');
@@ -505,6 +518,19 @@ export function CameraRig() {
         const to = new Vector3(tx, w.pos.y, tz);
         w.glide = { from: w.pos.clone(), to, t: 0, dur: MathUtils.clamp(w.pos.distanceTo(to) * 0.11, 0.38, 1.2) };
       }
+    };
+    rigEvents.enterHouse = (v: VillaRecord) => {
+      const r = rig.current;
+      if (r.mode !== 'walk') return;
+      const nav = getInteriorNav(v);
+      if (!nav) return;
+      const st = useTourStore.getState();
+      if (st.walkVilla !== v.villaNumber) st.setWalkVilla(v.villaNumber);
+      r.nav = nav;
+      // the ground-floor spot inside the main door, looking into the living room
+      const g = nav.pose('g');
+      const feetY = nav.groundY(g.eye[0], g.eye[2], g.eye[1] - 1.6);
+      rigEvents.goTo(new Vector3(g.eye[0], feetY, g.eye[2]), new Vector3(g.look[0], feetY, g.look[2]));
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [walls, data]);

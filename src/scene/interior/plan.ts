@@ -104,6 +104,8 @@ export interface Plan {
     hall: Rect;
     balcony: Rect;
     terrace: Rect;
+    /** front-left part of the roof terrace, in front of the stair headroom */
+    roof: Rect;
     living: Rect | null;
     doorX: number;
     zf: number;
@@ -163,8 +165,10 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   const yF = 3.8;
   const yS = 7.1;
   const yR = 10.4;
-  const levels = [yG, yF + 0.08, yS + 0.06];
-  const ceilings = [yF - 0.25, yS - 0.22, yR - 0.05];
+  /** roof terrace deck (on the roof slab, top at yR + 0.32) and the stair headroom's ceiling */
+  const yDeck = yR + 0.35;
+  const levels = [yG, yF + 0.08, yS + 0.06, yDeck];
+  const ceilings = [yF - 0.25, yS - 0.22, yR - 0.05, yDeck + 2.4];
 
   // ---- layout lines
   const a = sx0;
@@ -179,7 +183,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   const zh1 = zh0 + (big ? 1.25 : 1.1);
   const fw = 1.5;
   const landing = 1.0;
-  const mids = [(levels[0] + levels[1]) / 2, (levels[1] + levels[2]) / 2];
+  const mids = [(levels[0] + levels[1]) / 2, (levels[1] + levels[2]) / 2, (levels[2] + levels[3]) / 2];
   const S: Rect = { x0: a, z0: zR, x1: a + sw, z1: zh0 };
 
   const rooms: Room[] = [];
@@ -497,11 +501,27 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   const bed4 = fbS.find((r) => r.kind === 'bed');
   if (bed4) link(bed4, terrace, 'slide', 1.5);
 
+  // ============================================================= ROOF TERRACE
+  // the stair rises on into a headroom on the roof; the terrace is the roof slab inside its
+  // parapets (front-left in front of the headroom, beside it, and over the hall), see villaArchetype
+  const S3 = add('Staircase', 3, [S], 'z1', { kind: 'stair', label: false });
+  const roof = add(
+    'Roof Terrace',
+    3,
+    [
+      { x0: a - 0.15, z0: zh0, x1: b1 - 0.05, z1: zf - 0.4 },
+      { x0: a + sw + 0.15, z0: zr + 0.2, x1: b1 - 0.05, z1: zh0 },
+      { x0: b1 - 0.05, z0: zr + 0.45, x1: c - 0.15, z1: hallFront - 0.15 },
+    ],
+    'z0',
+    { kind: 'out' },
+  );
+  link(S3, roof, 'door', 0.9, a + sw / 4);
+
   // ============================================================= stairs + guards
   const xm = a + sw / 2;
-  walls.push({ x0: xm, z0: zR + landing, x1: xm, z1: zh0, y0: levels[0], y1: ceilings[2] }); // central wall
+  walls.push({ x0: xm, z0: zR + landing, x1: xm, z1: zh0, y0: levels[0], y1: ceilings[3] }); // central wall
   walls.push({ x0: a, z0: zh0, x1: xm, z1: zh0, y0: levels[0], y1: levels[1] - 0.3 }); // closet under the upper flight
-  walls.push({ x0: xm, z0: zh0, x1: a + sw, z1: zh0, y0: levels[2], y1: levels[2] + 1.1 }); // top-floor guard
   // stair links between passages (up the right half, across the landing, down... the left half)
   const xr = a + (3 * sw) / 4;
   const xl = a + sw / 4;
@@ -520,6 +540,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
     }) && k;
   flight(0, H0, H1);
   flight(1, H1, H2);
+  flight(2, H2, roof);
 
   // ============================================================= exterior windows (from the shell)
   const gw0 = sx0 + 0.6;
@@ -563,6 +584,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
       hall: hall.rects[0],
       balcony: balcony.rects[0],
       terrace: terrace.rects[0],
+      roof: roof.rects[0],
       living: centre(fbG[0]?.rects[0] ?? null as unknown as Rect) ?? null,
       doorX,
       zf,

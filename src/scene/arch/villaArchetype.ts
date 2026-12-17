@@ -179,21 +179,96 @@ export function buildVillaArchetype(cls: SizeClass, opts: { stairHole?: [number,
   o.boxMinMax(ffL1, yS + 0.06, zr + 0.3, sx1 - 0.35, yR - 0.05, hallFront, { tile: T.STUCCO, skip: ['ny', 'py', 'pz'] });
   g.quadZ(ffL1 + 0.15, sx1 - 0.5, yS + 0.06, yR - 0.35, hallFront, { color: GLASS_WARM, glow: 1.3 });
   g.quadX(zr + 1.2, zr + 2.8, yS + 0.8, yR - 0.7, sx0 - 0.02, { color: GLASS, glow: 0.8 }, -1);
-  // SF roof slab with teak soffit overhang
-  o.boxMinMax(sx0 - 0.3, yR - 0.05, zr + 0.05, ffL1 + 0.5, yR + 0.32, zf - 0.25, { tile: T.STUCCO, tiles: { ny: T.TEAK, py: T.CONCRETE } });
-  o.boxMinMax(ffL1, yR - 0.05, zr + 0.3, sx1 - 0.35, yR + 0.32, hallFront, { tile: T.STUCCO, tiles: { py: T.CONCRETE } });
+  // SF roof slab with teak soffit overhang (the visited villa's has the stair opening)
+  const rt = roofTerraceLayout(cls);
+  const roofSlab = (x0: number, z0: number, x1: number, z1: number, o2: Parameters<GeoBuilder['boxMinMax']>[6]) => {
+    const h = opts.stairHole;
+    const y0 = yR - 0.05;
+    const y1 = yR + 0.32;
+    if (!h || h[0] >= x1 || h[2] <= x0 || h[1] >= z1 || h[3] <= z0) return o.boxMinMax(x0, y0, z0, x1, y1, z1, o2);
+    const [hx0, hz0, hx1, hz1] = h;
+    if (hz0 > z0) o.boxMinMax(x0, y0, z0, x1, y1, hz0, o2);
+    o.boxMinMax(x0, y0, hz1, x1, y1, z1, o2);
+    if (hx0 > x0) o.boxMinMax(x0, y0, hz0, hx0, y1, hz1, o2);
+    o.boxMinMax(hx1, y0, hz0, x1, y1, hz1, o2);
+  };
+  roofSlab(sx0 - 0.3, zr + 0.05, ffL1 + 0.5, zf - 0.25, { tile: T.STUCCO, tiles: { ny: T.TEAK, py: T.PAVER } });
+  roofSlab(ffL1, zr + 0.3, sx1 - 0.35, hallFront, { tile: T.STUCCO, tiles: { py: T.PAVER } });
   g.boxMinMax(sx0 + 0.3, yR - 0.09, zf - 0.55, ffL1 - 0.2, yR - 0.05, zf - 0.35, { color: LIGHT_FIXTURE, glow: 3 });
   // rear terrace parapets
   o.boxMinMax(sx0, yS + 0.06, zr, sx1, yS + 1.0, zr + 0.25, { tile: T.STUCCO });
 
-  // ------------------------------------------------------------------ roof: stair headroom + water tank
-  o.boxMinMax(sx0 + 0.4, yR + 0.32, zr + 0.6, sx0 + 3.2, yR + 2.7, zr + 4.3, {
-    tile: T.STUCCO,
-    tiles: { pz: T.STONE_BEIGE, nx: T.STONE_BEIGE, py: T.CONCRETE },
-  });
-  o.boxMinMax(sx0 + 3.6, yR + 0.32, zr + 0.8, sx0 + 5.0, yR + 1.5, zr + 2.2, { tile: T.PLAIN, color: '#6B7075' });
-  // roof parapet coping
-  o.boxMinMax(sx0 - 0.3, yR + 0.32, zf - 0.55, ffL1 + 0.5, yR + 0.62, zf - 0.25, { tile: T.STUCCO });
+  // ------------------------------------------------------------------ roof terrace
+  const yD = yR + 0.32; // deck (paver finish on the slab)
+  const yP = yD + 1.05; // parapet / railing top
+  const coping = { tile: T.STONE_GREY };
+  /** solid stucco parapet with a stone coping */
+  const parapet = (x0: number, z0: number, x1: number, z1: number) => {
+    o.boxMinMax(x0, yD, z0, x1, yP - 0.05, z1, { tile: T.STUCCO });
+    o.boxMinMax(x0 - 0.03, yP - 0.05, z0 - 0.03, x1 + 0.03, yP, z1 + 0.03, coping);
+  };
+  /** front edge: stucco upstand + frameless glass + slim teak handrail */
+  const glassRail = (x0: number, x1: number, z0: number, z1: number) => {
+    o.boxMinMax(x0, yD, z0, x1, yD + 0.15, z1, { tile: T.STUCCO });
+    const zm = (z0 + z1) / 2;
+    r.quadZ(x0 + 0.02, x1 - 0.02, yD + 0.15, yP - 0.06, zm, {});
+    o.boxMinMax(x0, yP - 0.06, zm - 0.04, x1, yP, zm + 0.04, { tile: T.TEAK });
+  };
+  const L = rt.left;
+  const R = rt.hall;
+  parapet(L.x0, L.z0, L.x0 + 0.15, L.z1 - 0.15); // left side
+  parapet(L.x0, L.z0, L.x1, L.z0 + 0.15); // rear (left block)
+  parapet(L.x1 - 0.15, L.z0, L.x1, R.z0 + 0.15); // rear step to the hall roof
+  parapet(L.x1, R.z0, R.x1, R.z0 + 0.15); // rear (hall roof)
+  parapet(R.x1 - 0.15, R.z0, R.x1, R.z1); // right side
+  parapet(rt.edgeX - 0.15, R.z1 - 0.15, rt.edgeX, L.z1 - 0.15); // over the verandah
+  glassRail(L.x0, rt.edgeX, L.z1 - 0.15, L.z1); // front
+  glassRail(rt.edgeX, R.x1 - 0.15, R.z1 - 0.15, R.z1); // looking down onto the verandah
+  // stair headroom: a walled box round the staircase with a door onto the terrace
+  {
+    const H = rt.headroom;
+    const yT = yD + 2.45;
+    const wall = { tile: T.STUCCO, tiles: { pz: T.STONE_BEIGE, nx: T.STONE_BEIGE } };
+    o.boxMinMax(H.x0, yD, H.z0, H.x0 + 0.15, yT, H.z1, wall);
+    o.boxMinMax(H.x1 - 0.15, yD, H.z0, H.x1, yT, H.z1, wall);
+    o.boxMinMax(H.x0 + 0.15, yD, H.z0, H.x1 - 0.15, yT, H.z0 + 0.15, wall);
+    const d = rt.door;
+    o.boxMinMax(H.x0 + 0.15, yD, H.z1 - 0.15, d.x0, yT, H.z1, wall);
+    o.boxMinMax(d.x1, yD, H.z1 - 0.15, H.x1 - 0.15, yT, H.z1, wall);
+    o.boxMinMax(d.x0, yD + 2.15, H.z1 - 0.15, d.x1, yT, H.z1, wall);
+    // flat roof with a thin teak fascia and a light over the door
+    o.boxMinMax(H.x0 - 0.1, yT, H.z0 - 0.1, H.x1 + 0.1, yT + 0.18, H.z1 + 0.25, { tile: T.STUCCO, tiles: { pz: T.TEAK, ny: T.TEAK } });
+    g.boxMinMax(d.x0 + 0.3, yT - 0.05, H.z1 + 0.05, d.x1 - 0.3, yT, H.z1 + 0.2, { color: LIGHT_FIXTURE, glow: 4 });
+    // teak door leaf (closed; the visited villa swaps it for an open one)
+    o.boxMinMax(d.x0, yD, H.z1 - 0.06, d.x1, yD + 2.13, H.z1, { tile: T.TEAK });
+  }
+  // water tank on its plinth
+  o.boxMinMax(rt.tank.x0, yD, rt.tank.z0, rt.tank.x1, yD + 1.2, rt.tank.z1, { tile: T.PLAIN, color: '#6B7075' });
+  // teak pergola over the hall roof, on charcoal posts
+  {
+    const P = rt.pergola;
+    const yB = yD + 2.45;
+    for (const [x, z] of [
+      [P.x0, P.z0],
+      [P.x1, P.z0],
+      [P.x0, P.z1],
+      [P.x1, P.z1],
+    ])
+      o.boxMinMax(x - 0.06, yD, z - 0.06, x + 0.06, yB, z + 0.06, { tile: T.CHARCOAL });
+    for (const z of [P.z0, P.z1]) o.boxMinMax(P.x0 - 0.2, yB, z - 0.05, P.x1 + 0.2, yB + 0.16, z + 0.05, { tile: T.TEAK });
+    const n = Math.max(4, Math.round((P.x1 - P.x0) / 0.45));
+    for (let i = 0; i <= n; i++) {
+      const x = P.x0 + ((P.x1 - P.x0) * i) / n;
+      o.boxMinMax(x - 0.03, yB + 0.16, P.z0 - 0.25, x + 0.03, yB + 0.26, P.z1 + 0.25, { tile: T.TEAK });
+    }
+    // timber deck under it
+    o.boxMinMax(P.x0 - 0.3, yD, P.z0 - 0.3, P.x1 + 0.3, yD + 0.025, P.z1 + 0.3, { tile: T.DECK, skip: ['ny'] });
+  }
+  // planters with hedges along the parapets
+  for (const b of rt.planters) {
+    o.boxMinMax(b.x0, yD, b.z0, b.x1, yD + 0.45, b.z1, { tile: T.STONE_GREY });
+    o.sphere((b.x0 + b.x1) / 2, yD + 0.45, (b.z0 + b.z1) / 2, (b.x1 - b.x0) / 2, 0.35, (b.z1 - b.z0) / 2, 7, 4, { tile: T.HEDGE, hemi: true });
+  }
 
   // ------------------------------------------------------------------ 300 class: stone pier
   if (cls === 300) {
@@ -203,5 +278,51 @@ export function buildVillaArchetype(cls: SizeClass, opts: { stairHole?: [number,
   const opaque = o.toGeometry({ tile: true, color: true });
   const lit = g.toGeometry({ glow: true, color: true });
   const rail = r.toGeometry({ color: false });
-  return { opaque, lit, rail, W, D, height: yR + 2.7 };
+  return { opaque, lit, rail, W, D, height: yR + 0.32 + 2.63 };
+}
+
+type Rect2 = { x0: number; z0: number; x1: number; z1: number };
+
+/**
+ * Roof terrace layout of an archetype (villa-local): the two roof slabs, the stair headroom round
+ * the staircase (the same stair rect as interior/plan.ts) with its door, the water tank, pergola and
+ * planters. Shared by the shell (drawn on every villa) and the visited villa's interior (walking
+ * collisions, furniture, hotspots).
+ */
+export function roofTerraceLayout(cls: SizeClass) {
+  const { W, D } = ARCHETYPE_DIMS[cls];
+  const big = cls !== 200;
+  const sx0 = -W / 2 + 0.75;
+  const sx1 = W / 2 - 0.75;
+  const zf = D / 2 - (big ? 5.1 : 4.6);
+  const zr = -D / 2 + 1.5;
+  const porchW = cls === 200 ? 4.9 : cls === 267 ? 5.6 : 5.9;
+  const px0 = sx1 - porchW;
+  const zb = zf - 5.2;
+  const ffL1 = px0 + 0.3;
+  const hallFront = zf - (big ? 3.6 : 4.2);
+  // staircase (interior/plan.ts)
+  const zR = zr + 0.3;
+  const sw = 2.5;
+  const zh0 = zR + Math.min(4.2, zb - zR - 1.1);
+  const stair: Rect2 = { x0: sx0, z0: zR, x1: sx0 + sw, z1: zh0 };
+  const left: Rect2 = { x0: sx0 - 0.3, z0: zr + 0.05, x1: ffL1 + 0.5, z1: zf - 0.25 };
+  const hall: Rect2 = { x0: ffL1, z0: zr + 0.3, x1: sx1 - 0.35, z1: hallFront };
+  /** inner edge of the terrace over the verandah (clear of the stucco frame's top) */
+  const edgeX = ffL1 - 0.05;
+  const headroom: Rect2 = { x0: stair.x0 - 0.15, z0: stair.z0 - 0.15, x1: stair.x1 + 0.15, z1: stair.z1 + 0.15 };
+  const xl = sx0 + sw / 4;
+  const door = { x0: xl - 0.45, x1: xl + 0.45 };
+  const tank: Rect2 = { x0: headroom.x1 + 0.35, z0: zr + 0.45, x1: Math.min(headroom.x1 + 1.55, edgeX - 0.3), z1: zr + 1.65 };
+  // pergola over the hall roof, set in from its parapets
+  const pz0 = hall.z0 + 0.75;
+  const pergola: Rect2 = { x0: hall.x0 + 0.6, z0: pz0, x1: hall.x1 - 0.75, z1: Math.min(hall.z1 - 0.9, pz0 + 3.2) };
+  // planters: along the left parapet in front of the headroom, and the hall roof's right parapet
+  const planters: Rect2[] = [];
+  const pl = (x0: number, z0: number, x1: number, z1: number) => {
+    if (x1 - x0 > 0.3 && z1 - z0 > 0.3) planters.push({ x0, z0, x1, z1 });
+  };
+  for (let z = headroom.z1 + 0.6; z + 0.9 < left.z1 - 0.5; z += 1.6) pl(left.x0 + 0.15, z, left.x0 + 0.65, z + 0.9);
+  pl(hall.x1 - 0.65, pergola.z1 + 0.3, hall.x1 - 0.15, Math.min(hall.z1 - 0.3, pergola.z1 + 1.3));
+  return { stair, left, hall, edgeX, headroom, door, tank, pergola, planters, deckY: 10.4 + 0.32 };
 }

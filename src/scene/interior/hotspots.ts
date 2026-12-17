@@ -143,15 +143,16 @@ export function circulationSpots(p: Plan, spots: Hotspot[]): Hotspot[] {
   const S = p.stair.rect;
   const scx = (S.x0 + S.x1) / 2;
   const scz = (S.z0 + S.z1) / 2;
-  const foot: ([number, number] | null)[] = [0, 1, 2].map((f) => {
+  const top = p.levels.length - 1;
+  const foot: ([number, number] | null)[] = p.levels.map((_, f) => {
     const st = p.rooms.find((r) => r.kind === 'stair' && r.floor === f);
     if (!st) return null;
     const l = p.links.find((k) => k.a === `${st.id}#0` || k.b === `${st.id}#0`);
     const pt = l?.pts.find(([x, z]) => !inRect(S, x, z, 0.01));
     return pt ?? null;
   });
-  const names = ['Ground floor', 'First floor', 'Second floor'];
-  for (let f = 0; f < 3; f++) {
+  const names = ['Ground floor', 'First floor', 'Second floor', 'Roof terrace'];
+  for (let f = 0; f <= top; f++) {
     const pt = foot[f];
     if (!pt) continue;
     // step off the stair into the passage, the two spots side by side across it
@@ -165,7 +166,7 @@ export function circulationSpots(p: Plan, spots: Hotspot[]): Hotspot[] {
     // face the longest open view from here (not the passage's near wall)
     const look = longestView(walls.filter((w) => w.y0 <= p.levels[f] + 1.2 && w.y1 >= p.levels[f] + 1.2), bx, bz);
     const pair = [
-      f < 2 ? { kind: 'up' as const, to: f + 1 } : null,
+      f < top ? { kind: 'up' as const, to: f + 1 } : null,
       f > 0 ? { kind: 'down' as const, to: f - 1 } : null,
     ].filter((x): x is { kind: 'up' | 'down'; to: number } => !!x);
     pair.forEach((q, j) => {

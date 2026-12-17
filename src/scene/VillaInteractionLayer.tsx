@@ -388,11 +388,13 @@ export function VillaInteractionLayer() {
     e.stopPropagation();
     const st = useTourStore.getState();
     if (st.viewMode === 'streetWalk') {
-      // reference: clicking a villa from away takes you to the road in front of it; nearby, walk there
-      st.selectVilla(v.villaNumber, { fly: false });
+      // reference: clicking a villa from away takes you to the road in front of it; nearby, a click on
+      // the house walks in through its main door (no details drawer over the view)
       const far = Math.hypot(sceneBus.cameraPosition.x - v.positionXZ[0], sceneBus.cameraPosition.z - v.positionXZ[1]) > Math.max(...v.footprintXZ) * 0.5 + 14;
-      if (far && st.walkVilla !== v.villaNumber) st.enterVilla(v.villaNumber, 'street');
-      else rigEvents.walkTo(new Vector3(e.point.x, 0, e.point.z));
+      if (far && st.walkVilla !== v.villaNumber) {
+        st.selectVilla(v.villaNumber, { fly: false });
+        st.enterVilla(v.villaNumber, 'street');
+      } else rigEvents.enterHouse(v);
     } else st.selectVilla(v.villaNumber); // three-quarter view of the villa front
   };
   /** double-click a villa: stand on the road in front of it (reference: navigate → enter 'gate') */

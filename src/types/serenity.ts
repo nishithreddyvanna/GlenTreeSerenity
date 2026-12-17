@@ -359,7 +359,7 @@ export interface VillaFilters {
 }
 
 /** Where to stand when visiting a villa at eye level. */
-export type VillaSpot = 'street' | 'g' | 'f1' | 'f2' | 'balcony' | 'terrace';
+export type VillaSpot = 'street' | 'g' | 'f1' | 'f2' | 'balcony' | 'terrace' | 'roof';
 
 /** A camera move for CameraRig (watch `nonce`). Aerial moves are executed by the satellite map. */
 export type CameraRequest = { nonce: number } & (

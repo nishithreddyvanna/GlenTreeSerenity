@@ -52,6 +52,12 @@ const furnitureByClass = new Map<SizeClass, { floor: number; x0: number; z0: num
 export function setFurniture(cls: SizeClass, boxes: { floor: number; x0: number; z0: number; x1: number; z1: number }[]) {
   furnitureByClass.set(cls, boxes);
 }
+/** floor hotspots per size class (villa-local, from the interior builder), for clicks on a room */
+type SpotRef = { id: string; kind: string; floor: number; x: number; z: number; lookX: number; lookZ: number };
+const spotsByClass = new Map<SizeClass, SpotRef[]>();
+export function setSpots(cls: SizeClass, spots: SpotRef[]) {
+  spotsByClass.set(cls, spots);
+}
 /** walker radius against furniture (a little tighter than against walls) */
 const FURN_RADIUS = 0.22;
 
@@ -99,7 +105,7 @@ function makeNav(v: VillaRecord, p: Plan): InteriorNav {
   const groundLocal = (x: number, z: number, y: number) => {
     const cands: number[] = [];
     if (inRect(S, x, z)) {
-      for (let k = 0; k < 2; k++) {
+      for (let k = 0; k < levels.length - 1; k++) {
         const L0 = levels[k];
         const L1 = levels[k + 1];
         const mid = p.stair.mids[k];
@@ -195,6 +201,8 @@ function makeNav(v: VillaRecord, p: Plan): InteriorNav {
         return mk(1, cx(k.balcony), k.balcony.z0 + 0.45, cx(k.balcony), 0.9, k.zf + 14);
       case 'terrace':
         return mk(2, cx(k.terrace), k.terrace.z0 + 0.5, cx(k.terrace), 0.9, k.zf + 14);
+      case 'roof':
+        return mk(3, (k.roof.x0 + k.roof.x1) / 2, k.roof.z0 + 1.2, (k.roof.x0 + k.roof.x1) / 2, 0.6, k.zf + 16);
       case 'g':
       default: {
         const liv = k.living ?? k.foyer;
@@ -279,6 +287,27 @@ function makeNav(v: VillaRecord, p: Plan): InteriorNav {
       if (!hit) return null;
       const name = hit.room.kind === 'stair' ? 'Staircase' : hit.room.name || 'Passage';
       return { floor: hit.f, name };
+    },
+    spotFor(pos) {
+      const [lx, lz] = toLocal(pos.x, pos.z);
+      const hit = roomAt(lx, lz, pos.y);
+      const spots = spotsByClass.get(p.cls);
+      if (!hit || !spots || hit.room.kind === 'stair') return null;
+      let best: SpotRef | null = null;
+      let bd = Infinity;
+      for (const sp of spots) {
+        if (sp.kind !== 'room' || sp.floor !== hit.f || !sp.id.startsWith(`${hit.room.id}#`)) continue;
+        const d = Math.hypot((sp.x - lx) * sx, (sp.z - lz) * sz);
+        if (d < bd) {
+          bd = d;
+          best = sp;
+        }
+      }
+      if (!best) return null;
+      const y = levels[hit.f];
+      const [fx, fz] = toWorld(best.x, best.z);
+      const [tx, tz] = toWorld(best.lookX, best.lookZ);
+      return { feet: new Vector3(fx, y, fz), look: new Vector3(tx, y, tz) };
     },
     route(from, to) {
       const [fx, fz] = toLocal(from.x, from.z);

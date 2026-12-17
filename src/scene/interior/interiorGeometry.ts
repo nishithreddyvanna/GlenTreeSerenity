@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GeoBuilder } from '../arch/GeoBuilder';
+import { roofTerraceLayout } from '../arch/villaArchetype';
 import { T } from '../arch/atlas';
 import type { Plan, Room } from './plan';
 import { SIDES } from './plan';
@@ -75,13 +76,15 @@ export function buildInteriorGeometry(p: Plan): InteriorGeometry {
   const spots: Hotspot[] = [];
   const furniture: InteriorGeometry['furniture'] = [];
 
+  const top = p.levels.length - 1;
   for (const room of p.rooms) {
     const f = room.floor;
     const y0 = p.levels[f];
     const y1 = p.ceilings[f];
     if (room.kind === 'out') {
-      if (f > 0) for (const rc of room.rects) oo.boxMinMax(rc.x0, y0 - 0.01, rc.z0, rc.x1, y0 + 0.012, rc.z1, { tile: f === 2 && /Terrace/i.test(room.name) ? T.PAVER : T.DECK, skip: ['ny'] });
-      const feetOut = furnishOutdoor(oo, og, room, y0);
+      // (the roof terrace's paving is the shell's roof slab)
+      if (f > 0 && f < top) for (const rc of room.rects) oo.boxMinMax(rc.x0, y0 - 0.01, rc.z0, rc.x1, y0 + 0.012, rc.z1, { tile: f === 2 && /Terrace/i.test(room.name) ? T.PAVER : T.DECK, skip: ['ny'] });
+      const feetOut = f === top ? furnishRoof(oo, og, p, room, y0) : furnishOutdoor(oo, og, room, y0);
       if (f > 0) spots.push(...roomSpots(p, room, feetOut));
       for (const b of feetOut) furniture.push({ ...b, floor: f });
       continue;
@@ -100,7 +103,7 @@ export function buildInteriorGeometry(p: Plan): InteriorGeometry {
     const floors: [number, number][] = [];
     room.rects.forEach((rc, i) => {
       if (!isStair || f === 0) floors.push(InteriorFlooring(k, rc, y0, fin));
-      if (!isStair || f === 2) InteriorCeiling(k, room, rc, i, y1);
+      if (!isStair || f === top) InteriorCeiling(k, room, rc, i, y1);
       const fc = hasFalseCeiling(room, rc, i);
       for (const s of SIDES) InteriorWalls(k, p, room, i, rc, s, y0, y1, fin, fc);
     });
@@ -201,6 +204,76 @@ const FABRIC = '#D6CBBB';
 const LAMP = '#FFE2B8';
 
 /** outdoor deck furniture (unchanged); returns its footprints */
+/**
+ * Roof terrace: the shell already carries the pergola, planters and water tank (on every villa);
+ * this adds the loose furniture (a sofa set under the pergola, loungers in front of the headroom)
+ * and returns the footprints of all of it so walking and hotspots keep clear.
+ */
+function furnishRoof(o: GeoBuilder, g: GeoBuilder, p: Plan, room: Room, y: number): Box2[] {
+  const L = roofTerraceLayout(p.cls);
+  const feet: Box2[] = [L.tank, ...L.planters];
+  const post = 0.12;
+  const P = L.pergola;
+  for (const x of [P.x0, P.x1]) for (const z of [P.z0, P.z1]) feet.push({ x0: x - post, z0: z - post, x1: x + post, z1: z + post });
+  // sofa set under the pergola: an L sofa against its rear, a low teak table, two lounge chairs
+  const cx = (P.x0 + P.x1) / 2;
+  const sw = Math.min(2.6, P.x1 - P.x0 - 0.6);
+  const zs = P.z0 + 0.25;
+  o.boxMinMax(cx - sw / 2, y, zs, cx + sw / 2, y + 0.42, zs + 0.85, { tile: T.PLAIN, color: FABRIC });
+  o.boxMinMax(cx - sw / 2, y + 0.42, zs, cx + sw / 2, y + 0.78, zs + 0.18, { tile: T.PLAIN, color: FABRIC });
+  for (const s of [-1, 1]) o.boxMinMax(cx + s * (sw / 2) - (s > 0 ? 0.14 : 0), y, zs, cx + s * (sw / 2) + (s < 0 ? 0.14 : 0), y + 0.6, zs + 0.85, { tile: T.TEAK });
+  for (let i = 0; i < 3; i++) {
+    const x = cx - sw / 2 + 0.35 + (i * (sw - 0.7)) / 2;
+    o.boxMinMax(x - 0.22, y + 0.42, zs + 0.2, x + 0.22, y + 0.8, zs + 0.3, { tile: T.PLAIN, color: THROWS[(i + 2) % THROWS.length] });
+  }
+  feet.push({ x0: cx - sw / 2, z0: zs, x1: cx + sw / 2, z1: zs + 0.85 });
+  const zt = zs + 1.35;
+  o.boxMinMax(cx - 0.6, y + 0.32, zt, cx + 0.6, y + 0.38, zt + 0.6, { tile: T.TEAK });
+  o.boxMinMax(cx - 0.5, y, zt + 0.1, cx + 0.5, y + 0.32, zt + 0.5, { tile: T.CHARCOAL });
+  g.boxMinMax(cx - 0.08, y + 0.38, zt + 0.22, cx + 0.08, y + 0.52, zt + 0.38, { color: LAMP, glow: 4 });
+  feet.push({ x0: cx - 0.6, z0: zt, x1: cx + 0.6, z1: zt + 0.6 });
+  if (P.z1 - zt > 1.6)
+    for (const s of [-1, 1]) {
+      const x = cx + s * 0.95;
+      const z = zt + 1.0;
+      o.boxMinMax(x - 0.34, y, z, x + 0.34, y + 0.4, z + 0.68, { tile: T.PLAIN, color: FABRIC });
+      o.boxMinMax(x - 0.34, y + 0.4, z + 0.56, x + 0.34, y + 0.75, z + 0.68, { tile: T.TEAK });
+      feet.push({ x0: x - 0.34, z0: z, x1: x + 0.34, z1: z + 0.68 });
+    }
+  // two teak loungers on the front part, facing the street, with a side table
+  const F = room.rects[0];
+  const lx0 = F.x0 + 1.0;
+  const lz = F.z1 - 2.4;
+  if (F.x1 - lx0 > 2.2 && lz > F.z0 + 0.8) {
+    for (let i = 0; i < 2; i++) {
+      const x = lx0 + i * 1.1;
+      o.boxMinMax(x, y + 0.2, lz, x + 0.7, y + 0.32, lz + 1.9, { tile: T.TEAK });
+      o.boxMinMax(x + 0.04, y + 0.32, lz + 0.05, x + 0.66, y + 0.4, lz + 1.85, { tile: T.PLAIN, color: FABRIC });
+      o.boxMinMax(x + 0.04, y + 0.4, lz + 0.05, x + 0.66, y + 0.75, lz + 0.35, { tile: T.PLAIN, color: FABRIC });
+      for (const [px, pz] of [
+        [x + 0.05, lz + 0.05],
+        [x + 0.6, lz + 0.05],
+        [x + 0.05, lz + 1.8],
+        [x + 0.6, lz + 1.8],
+      ])
+        o.boxMinMax(px, y, pz, px + 0.05, y + 0.2, pz + 0.05, { tile: T.CHARCOAL });
+    }
+    const tx = lx0 + 2.35;
+    o.boxMinMax(tx - 0.2, y, lz + 0.1, tx + 0.2, y + 0.45, lz + 0.5, { tile: T.TEAK });
+    feet.push({ x0: lx0, z0: lz, x1: tx + 0.2, z1: lz + 1.9 });
+  }
+  // bollard lights along the glass rail
+  for (const r of room.rects.slice(0, 1)) {
+    const n = Math.max(2, Math.floor((r.x1 - r.x0) / 2.5));
+    for (let i = 0; i < n; i++) {
+      const x = r.x0 + ((i + 0.5) * (r.x1 - r.x0)) / n;
+      o.boxMinMax(x - 0.05, y, r.z1 - 0.2, x + 0.05, y + 0.45, r.z1 - 0.1, { tile: T.CHARCOAL });
+      g.boxMinMax(x - 0.045, y + 0.45, r.z1 - 0.195, x + 0.045, y + 0.5, r.z1 - 0.105, { color: LAMP, glow: 4 });
+    }
+  }
+  return feet;
+}
+
 function furnishOutdoor(o: GeoBuilder, g: GeoBuilder, room: Room, y: number): Box2[] {
   if (room.floor === 0) return [];
   const rc = room.rects[0];

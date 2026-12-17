@@ -302,7 +302,8 @@ export function StaircaseInterior(k: Ctx, p: Plan) {
   const tread = M.marble;
   const mass = M.paint('#E9E2D6');
   const rail = M.walnut;
-  for (let f = 0; f < 2; f++) {
+  const top = p.levels.length - 1;
+  for (let f = 0; f < top; f++) {
     const L0 = p.levels[f];
     const L1 = p.levels[f + 1];
     const mid = p.stair.mids[f];
@@ -355,11 +356,9 @@ export function StaircaseInterior(k: Ctx, p: Plan) {
     k.light(xm - sw / 4, (mid + L1) / 2 + 1.5, (zl + S.z1) / 2, 0.25, 'omni', 1.6);
   }
   // central wall between the flights (full height), walnut-clad
-  k.box(xm - 0.05, p.levels[0], zl, xm + 0.05, p.ceilings[2], S.z1, mass);
-  k.box(xm - 0.07, p.levels[0], S.z1 - 0.02, xm + 0.07, p.ceilings[2], S.z1, M.walnut);
-  // top-floor guard: walnut cap over glass
-  k.box(xm - 0.07, p.levels[2] + 1.0, S.z1 - 0.06, S.x1, p.levels[2] + 1.06, S.z1, M.walnut);
-  k.glass(xm, p.levels[2], S.z1 - 0.035, S.x1, p.levels[2] + 1.0, S.z1 - 0.025);
+  // (the stair runs on up to the roof headroom, whose walls close it at the top)
+  k.box(xm - 0.05, p.levels[0], zl, xm + 0.05, p.ceilings[top], S.z1, mass);
+  k.box(xm - 0.07, p.levels[0], S.z1 - 0.02, xm + 0.07, p.ceilings[top], S.z1, M.walnut);
 }
 
 export { SIDES };

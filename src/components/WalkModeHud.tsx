@@ -3,7 +3,7 @@ import { useTourStore } from '../store/useTourStore';
 import { getPlan } from '../scene/interior/layout';
 import type { VillaSpot } from '../types/serenity';
 
-const FLOOR_LABEL = ['Ground floor', 'First floor', 'Second floor'];
+const FLOOR_LABEL = ['Ground floor', 'First floor', 'Second floor', 'Roof'];
 const SPOTS: { spot: VillaSpot; label: string; title: string }[] = [
   { spot: 'street', label: 'Street', title: 'Stand at the front gate' },
   { spot: 'g', label: 'G', title: 'Ground floor' },
@@ -11,6 +11,7 @@ const SPOTS: { spot: VillaSpot; label: string; title: string }[] = [
   { spot: 'f2', label: '2', title: 'Second floor' },
   { spot: 'balcony', label: 'Balcony', title: 'First floor balcony' },
   { spot: 'terrace', label: 'Terrace', title: 'Second floor terrace' },
+  { spot: 'roof', label: 'Roof', title: 'Roof terrace' },
 ];
 
 /** In a villa: where you are, and one-tap jumps to the street, each floor, the balcony and terrace. */
@@ -23,7 +24,15 @@ function VillaWalkBar({ n }: { n: number }) {
   const spec = room && plan?.rooms.find((r) => r.floor === room.floor && r.name === room.name);
   const st = useTourStore.getState;
   const onSpot = (spot: VillaSpot) => st().enterVilla(n, spot);
-  const current: VillaSpot | null = !room ? 'street' : spec?.kind === 'out' && room.floor === 1 ? 'balcony' : /Terrace/i.test(room.name) ? 'terrace' : (['g', 'f1', 'f2'] as const)[room.floor];
+  const current: VillaSpot | null = !room
+    ? 'street'
+    : room.floor === 3
+      ? 'roof'
+      : spec?.kind === 'out' && room.floor === 1
+        ? 'balcony'
+        : /Terrace/i.test(room.name)
+          ? 'terrace'
+          : (['g', 'f1', 'f2'] as const)[room.floor];
   return (
     <div className="mt-2.5 flex flex-wrap items-center gap-2">
       <span className="flex min-w-0 items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11.5px] text-ivory">
