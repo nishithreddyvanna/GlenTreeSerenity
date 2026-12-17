@@ -3,7 +3,7 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useTourStore } from '../../store/useTourStore';
 import { useData } from '../../lib/data';
-import { buildVillaArchetype, ARCHETYPE_DIMS, roofTerraceLayout } from '../arch/villaArchetype';
+import { buildVillaArchetype, ARCHETYPE_DIMS, mainEntrance, pivotDoorLeaf, roofTerraceLayout } from '../arch/villaArchetype';
 import { villaMatrix } from '../arch/villaPlacement';
 import { acquireArchMaterials, createClippedArchMaterials, noRaycast, releaseArchMaterials } from '../materials/archMaterials';
 import { GeoBuilder } from '../arch/GeoBuilder';
@@ -18,7 +18,7 @@ import type { SizeClass } from '../../types/serenity';
 
 const built = new Map<
   SizeClass,
-  { shell: ReturnType<typeof buildVillaArchetype>; inside: ReturnType<typeof buildInteriorGeometry>; doors: { box: Box3D; angle: number }[] }
+  { shell: ReturnType<typeof buildVillaArchetype>; inside: ReturnType<typeof buildInteriorGeometry>; doors: DoorSpec[] }
 >();
 function buildFor(cls: SizeClass, plan: Plan) {
   const hit = built.get(cls);
@@ -27,14 +27,11 @@ function buildFor(cls: SizeClass, plan: Plan) {
   // box seams that would slice through rooms are cut from this (interior-visible) copy only, and
   // its closed door leaves (main door, roof headroom door) are replaced by open ones (OpenDoor)
   let opaque = cutShellSeams(raw.opaque, plan);
-  const doors: { box: Box3D; angle: number }[] = [];
-  for (const [box, angle] of [
-    [mainDoorBox(plan), 1.75], // ~100°, into the foyer
-    [roofDoorBox(cls), -1.6], // out onto the roof terrace
-  ] as const) {
-    const c = cutBox(opaque, box);
+  const doors: DoorSpec[] = [];
+  for (const d of [mainDoor(cls, plan), roofDoor(cls)]) {
+    const c = cutBox(opaque, d.cut);
     opaque = c.geo;
-    if (c.cut) doors.push({ box, angle });
+    if (c.cut) doors.push(d);
   }
   const shell = { ...raw, opaque };
   const inside = buildInteriorGeometry(plan);
@@ -130,7 +127,7 @@ function ActiveVillaModel({ villaNumber }: { villaNumber: number }) {
       {/* click-to-go floor hotspots (moving inside is hotspot to hotspot) */}
       <InteriorHotspots plan={plan} spots={geo.inside.spots} />
       {geo.doors.map((d, i) => (
-        <OpenDoor key={i} box={d.box} angle={d.angle} material={mats.arch} />
+        <OpenDoor key={i} spec={d} material={mats.arch} />
       ))}
     </group>
   );
@@ -139,30 +136,53 @@ function ActiveVillaModel({ villaNumber }: { villaNumber: number }) {
 
 type Box3D = { x0: number; y0: number; z0: number; x1: number; y1: number; z1: number };
 
-/** the shell's main-door leaf (villaArchetype: 1.0 × 2.5 m teak leaf on the GF front face at the plan's doorX) */
-function mainDoorBox(p: Plan): Box3D {
-  const { doorX, zf } = p.key;
-  const y = p.levels[0];
-  return { x0: doorX - 0.52, y0: y - 0.01, z0: zf - 0.01, x1: doorX + 0.52, y1: y + 2.51, z1: zf + 0.07 };
+/** a shell door leaf of the visited villa: the box it is cut out by, and how it stands open */
+interface DoorSpec {
+  cut: Box3D;
+  /** pivot (villa-local) and turn about it */
+  pivot: [number, number, number];
+  angle: number;
+  /** builds the leaf about the pivot */
+  build: (o: GeoBuilder) => void;
 }
 
-/** the shell's stair-headroom door leaf on the roof (villaArchetype roof terrace) */
-function roofDoorBox(cls: SizeClass): Box3D {
+/** main entrance: the tall teak pivot door (villaArchetype mainEntrance), pivoted 0.3 m in from its
+ * left edge and turned ~80° into the foyer, its short side swinging out onto the step */
+function mainDoor(cls: SizeClass, p: Plan): DoorSpec {
+  const E = mainEntrance(cls);
+  const y = p.levels[0];
+  const zf = p.key.zf;
+  const w = E.x1 - E.x0;
+  const off = 0.3;
+  return {
+    cut: { x0: E.x0 - 0.01, y0: y - 0.01, z0: zf - 0.16, x1: E.x1 + 0.01, y1: y + E.h + 0.01, z1: zf + 0.09 },
+    pivot: [E.x0 + off, y, zf - 0.035],
+    angle: 1.4,
+    build: (o) => pivotDoorLeaf(o, -off, 0, -0.035, w, E.h),
+  };
+}
+
+/** the shell's stair-headroom door leaf on the roof (villaArchetype roof terrace), hinged and open outwards */
+function roofDoor(cls: SizeClass): DoorSpec {
   const L = roofTerraceLayout(cls);
   const z = L.headroom.z1;
-  return { x0: L.door.x0 - 0.01, y0: L.deckY - 0.01, z0: z - 0.07, x1: L.door.x1 + 0.01, y1: L.deckY + 2.14, z1: z + 0.01 };
+  const w = L.door.x1 - L.door.x0 - 0.04;
+  return {
+    cut: { x0: L.door.x0 - 0.01, y0: L.deckY - 0.01, z0: z - 0.07, x1: L.door.x1 + 0.01, y1: L.deckY + 2.14, z1: z + 0.01 },
+    pivot: [L.door.x0 + 0.02, L.deckY, z - 0.01],
+    angle: -1.6,
+    build: (o) => o.boxMinMax(0, 0, -0.06, w, 2.12, 0, { tile: T.TEAK }),
+  };
 }
 
-/** A door of the visited villa standing open: the shell's teak leaf, turned on its left-jamb hinge. */
-function OpenDoor({ box, angle, material }: { box: Box3D; angle: number; material: THREE.Material }) {
+/** A door of the visited villa standing open. */
+function OpenDoor({ spec, material }: { spec: DoorSpec; material: THREE.Material }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
-  const w = box.x1 - box.x0 - 0.04;
-  const h = box.y1 - box.y0 - 0.01;
   const geo = useMemo(() => {
     const o = new GeoBuilder();
-    o.boxMinMax(0, 0, -0.06, w, h, 0, { tile: T.TEAK });
+    spec.build(o);
     return o.toGeometry({ tile: true, color: true });
-  }, [w, h]);
+  }, [spec]);
   useEffect(() => () => geo.dispose(), [geo]);
   useLayoutEffect(() => {
     const m = mesh.current;
@@ -174,7 +194,7 @@ function OpenDoor({ box, angle, material }: { box: Box3D; angle: number; materia
     m.computeBoundingSphere();
   }, [geo]);
   return (
-    <group position={[box.x0 + 0.02, box.y0 + 0.01, box.z1 - 0.01]} rotation-y={angle}>
+    <group position={spec.pivot} rotation-y={spec.angle}>
       <instancedMesh ref={mesh} args={[geo, material, 1]} raycast={noRaycast} castShadow />
     </group>
   );

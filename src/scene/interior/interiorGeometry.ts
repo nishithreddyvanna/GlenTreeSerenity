@@ -83,7 +83,7 @@ export function buildInteriorGeometry(p: Plan): InteriorGeometry {
     const y1 = p.ceilings[f];
     if (room.kind === 'out') {
       // (the roof terrace's paving is the shell's roof slab)
-      if (f > 0 && f < top) for (const rc of room.rects) oo.boxMinMax(rc.x0, y0 - 0.01, rc.z0, rc.x1, y0 + 0.012, rc.z1, { tile: f === 2 && /Terrace/i.test(room.name) ? T.PAVER : T.DECK, skip: ['ny'] });
+      if (f > 0 && f < top) for (const rc of room.rects) oo.boxMinMax(rc.x0, y0 - 0.01, rc.z0, rc.x1, y0 + 0.012, rc.z1, { tile: f === 2 && /Balcony/i.test(room.name) ? T.PAVER : T.DECK, skip: ['ny'] });
       const feetOut = f === top ? furnishRoof(oo, og, p, room, y0) : furnishOutdoor(oo, og, room, y0);
       if (f > 0) spots.push(...roomSpots(p, room, feetOut));
       for (const b of feetOut) furniture.push({ ...b, floor: f });
@@ -147,7 +147,7 @@ export function buildInteriorGeometry(p: Plan): InteriorGeometry {
     outOpaque: oo.toGeometry({ tile: true, color: true }),
     outLit: og.toGeometry({ glow: true, color: true }),
     report,
-    spots: [...spots, ...circulationSpots(p, spots)],
+    spots: [...spots, ...circulationSpots(p)],
     furniture,
   };
 }
@@ -280,7 +280,7 @@ function furnishOutdoor(o: GeoBuilder, g: GeoBuilder, room: Room, y: number): Bo
   const w = rc.x1 - rc.x0;
   const d = rc.z1 - rc.z0;
   const cx = (rc.x0 + rc.x1) / 2;
-  if (/Terrace/i.test(room.name)) {
+  if (room.floor === 2 && /Balcony/i.test(room.name)) {
     for (let i = 0; i < 3; i++) {
       const x = rc.x0 + ((i + 0.5) * w) / 3;
       o.boxMinMax(x - 0.45, y, rc.z1 - 0.55, x + 0.45, y + 0.5, rc.z1 - 0.1, { tile: T.STONE_GREY });

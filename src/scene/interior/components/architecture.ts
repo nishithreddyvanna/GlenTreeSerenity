@@ -179,7 +179,7 @@ export function InteriorWalls(k: Ctx, p: Plan, room: Room, i: number, rc: Rect, 
       if (fcBand) wallPart(gp.t0, gp.t1, y1 - FC_DROP, y1);
       continue;
     }
-    wallPart(gp.t0, gp.t1, y0 + (gp.kind === 'slide' ? 2.4 : 2.15), y1);
+    wallPart(gp.t0, gp.t1, y0 + (gp.head ?? (gp.kind === 'slide' ? 2.4 : 2.15)), y1);
   }
   for (const w of wins) {
     wallPart(w.t0, w.t1, y0, w.y0);
@@ -194,7 +194,7 @@ export function InteriorDoors(k: Ctx, p: Plan, room: Room, frames: WallFrame[][]
     for (const f of frames[i]) {
       for (const o of f.openings) {
         if (o.kind === 'window' || o.kind === 'open') continue;
-        const head = o.kind === 'slide' ? 2.4 : 2.15;
+        const head = o.gap?.head ?? (o.kind === 'slide' ? 2.4 : 2.15);
         atWall(k, f, y0, 0, 0, () => {
           k.box(o.u0 - 0.07, 0, 0, o.u0, head + 0.07, 0.02, M.walnut);
           k.box(o.u1, 0, 0, o.u1 + 0.07, head + 0.07, 0.02, M.walnut);

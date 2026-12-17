@@ -9,9 +9,8 @@ const SPOTS: { spot: VillaSpot; label: string; title: string }[] = [
   { spot: 'g', label: 'G', title: 'Ground floor' },
   { spot: 'f1', label: '1', title: 'First floor' },
   { spot: 'f2', label: '2', title: 'Second floor' },
-  { spot: 'balcony', label: 'Balcony', title: 'First floor balcony' },
-  { spot: 'terrace', label: 'Terrace', title: 'Second floor terrace' },
-  { spot: 'roof', label: 'Roof', title: 'Roof terrace' },
+  { spot: 'terrace', label: 'Balcony', title: 'Second floor balcony' },
+  { spot: 'roof', label: 'Terrace', title: 'Roof terrace' },
 ];
 
 /** In a villa: where you are, and one-tap jumps to the street, each floor, the balcony and terrace. */
@@ -28,11 +27,9 @@ function VillaWalkBar({ n }: { n: number }) {
     ? 'street'
     : room.floor === 3
       ? 'roof'
-      : spec?.kind === 'out' && room.floor === 1
-        ? 'balcony'
-        : /Terrace/i.test(room.name)
-          ? 'terrace'
-          : (['g', 'f1', 'f2'] as const)[room.floor];
+      : spec?.kind === 'out' && room.floor === 2 && /Balcony/i.test(room.name)
+        ? 'terrace'
+        : (['g', 'f1', 'f2'] as const)[room.floor];
   return (
     <div className="mt-2.5 flex flex-wrap items-center gap-2">
       <span className="flex min-w-0 items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11.5px] text-ivory">

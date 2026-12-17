@@ -93,7 +93,8 @@ export function buildVillaArchetype(cls: SizeClass, opts: { stairHole?: [number,
 
   // ------------------------------------------------------------------ ground floor
   // left block — beige ashlar front, stucco sides
-  o.boxMinMax(sx0, yG, zr, px0, yF - 0.25, zf, { tile: T.STUCCO, tiles: { pz: T.STONE_BEIGE }, skip: ['ny', 'py'] });
+  // (its ashlar front is drawn round the entrance opening below)
+  o.boxMinMax(sx0, yG, zr, px0, yF - 0.25, zf, { tile: T.STUCCO, skip: ['ny', 'py', 'pz'] });
   // rear block behind the car porch
   o.boxMinMax(px0, yG, zr, sx1, yF - 0.25, zb, { tile: T.STUCCO, tiles: { pz: T.STONE_GREY }, skip: ['ny', 'py'] });
   // GF picture window (with charcoal reveal)
@@ -102,9 +103,25 @@ export function buildVillaArchetype(cls: SizeClass, opts: { stairHole?: [number,
   g.quadZ(gw0, gw1, yG + 0.45, yF - 0.6, zf + 0.03, { color: GLASS, glow: 1.0 });
   o.boxMinMax(gw0 - 0.12, yF - 0.6, zf, gw1 + 0.12, yF - 0.45, zf + 0.14, { tile: T.CHARCOAL });
   o.boxMinMax(gw0 - 0.12, yG + 0.3, zf, gw1 + 0.12, yG + 0.45, zf + 0.18, { tile: T.CHARCOAL });
-  // main door (teak) + door light
-  o.boxMinMax(px0 - 1.55, yG, zf, px0 - 0.55, yG + 2.5, zf + 0.06, { tile: T.TEAK });
-  g.boxMinMax(px0 - 1.15, yG + 2.62, zf + 0.02, px0 - 0.95, yG + 2.72, zf + 0.12, { color: LIGHT_FIXTURE, glow: 5 });
+  // entrance: a tall opening in the ashlar front, a projecting charcoal portal and a grooved teak
+  // pivot door with a full-height brass pull (the visited villa's stands open, see ActiveVilla)
+  {
+    const E = mainEntrance(cls);
+    const stone = { tile: T.STONE_BEIGE };
+    o.quadZ(sx0, E.x0, yG, yF - 0.25, zf, stone);
+    o.quadZ(E.x1, px0, yG, yF - 0.25, zf, stone);
+    o.quadZ(E.x0, E.x1, yG + E.h, yF - 0.25, zf, stone);
+    const fr = 0.12;
+    const zb0 = zf - 0.07; // portal reveal reaches the interior lining
+    const zb1 = zf + 0.18;
+    const portal = { tile: T.CHARCOAL };
+    o.boxMinMax(E.x0 - fr, yG, zb0, E.x0, yG + E.h + fr, zb1, portal);
+    o.boxMinMax(E.x1, yG, zb0, E.x1 + fr, yG + E.h + fr, zb1, portal);
+    o.boxMinMax(E.x0, yG + E.h, zb0, E.x1, yG + E.h + fr, zb1, portal);
+    // warm downlight strip in the portal head
+    g.boxMinMax(E.x0 + 0.15, yG + E.h - 0.012, zf + 0.04, E.x1 - 0.15, yG + E.h, zf + 0.12, { color: LIGHT_FIXTURE, glow: 6 });
+    pivotDoorLeaf(o, E.x0, yG, zf - 0.07, E.x1 - E.x0, E.h);
+  }
   // window on the porch back wall
   g.quadZ(px0 + 0.8, sx1 - 0.9, yG + 0.9, yF - 0.7, zb + 0.03, { color: GLASS_WARM, glow: 1.1 });
   // side & rear GF windows
@@ -282,6 +299,36 @@ export function buildVillaArchetype(cls: SizeClass, opts: { stairHole?: [number,
 }
 
 type Rect2 = { x0: number; z0: number; x1: number; z1: number };
+
+/** main entrance opening on the GF front (villa-local; matches interior/plan.ts doorX ± 0.5) */
+export function mainEntrance(cls: SizeClass) {
+  const { W } = ARCHETYPE_DIMS[cls];
+  const sx1 = W / 2 - 0.75;
+  const porchW = cls === 200 ? 4.9 : cls === 267 ? 5.6 : 5.9;
+  const px0 = sx1 - porchW;
+  return { x0: px0 - 1.55, x1: px0 - 0.55, h: 2.6 };
+}
+
+/**
+ * Modern pivot door leaf: teak with fine horizontal grooves and a full-height brass pull bar on
+ * both faces. Spans x0..x0+w, y0..y0+h, its slab z0..z0+0.07 (pulls stand off either face).
+ */
+export function pivotDoorLeaf(o: GeoBuilder, x0: number, y0: number, z0: number, w: number, h: number) {
+  const t = 0.07;
+  o.boxMinMax(x0, y0, z0, x0 + w, y0 + h, z0 + t, { tile: T.TEAK });
+  for (let y = y0 + 0.32; y < y0 + h - 0.2; y += 0.32) {
+    o.boxMinMax(x0 + 0.03, y, z0 + t, x0 + w - 0.03, y + 0.012, z0 + t + 0.004, { tile: T.CHARCOAL });
+    o.boxMinMax(x0 + 0.03, y, z0 - 0.004, x0 + w - 0.03, y + 0.012, z0, { tile: T.CHARCOAL });
+  }
+  const px = x0 + w - 0.16;
+  for (const [za, zb, zs0, zs1] of [
+    [z0 + t + 0.045, z0 + t + 0.075, z0 + t, z0 + t + 0.045],
+    [z0 - 0.075, z0 - 0.045, z0 - 0.045, z0],
+  ]) {
+    o.boxMinMax(px - 0.02, y0 + 0.45, za, px + 0.02, y0 + h - 0.45, zb, { tile: T.GOLD });
+    for (const y of [y0 + 0.6, y0 + h - 0.6]) o.boxMinMax(px - 0.012, y - 0.012, zs0, px + 0.012, y + 0.012, zs1, { tile: T.GOLD });
+  }
+}
 
 /**
  * Roof terrace layout of an archetype (villa-local): the two roof slabs, the stair headroom round

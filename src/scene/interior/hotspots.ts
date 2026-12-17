@@ -6,8 +6,8 @@ import type { Box2 } from './kit/ctx';
  * Hotspots: the spots a visitor can click to move around inside the villa (villa-local, plan
  * coordinates). Each usable room gets one (two in a large room) on clear floor — away from the
  * furniture, with a straight, clear line from the room's doorways — and a direction to face. The
- * stair gets an "up" / "down" pair in the passage in front of it, and the main door an "enter"
- * spot on the garden side.
+ * stair gets an "up" / "down" pair in the passage in front of it. The main door needs none: a click
+ * on the house, or through the open door, walks you in.
  */
 export interface Hotspot {
   id: string;
@@ -136,8 +136,8 @@ export function roomSpots(p: Plan, room: Room, feet: Box2[]): Hotspot[] {
   return out;
 }
 
-/** up / down spots in the passage in front of the stair, and the main-door spot outside */
-export function circulationSpots(p: Plan, spots: Hotspot[]): Hotspot[] {
+/** up / down spots in the passage in front of the stair */
+export function circulationSpots(p: Plan): Hotspot[] {
   const out: Hotspot[] = [];
   const walls = planWalls(p);
   const S = p.stair.rect;
@@ -151,7 +151,7 @@ export function circulationSpots(p: Plan, spots: Hotspot[]): Hotspot[] {
     const pt = l?.pts.find(([x, z]) => !inRect(S, x, z, 0.01));
     return pt ?? null;
   });
-  const names = ['Ground floor', 'First floor', 'Second floor', 'Roof terrace'];
+  const names = ['Ground floor', 'First floor', 'Second floor', 'Terrace'];
   for (let f = 0; f <= top; f++) {
     const pt = foot[f];
     if (!pt) continue;
@@ -186,17 +186,7 @@ export function circulationSpots(p: Plan, spots: Hotspot[]): Hotspot[] {
       });
     });
   }
-  // main door: from the garden into the foyer
-  const foyer = p.rooms.find((r) => r.floor === 0 && /Foyer/i.test(r.name));
-  const inFoyer = spots.find((s) => foyer && s.id.startsWith(`${foyer.id}#`));
-  if (foyer && inFoyer) {
-    const l = p.links.find((k) => (k.a === `${foyer.id}#0` && k.b === 'out') || (k.b === `${foyer.id}#0` && k.a === 'out'));
-    const outside = l?.pts.find(([x, z]) => !inRect(foyer.rects[0], x, z, 0.01));
-    if (outside) {
-      const [ox, oz] = outside;
-      out.push({ id: 'enter', kind: 'enter', floor: 0, x: ox, z: oz + 0.6, lookX: ox, lookZ: oz - 3, label: 'Step inside', to: inFoyer.id, dirX: 0, dirZ: -1 });
-    }
-  }
+  // (no spot at the main door: a click on the house or through the open door walks you in)
   return out;
 }
 

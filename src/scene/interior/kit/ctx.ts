@@ -221,7 +221,7 @@ export function wallFrame(p: Plan, room: Room, i: number, side: Side): WallFrame
     if (g.room !== room.id || g.rect !== i || g.side !== side) continue;
     const a = toU(g.t0);
     const b = toU(g.t1);
-    openings.push({ gap: g, u0: Math.min(a, b), u1: Math.max(a, b), kind: g.kind, y0: 0, y1: g.kind === 'open' ? y1 - y0 : g.kind === 'slide' ? 2.4 : 2.15 });
+    openings.push({ gap: g, u0: Math.min(a, b), u1: Math.max(a, b), kind: g.kind, y0: 0, y1: g.kind === 'open' ? y1 - y0 : (g.head ?? (g.kind === 'slide' ? 2.4 : 2.15)) });
   }
   for (const w of p.windows) {
     if (w.axis !== seg.axis || Math.abs(w.line - seg.line) > 0.55 || w.y1 <= y0 || w.y0 >= y1) continue;

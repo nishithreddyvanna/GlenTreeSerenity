@@ -239,9 +239,8 @@ const WALK_SPOTS: { spot: VillaSpot; label: string }[] = [
   { spot: 'g', label: 'Ground floor' },
   { spot: 'f1', label: 'First floor' },
   { spot: 'f2', label: 'Second floor' },
-  { spot: 'balcony', label: 'Balcony' },
-  { spot: 'terrace', label: 'Terrace' },
-  { spot: 'roof', label: 'Roof terrace' },
+  { spot: 'terrace', label: 'Balcony' },
+  { spot: 'roof', label: 'Terrace' },
 ];
 
 function WalkInside({ villa }: { villa: VillaRecord }) {

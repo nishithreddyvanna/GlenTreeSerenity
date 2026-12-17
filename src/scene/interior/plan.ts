@@ -55,6 +55,8 @@ export interface Gap {
   t0: number;
   t1: number;
   kind: 'door' | 'open' | 'slide';
+  /** door head height above the floor (default 2.15, sliding 2.4) */
+  head?: number;
 }
 
 /** Walkable link between two rects (or a rect and the garden), with the points either side of it. */
@@ -263,9 +265,9 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   }
 
   /** opening from a room rect side to the garden */
-  function toGarden(A: Room, i: number, side: Side, t0: number, t1: number, kind: Gap['kind']) {
+  function toGarden(A: Room, i: number, side: Side, t0: number, t1: number, kind: Gap['kind'], head?: number) {
     const r = A.rects[i];
-    gaps.push({ room: A.id, rect: i, side, t0, t1, kind });
+    gaps.push({ room: A.id, rect: i, side, t0, t1, kind, head });
     const tc = (t0 + t1) / 2;
     const n = side === 'x0' ? [-1, 0] : side === 'x1' ? [1, 0] : side === 'z0' ? [0, -1] : [0, 1];
     const line = side === 'x0' ? r.x0 : side === 'x1' ? r.x1 : side === 'z0' ? r.z0 : r.z1;
@@ -426,7 +428,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   linkAll(rbG, H0);
   link(porch, H0, 'door', 0.9, b + 1.0);
   const doorX = b - 1.05;
-  toGarden(foyer, 0, 'z1', doorX - 0.5, doorX + 0.5, 'door');
+  toGarden(foyer, 0, 'z1', doorX - 0.5, doorX + 0.5, 'door', 2.6); // the shell's tall pivot door (villaArchetype mainEntrance)
   links.push({ a: `${porch.id}#0`, b: 'out', pts: [[(b + cG) / 2, zf + cant - 0.4], [(b + cG) / 2, zf + cant + 0.9]] });
 
   // ============================================================= FIRST FLOOR
@@ -482,8 +484,9 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   const verSpec = sf.find((s) => /Verandah/i.test(s.name));
   const terSpec = sf.find((s) => /Terrace/i.test(s.name));
   const verandah = add(verSpec?.name ?? 'Verandah', 2, [{ x0: b1, z0: hallFront, x1: c, z1: zf - 0.2 }], 'z0', { kind: 'out', size: verSpec?.size });
+  // the brochure's second-floor "terrace" is a front balcony; the terrace is on the roof (below)
   const terrace = add(
-    terSpec?.name ?? 'Open Terrace',
+    'Balcony',
     2,
     [
       { x0: a, z0: zf - 0.65, x1: b1, z1: zf + cant - 0.3 },
@@ -506,7 +509,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   // parapets (front-left in front of the headroom, beside it, and over the hall), see villaArchetype
   const S3 = add('Staircase', 3, [S], 'z1', { kind: 'stair', label: false });
   const roof = add(
-    'Roof Terrace',
+    'Terrace',
     3,
     [
       { x0: a - 0.15, z0: zh0, x1: b1 - 0.05, z1: zf - 0.4 },
