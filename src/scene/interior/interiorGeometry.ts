@@ -3,10 +3,10 @@ import { GeoBuilder } from '../arch/GeoBuilder';
 import { roofTerraceLayout } from '../arch/villaArchetype';
 import { T } from '../arch/atlas';
 import type { Plan, Room } from './plan';
-import { SIDES } from './plan';
+import { SIDES, sideSeg } from './plan';
 import { bakeLights, floorShade } from './kit/bake';
-import { Ctx, M, Placer, innerRect, wallFrame, type Box2, type WallFrame } from './kit/ctx';
-import { circulationSpots, roomSpots, type Hotspot } from './hotspots';
+import { Ctx, LINING, M, Placer, innerRect, wallFrame, type Box2, type WallFrame } from './kit/ctx';
+import { circulationSpots, exitSpots, roomSpots, type Hotspot } from './hotspots';
 import {
   FC_DROP,
   InteriorCeiling,
@@ -105,7 +105,20 @@ export function buildInteriorGeometry(p: Plan): InteriorGeometry {
       if (!isStair || f === 0) floors.push(InteriorFlooring(k, rc, y0, fin));
       if (!isStair || f === top) InteriorCeiling(k, room, rc, i, y1);
       const fc = hasFalseCeiling(room, rc, i);
-      for (const s of SIDES) InteriorWalls(k, p, room, i, rc, s, y0, y1, fin, fc);
+      // the stair well runs on through the slab to the next floor: its walls do too (else the
+      // slab band beside each flight shows the shell's back faces), with lintels over its archways
+      const wallTop = isStair && f < top ? p.levels[f + 1] : y1;
+      for (const s of SIDES) InteriorWalls(k, p, room, i, rc, s, y0, wallTop, fin, fc);
+      if (wallTop > y1)
+        for (const g of p.gaps) {
+          if (g.room !== room.id || g.rect !== i || g.kind !== 'open') continue;
+          const seg = sideSeg(rc, g.side);
+          const face = seg.line + (seg.axis === 'x' ? seg.n[0] : seg.n[1]) * LINING;
+          const a = Math.min(seg.line, face) - 0.02;
+          const b = Math.max(seg.line, face);
+          if (seg.axis === 'x') k.box(a, y1, g.t0, b, wallTop, g.t1, M.paint(fin.wall));
+          else k.box(g.t0, y1, a, g.t1, wallTop, b, M.paint(fin.wall));
+        }
     });
     const all: WallFrame[][] = room.rects.map((_, i) => SIDES.map((s) => wallFrame(p, room, i, s)));
     const frames = Object.fromEntries(all[0].map((fr) => [fr.side, fr])) as RoomCtx['frames'];
@@ -147,7 +160,7 @@ export function buildInteriorGeometry(p: Plan): InteriorGeometry {
     outOpaque: oo.toGeometry({ tile: true, color: true }),
     outLit: og.toGeometry({ glow: true, color: true }),
     report,
-    spots: [...spots, ...circulationSpots(p)],
+    spots: exitSpots(p, [...spots, ...circulationSpots(p)], furniture),
     furniture,
   };
 }

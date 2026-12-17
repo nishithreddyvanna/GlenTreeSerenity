@@ -81,6 +81,24 @@ export function MapBackdrop() {
       attributionControl: { compact: true },
     });
     m.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+    // imagery credit (required by the imagery terms): kept, but folded into its small (i) button —
+    // maplibre opens the compact credit on start; fold it until the viewer opens it
+    let creditTouched = false;
+    const foldCredit = () => {
+      const el = m.getContainer().querySelector<HTMLDetailsElement>('.maplibregl-ctrl-attrib');
+      if (!el || creditTouched) return;
+      if (!el.dataset.folded) {
+        el.dataset.folded = '1';
+        el.querySelector('summary')?.addEventListener('click', () => {
+          creditTouched = true;
+        });
+      }
+      el.removeAttribute('open');
+      el.classList.remove('maplibregl-compact-show');
+    };
+    m.on('styledata', foldCredit);
+    m.on('sourcedata', foldCredit);
+    m.on('resize', foldCredit);
 
     // add our layers as soon as the (inline) style is ready — 'load' would wait for satellite tiles
     // far out (surroundings / routes) the project's floating labels would cover the map: hide them

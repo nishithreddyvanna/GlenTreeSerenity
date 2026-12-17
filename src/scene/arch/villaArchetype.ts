@@ -120,7 +120,18 @@ export function buildVillaArchetype(cls: SizeClass, opts: { stairHole?: [number,
     o.boxMinMax(E.x0, yG + E.h, zb0, E.x1, yG + E.h + fr, zb1, portal);
     // warm downlight strip in the portal head
     g.boxMinMax(E.x0 + 0.15, yG + E.h - 0.012, zf + 0.04, E.x1 - 0.15, yG + E.h, zf + 0.12, { color: LIGHT_FIXTURE, glow: 6 });
-    pivotDoorLeaf(o, E.x0, yG, zf - 0.07, E.x1 - E.x0, E.h);
+    // the door stands open on every villa (pivoted 0.3 m in from its left edge, turned into the foyer)
+    const D = openMainDoor(cls);
+    o.frame(D.pivot[0], yG, D.pivot[2], D.angle, () => pivotDoorLeaf(o, -D.off, 0, -0.035, E.x1 - E.x0, E.h));
+    // a warm foyer behind it (the visited villa draws its real interior instead, see ActiveVilla)
+    const V = vestibule(cls);
+    const wall = { tile: T.STUCCO };
+    o.boxMinMax(V.x0, yG, V.z0, V.x1, yG + V.h, V.z0 + 0.05, wall);
+    o.boxMinMax(V.x0, yG, V.z0, V.x0 + 0.05, yG + V.h, V.z1, wall);
+    o.boxMinMax(V.x1 - 0.05, yG, V.z0, V.x1, yG + V.h, V.z1, wall);
+    o.boxMinMax(V.x0, yG + V.h - 0.05, V.z0, V.x1, yG + V.h, V.z1, { tile: T.TEAK });
+    o.boxMinMax(V.x0, yG - 0.02, V.z0, V.x1, yG + 0.005, V.z1, { tile: T.STONE_BEIGE });
+    g.boxMinMax((V.x0 + V.x1) / 2 - 0.2, yG + 1.7, V.z0 + 0.05, (V.x0 + V.x1) / 2 + 0.2, yG + 2.1, V.z0 + 0.09, { color: LIGHT_FIXTURE, glow: 3 });
   }
   // window on the porch back wall
   g.quadZ(px0 + 0.8, sx1 - 0.9, yG + 0.9, yF - 0.7, zb + 0.03, { color: GLASS_WARM, glow: 1.1 });
@@ -307,6 +318,21 @@ export function mainEntrance(cls: SizeClass) {
   const porchW = cls === 200 ? 4.9 : cls === 267 ? 5.6 : 5.9;
   const px0 = sx1 - porchW;
   return { x0: px0 - 1.55, x1: px0 - 0.55, h: 2.6 };
+}
+
+/** the main door standing open: pivot (villa-local, at the GF level) and turn about it */
+export function openMainDoor(cls: SizeClass) {
+  const E = mainEntrance(cls);
+  const off = 0.3;
+  const zf = ARCHETYPE_DIMS[cls].D / 2 - (cls !== 200 ? 5.1 : 4.6);
+  return { off, angle: 1.4, pivot: [E.x0 + off, 0.5, zf - 0.035] as [number, number, number], zf };
+}
+
+/** the small foyer box seen through the open door of a villa that is not being visited */
+export function vestibule(cls: SizeClass) {
+  const E = mainEntrance(cls);
+  const { zf } = openMainDoor(cls);
+  return { x0: E.x0 - 0.5, x1: E.x1 + 0.5, z0: zf - 2.2, z1: zf - 0.08, h: 2.95 };
 }
 
 /**

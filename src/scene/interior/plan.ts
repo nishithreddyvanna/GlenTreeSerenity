@@ -426,7 +426,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   link(foyer, H0, 'open');
   linkAll(fbG, foyer);
   linkAll(rbG, H0);
-  link(porch, H0, 'door', 0.9, b + 1.0);
+  // (no side door from the car porch: the main pivot door is the house's one entrance)
   const doorX = b - 1.05;
   toGarden(foyer, 0, 'z1', doorX - 0.5, doorX + 0.5, 'door', 2.6); // the shell's tall pivot door (villaArchetype mainEntrance)
   links.push({ a: `${porch.id}#0`, b: 'out', pts: [[(b + cG) / 2, zf + cant - 0.4], [(b + cG) / 2, zf + cant + 0.9]] });
@@ -566,6 +566,60 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
     { axis: 'z', line: hallFront, t0: ffL1 + 0.15, t1: sx1 - 0.5, y0: yS + 0.06, y1: yR - 0.35 },
     { axis: 'x', line: sx0, t0: zr + 1.2, t1: zr + 2.8, y0: yS + 0.8, y1: yR - 0.7 },
   ];
+
+  /** removes a link and the gap pair it passes through (the opening becomes wall) */
+  const dropLink = (l: Link) => {
+    links.splice(links.indexOf(l), 1);
+    const ends = [l.a, l.b].filter((n) => n !== 'out');
+    const mid = l.pts.reduce((a, b) => [a[0] + b[0] / l.pts.length, a[1] + b[1] / l.pts.length], [0, 0]);
+    for (let j = gaps.length - 1; j >= 0; j--) {
+      const g = gaps[j];
+      if (!ends.includes(`${g.room}#${g.rect}`)) continue;
+      const room = rooms.find((r) => r.id === g.room)!;
+      const seg = sideSeg(room.rects[g.rect], g.side);
+      const tMid = seg.axis === 'x' ? mid[1] : mid[0];
+      const lineD = Math.abs((seg.axis === 'x' ? mid[0] : mid[1]) - seg.line);
+      if (lineD < 0.1 && tMid >= g.t0 - 0.01 && tMid <= g.t1 + 0.01) gaps.splice(j, 1);
+    }
+  };
+  const nodeRoom = (n: string) => (n === 'out' ? null : rooms.find((r) => r.id === n.split('#')[0]) ?? null);
+
+  // ---- shell piers standing in the front decks (villaArchetype): solid for walking, and no way
+  // through them (the second-floor front balcony is two decks either side of the frame pier)
+  const piers: { x0: number; z0: number; x1: number; z1: number; y0: number; y1: number }[] = [
+    { x0: ffL1 - 0.05, z0: zf - 1.9, x1: ffL1 + 0.28, z1: zf + cant + 0.3, y0: yF - 0.42, y1: yR + 0.5 }, // white stucco frame
+    { x0: sx1 - 0.35, z0: zf - 1.9, x1: sx1 + 0.05, z1: zf + cant + 0.3, y0: yF - 0.42, y1: yR + 0.5 },
+    ...(cls === 300 ? [{ x0: sx0 - 0.25, z0: zf - 0.6, x1: sx0 + 0.35, z1: zf + cant + 0.15, y0: yG, y1: yS + 1.05 }] : []), // stone pier
+  ];
+  for (const { x0, z0, x1, z1, y0, y1 } of piers) {
+    walls.push({ x0, z0, x1, z1: z0, y0, y1 }, { x0, z0: z1, x1, z1, y0, y1 }, { x0, z0, x1: x0, z1, y0, y1 }, { x0: x1, z0, x1, z1, y0, y1 });
+  }
+  const crossesPier = (l: Link, floor: number) => {
+    const y = levels[floor] + 1;
+    const [a, b] = [l.pts[0], l.pts[l.pts.length - 1]];
+    return piers.some((q) => {
+      if (y < q.y0 || y > q.y1) return false;
+      for (let k = 0; k <= 20; k++) {
+        const x = a[0] + ((b[0] - a[0]) * k) / 20;
+        const z = a[1] + ((b[1] - a[1]) * k) / 20;
+        if (x > q.x0 - 0.05 && x < q.x1 + 0.05 && z > q.z0 - 0.05 && z < q.z1 + 0.05) return true;
+      }
+      return false;
+    });
+  };
+  for (const l of [...links]) {
+    const ra = nodeRoom(l.a);
+    const rb = nodeRoom(l.b);
+    const floor = ra?.floor ?? rb?.floor ?? 0;
+    if ((!ra || !rb || ra.floor === rb.floor) && crossesPier(l, floor)) dropLink(l);
+  }
+
+  // ---- rooms too thin to use are drawn as solid wall mass (interiorGeometry): no doors into them
+  const MIN_ROOM = 0.6;
+  const sliver = new Set(
+    rooms.filter((r) => r.kind !== 'stair' && r.rects.length && Math.min(r.rects[0].x1 - r.rects[0].x0, r.rects[0].z1 - r.rects[0].z0) < MIN_ROOM).map((r) => r.id),
+  );
+  for (const l of [...links]) if ([l.a, l.b].some((n) => sliver.has(n.split('#')[0]))) dropLink(l);
 
   const centre = (r: Rect): Rect => r;
   return {

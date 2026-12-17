@@ -31,15 +31,15 @@ function VillaWalkBar({ n }: { n: number }) {
         ? 'terrace'
         : (['g', 'f1', 'f2'] as const)[room.floor];
   return (
-    <div className="mt-2.5 flex flex-wrap items-center gap-2">
-      <span className="flex min-w-0 items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11.5px] text-ivory">
+    <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+      <span className="flex w-full min-w-0 items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11.5px] text-ivory sm:w-auto sm:gap-2">
         <DoorOpen className="h-3.5 w-3.5 shrink-0 text-gold" />
-        <span className="font-semibold">Villa {n}</span>
+        <span className="whitespace-nowrap font-semibold">Villa {n}</span>
         <span className="text-gold-soft">·</span>
         <span className="truncate">{room ? `${FLOOR_LABEL[room.floor]} · ${room.name}` : 'Garden'}</span>
-        {spec?.size && <span className="font-mono text-[10.5px] text-gold-soft tabular-nums">{spec.size}</span>}
+        {spec?.size && <span className="hidden font-mono text-[10.5px] text-gold-soft tabular-nums sm:inline">{spec.size}</span>}
       </span>
-      <div role="group" aria-label="Go to" className="inline-flex flex-wrap rounded-full border border-white/10 bg-navy-deep/60 p-0.5">
+      <div role="group" aria-label="Go to" className="inline-flex flex-wrap justify-center rounded-full border border-white/10 bg-navy-deep/60 p-0.5">
         {SPOTS.map((sp) => (
           <button
             key={sp.spot}
@@ -47,7 +47,7 @@ function VillaWalkBar({ n }: { n: number }) {
             title={sp.title}
             onClick={() => onSpot(sp.spot)}
             className={
-              'rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors ' +
+              'min-h-[32px] rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors sm:min-h-0 sm:px-3 ' +
               (current === sp.spot ? 'bg-gold text-navy' : 'text-ivory/75 hover:text-gold')
             }
           >
@@ -58,7 +58,7 @@ function VillaWalkBar({ n }: { n: number }) {
       <button
         type="button"
         onClick={() => st().selectVilla(n, { fly: false })}
-        className="flex items-center gap-1.5 rounded-full border border-gold/20 bg-navy-deep/40 px-3 py-1 text-[11.5px] text-ivory/90 transition-colors hover:border-gold/60 hover:text-gold"
+        className="flex min-h-[32px] items-center gap-1.5 rounded-full border border-gold/20 bg-navy-deep/40 px-3 py-1 text-[11.5px] sm:min-h-0 text-ivory/90 transition-colors hover:border-gold/60 hover:text-gold"
       >
         <Info className="h-3 w-3 text-gold" /> Details
       </button>
@@ -73,8 +73,8 @@ export function WalkModeHud() {
   if (viewMode !== 'streetWalk' || walkVilla == null) return null;
 
   return (
-    <div className="pointer-events-none fixed bottom-[5.75rem] left-1/2 z-30 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 justify-center">
-      <div className="glass pointer-events-auto rounded-2xl px-3 pb-2.5 pt-0">
+    <div className="pointer-events-none fixed bottom-[5.25rem] left-1/2 z-30 flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 justify-center sm:bottom-[5.75rem]">
+      <div className="glass pointer-events-auto min-w-0 rounded-2xl px-2.5 pb-2.5 pt-0 sm:px-3">
         <VillaWalkBar n={walkVilla} />
       </div>
     </div>

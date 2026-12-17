@@ -29,6 +29,7 @@ import {
 import type { ConnectivityCategory, ConnectivityItem } from '../types/serenity';
 import { cx } from './ui/controls';
 import { HUD, useViewportWidth } from './ui/layout';
+import { SheetGrip, sheetStyle, useSheet } from './ui/MobileSheet';
 
 const CATEGORY_ICON: Record<ConnectivityCategory, ReactNode> = {
   'Major Connectivity': <Plane size={14} />,
@@ -56,6 +57,7 @@ export function NearbyPanel() {
   const { connectivity } = useData();
   const width = useViewportWidth();
   const narrow = width < HUD.narrowBreakpoint;
+  const sheet = useSheet(open);
 
   const [active, setActive] = useState<Active | null>(null);
   const activeRef = useRef<Active | null>(null);
@@ -195,8 +197,11 @@ export function NearbyPanel() {
     <aside
       aria-label="Nearby places and directions"
       className="glass hud-anim-slide pointer-events-auto fixed z-40 flex flex-col overflow-hidden rounded-2xl"
-      style={{ top: HUD.top, bottom: 12, right: 12, ...(narrow ? { left: 12, top: 'auto', maxHeight: '58vh' } : { width: HUD.drawerWidth }) }}
+      style={narrow ? sheetStyle(sheet.mini, '58vh') : { top: HUD.top, bottom: 12, right: 12, width: HUD.drawerWidth }}
     >
+      {narrow && <SheetGrip title="Nearby and directions" mini={sheet.mini} onToggle={sheet.toggle} onClose={() => setOpen(false)} />}
+      {!(narrow && sheet.mini) && (
+      <>
       {/* header */}
       <div className="px-5 pb-3 pt-4">
         <div className="flex items-center justify-between">
@@ -336,6 +341,8 @@ export function NearbyPanel() {
           List times are from the Glentree Serenity brochure. Routes use OpenStreetMap road data (or Google Maps with live traffic, if connected); actual drive times vary.
         </p>
       </div>
+      </>
+      )}
     </aside>
   );
 }

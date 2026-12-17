@@ -29,6 +29,7 @@ import { STATUS_COLORS, STATUS_LABELS, fmtInt } from '../lib/theme';
 import type { FloorKey, RoomSpec, VillaRecord, VillaSpot } from '../types/serenity';
 import { cx } from './ui/controls';
 import { HUD, useViewportWidth } from './ui/layout';
+import { SheetGrip, sheetStyle, useSheet } from './ui/MobileSheet';
 
 const FLOORS: { key: FloorKey; label: string; long: string }[] = [
   { key: 'gf', label: 'GF', long: 'Ground Floor' },
@@ -43,6 +44,7 @@ export function VillaDetailDrawer() {
   const villa = selected != null ? data.villaByNumber.get(selected) ?? null : null;
   const width = useViewportWidth();
   const narrow = width < HUD.narrowBreakpoint;
+  const sheet = useSheet(selected);
 
   useEffect(() => {
     if (!villa) return;
@@ -67,8 +69,11 @@ export function VillaDetailDrawer() {
     <aside
       aria-label={`Villa ${villa.villaNumber} details`}
       className="glass hud-anim-slide pointer-events-auto fixed z-40 flex flex-col overflow-hidden rounded-2xl"
-      style={{ top: HUD.top, bottom: 12, right: 12, ...(narrow ? { left: 12 } : { width: HUD.drawerWidth }) }}
+      style={narrow ? sheetStyle(sheet.mini) : { top: HUD.top, bottom: 12, right: 12, width: HUD.drawerWidth }}
     >
+      {narrow && <SheetGrip title={`Villa ${villa.villaNumber} details`} mini={sheet.mini} onToggle={sheet.toggle} onClose={() => useTourStore.getState().selectVilla(null)} />}
+      {!(narrow && sheet.mini) && (
+      <>
       <DrawerHeader villa={villa} />
       <div className="gold-hairline mx-5" />
       <div key={villa.villaNumber} className="hud-scroll hud-anim-fade min-h-0 flex-1 space-y-5 overflow-y-auto px-5 pb-6 pt-4">
@@ -83,6 +88,8 @@ export function VillaDetailDrawer() {
           {villa.isCorner && ' Corner / custom plot areas are indicative — mapped per master plan.'} Availability shown is a local demo status.
         </p>
       </div>
+      </>
+      )}
     </aside>
   );
 }

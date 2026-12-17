@@ -17,6 +17,7 @@ import { rigEvents } from './scene/CameraRig';
 if (import.meta.env.DEV) {
   window.__tour = useTourStore;
   Object.assign(window, { __mapView: mapView, __sceneBus: sceneBus, __rig: rigEvents });
+  void import('./qa/houseWalker');
 }
 
 createRoot(document.getElementById('root')!).render(

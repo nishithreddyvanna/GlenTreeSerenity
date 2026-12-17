@@ -3,17 +3,18 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useTourStore } from '../../store/useTourStore';
 import { useData } from '../../lib/data';
-import { buildVillaArchetype, ARCHETYPE_DIMS, mainEntrance, pivotDoorLeaf, roofTerraceLayout } from '../arch/villaArchetype';
+import { buildVillaArchetype, ARCHETYPE_DIMS, mainEntrance, openMainDoor, pivotDoorLeaf, roofTerraceLayout, vestibule } from '../arch/villaArchetype';
 import { villaMatrix } from '../arch/villaPlacement';
 import { acquireArchMaterials, createClippedArchMaterials, noRaycast, releaseArchMaterials } from '../materials/archMaterials';
 import { GeoBuilder } from '../arch/GeoBuilder';
 import { T } from '../arch/atlas';
 import { getPlan, setFurniture, setSpots } from './layout';
+import { LINING } from './kit/ctx';
 import { buildInteriorGeometry } from './interiorGeometry';
-import { cutBox, cutShellSeams } from './shellSeams';
+import { cutBox, cutShellSeams, punchBox } from './shellSeams';
 import { InteriorHotspots } from './InteriorHotspots';
 import { acquireInteriorMaterials, createClippedInteriorMaterials, releaseInteriorMaterials } from './materials/interiorMaterial';
-import type { Plan } from './plan';
+import { sideSeg, type Plan } from './plan';
 import type { SizeClass } from '../../types/serenity';
 
 const built = new Map<
@@ -33,7 +34,61 @@ function buildFor(cls: SizeClass, plan: Plan) {
     opaque = c.geo;
     if (c.cut) doors.push(d);
   }
-  const shell = { ...raw, opaque };
+  // the stand-in foyer behind the open door (the real one is drawn here)
+  const V = vestibule(cls);
+  opaque = cutBox(opaque, { x0: V.x0 - 0.01, x1: V.x1 + 0.01, z0: V.z0 - 0.01, z1: V.z1 + 0.01, y0: plan.levels[0] - 0.03, y1: plan.levels[0] + V.h + 0.01 }).geo;
+  raw.lit = cutBox(raw.lit, { x0: V.x0, x1: V.x1, z0: V.z0, z1: V.z0 + 0.1, y0: plan.levels[0] + 1.6, y1: plan.levels[0] + 2.2 }).geo;
+  // the sliding glass doors of the plan (lounge → balcony, hall → verandah, bedroom → balcony) open
+  // through the shell's full-width glazing: punch the glass and drop its mullions there
+  let lit = raw.lit;
+  for (const g of plan.gaps) {
+    if (g.kind !== 'slide') continue;
+    const room = plan.rooms.find((r) => r.id === g.room);
+    if (!room) continue;
+    const seg = sideSeg(room.rects[g.rect], g.side);
+    const y0 = plan.levels[room.floor] - 0.02;
+    const y1 = plan.levels[room.floor] + (g.head ?? 2.4);
+    const box = (pad: number) =>
+      seg.axis === 'z'
+        ? { x0: g.t0 - pad, x1: g.t1 + pad, y0, y1, z0: seg.line - 0.25, z1: seg.line + 0.25 }
+        : { x0: seg.line - 0.25, x1: seg.line + 0.25, y0, y1, z0: g.t0 - pad, z1: g.t1 + pad };
+    opaque = cutBox(opaque, { ...box(0.06), y1: y1 + 0.6 }).geo;
+    lit = punchBox(lit, box(0));
+  }
+  // shell masses that run through rooms (the stucco frame pier, the hall block's side face, …)
+  // show their exterior plaster inside: cut every shell face out of each indoor room's volume
+  // (inside its linings) and out of every room-to-room doorway
+  const top = plan.levels.length - 1;
+  for (const room of plan.rooms) {
+    if (room.kind === 'out' || room.kind === 'lift') continue;
+    const y0 = plan.levels[room.floor] + 0.01;
+    const y1 = room.kind === 'stair' && room.floor < top ? plan.levels[room.floor + 1] - 0.01 : plan.ceilings[room.floor] - 0.01;
+    for (const r of room.rects) {
+      const m = LINING + 0.01;
+      if (r.x1 - r.x0 < 2 * m + 0.05 || r.z1 - r.z0 < 2 * m + 0.05) continue;
+      opaque = punchBox(opaque, { x0: r.x0 + m, x1: r.x1 - m, z0: r.z0 + m, z1: r.z1 - m, y0, y1 });
+    }
+  }
+  for (const g of plan.gaps) {
+    const room = plan.rooms.find((r) => r.id === g.room);
+    if (!room || room.kind === 'out') continue;
+    const seg = sideSeg(room.rects[g.rect], g.side);
+    // only doorways between two rooms (a garden door is the shell's own)
+    const pair = plan.gaps.some((h) => {
+      if (h === g || h.room === g.room || Math.abs(h.t0 - g.t0) > 0.01 || Math.abs(h.t1 - g.t1) > 0.01) return false;
+      const hr = plan.rooms.find((r) => r.id === h.room);
+      return !!hr && hr.kind !== 'out' && hr.floor === room.floor && Math.abs(sideSeg(hr.rects[h.rect], h.side).line - seg.line) < 0.03;
+    });
+    if (!pair) continue;
+    const y0 = plan.levels[room.floor] + 0.01;
+    const y1 = y0 + (g.kind === 'open' ? plan.ceilings[room.floor] - plan.levels[room.floor] - 0.02 : (g.head ?? (g.kind === 'slide' ? 2.4 : 2.15)));
+    const box =
+      seg.axis === 'z'
+        ? { x0: g.t0, x1: g.t1, y0, y1, z0: seg.line - 0.3, z1: seg.line + 0.3 }
+        : { x0: seg.line - 0.3, x1: seg.line + 0.3, y0, y1, z0: g.t0, z1: g.t1 };
+    opaque = punchBox(opaque, box);
+  }
+  const shell = { ...raw, opaque, lit };
   const inside = buildInteriorGeometry(plan);
   setFurniture(cls, inside.furniture);
   setSpots(cls, inside.spots);
@@ -105,7 +160,7 @@ function ActiveVillaModel({ villaNumber }: { villaNumber: number }) {
   ];
 
   return (
-    <group position={pos} quaternion={quat} scale={scl}>
+    <group position={pos} quaternion={quat} scale={scl} name="active-villa">
       {meshes.map(([g, m, ro], i) => (
         <instancedMesh
           key={i}
@@ -150,15 +205,16 @@ interface DoorSpec {
  * left edge and turned ~80° into the foyer, its short side swinging out onto the step */
 function mainDoor(cls: SizeClass, p: Plan): DoorSpec {
   const E = mainEntrance(cls);
+  const D = openMainDoor(cls);
   const y = p.levels[0];
   const zf = p.key.zf;
   const w = E.x1 - E.x0;
-  const off = 0.3;
   return {
-    cut: { x0: E.x0 - 0.01, y0: y - 0.01, z0: zf - 0.16, x1: E.x1 + 0.01, y1: y + E.h + 0.01, z1: zf + 0.09 },
-    pivot: [E.x0 + off, y, zf - 0.035],
-    angle: 1.4,
-    build: (o) => pivotDoorLeaf(o, -off, 0, -0.035, w, E.h),
+    // the shell's leaf already stands open: lift it out (its swing box) and draw it on its own
+    cut: { x0: E.x0 - 0.12, y0: y - 0.01, z0: zf - w - 0.2, x1: E.x0 + D.off + 0.35, y1: y + E.h + 0.01, z1: zf + 0.45 },
+    pivot: [D.pivot[0], y, zf - 0.035],
+    angle: D.angle,
+    build: (o) => pivotDoorLeaf(o, -D.off, 0, -0.035, w, E.h),
   };
 }
 

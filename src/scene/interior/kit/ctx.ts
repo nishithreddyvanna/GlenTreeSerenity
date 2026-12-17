@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GeoBuilder, type PrimOpts } from '../../arch/GeoBuilder';
 import { IT } from '../materials/interiorAtlas';
-import { sideSeg, type Gap, type Plan, type Rect, type Room, type Side } from '../plan';
+import { sideSeg, subtract, type Gap, type Plan, type Rect, type Room, type Side } from '../plan';
 
 /**
  * Interior build kit: a context that writes geometry into the interior builders while tracking
@@ -174,6 +174,10 @@ export interface WallFrame {
   xz(u: number, v: number): [number, number];
 }
 
+/** wall kept clear either side of a doorway (casing + a little wall) / narrowest window kept */
+export const DOOR_MARGIN = 0.15;
+export const MIN_WINDOW = 0.45;
+
 export function innerRect(rc: Rect): Rect {
   return { x0: rc.x0 + LINING, z0: rc.z0 + LINING, x1: rc.x1 - LINING, z1: rc.z1 - LINING };
 }
@@ -226,9 +230,14 @@ export function wallFrame(p: Plan, room: Room, i: number, side: Side): WallFrame
   for (const w of p.windows) {
     if (w.axis !== seg.axis || Math.abs(w.line - seg.line) > 0.55 || w.y1 <= y0 || w.y0 >= y1) continue;
     if (w.t1 <= seg.t0 || w.t0 >= seg.t1) continue;
+    // a window never runs through a doorway (its casing and the door leaf need solid wall)
+    const doors = openings.filter((o) => o.kind !== 'window').map((o) => [o.u0 - DOOR_MARGIN, o.u1 + DOOR_MARGIN] as [number, number]);
     const a = toU(Math.max(seg.t0, w.t0));
     const b = toU(Math.min(seg.t1, w.t1));
-    openings.push({ u0: Math.min(a, b), u1: Math.max(a, b), kind: 'window', y0: Math.max(0, w.y0 - y0), y1: Math.min(y1, w.y1) - y0 });
+    for (const [u0, u1] of subtract(Math.min(a, b), Math.max(a, b), doors)) {
+      if (u1 - u0 < MIN_WINDOW) continue;
+      openings.push({ u0, u1, kind: 'window', y0: Math.max(0, w.y0 - y0), y1: Math.min(y1, w.y1) - y0 });
+    }
   }
   return { side, U, V, rotY, openings, xz };
 }

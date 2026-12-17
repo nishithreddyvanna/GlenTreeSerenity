@@ -361,6 +361,18 @@ export function VillaInteractionLayer() {
     if (id == null) return null;
     const v = villas[id];
     if (!v || !matchRef.current.has(v.villaNumber)) return null;
+    // walking inside this villa (e.g. on its roof terrace, above the proxy's top): its floor rings
+    // take the click, not "enter the house" (which walks back to the ground-floor door)
+    if (useTourStore.getState().walkVilla === v.villaNumber) {
+      const c = sceneBus.cameraPosition;
+      const dx = c.x - v.positionXZ[0];
+      const dz = c.z - v.positionXZ[1];
+      const cos = Math.cos(v.rotationY);
+      const sin = Math.sin(v.rotationY);
+      const lx = dx * cos - dz * sin;
+      const lz = dx * sin + dz * cos;
+      if (Math.abs(lx) < v.footprintXZ[0] / 2 + 0.5 && Math.abs(lz) < v.footprintXZ[1] / 2 + 0.5) return null;
+    }
     return v;
   };
 

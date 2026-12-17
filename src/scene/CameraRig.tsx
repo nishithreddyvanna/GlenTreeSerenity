@@ -104,6 +104,9 @@ export const rigEvents = {
   enterHouse: (_v: VillaRecord) => {},
 };
 
+/** Dev-only QA access to the rig's internal state (the house walk-through tester drives it). */
+export const rigDebug: { rig: { current: unknown } | null } = { rig: null };
+
 /** within this distance (m) of a villa's front door, its interior opens up to the walker */
 const DOOR_REACH = 11;
 
@@ -186,11 +189,21 @@ export function CameraRig() {
     },
   });
 
+  if (import.meta.env.DEV) rigDebug.rig = rig;
+
   // ---------------------------------------------------------------------------------------------
   // helpers
   // ---------------------------------------------------------------------------------------------
-  const setPerspective = (fov: number) => {
+  const setPerspective = (lens: number) => {
     const aspect = size.width / Math.max(1, size.height);
+    // portrait (phones): open the lens so the view across stays wide enough to read a room
+    // (at least ~0.72 of the lens across, up to 100° up and down)
+    let fov = lens;
+    if (aspect < 1) {
+      const across = (0.72 * lens * Math.PI) / 180;
+      const need = (2 * Math.atan(Math.tan(across / 2) / aspect) * 180) / Math.PI;
+      fov = Math.min(100, Math.max(lens, need));
+    }
     if (camera.fov !== fov || camera.aspect !== aspect || camera.near !== 0.08) {
       camera.fov = fov;
       camera.aspect = aspect;
@@ -787,10 +800,14 @@ export function CameraRig() {
       const gx = next.x - w.pos.x;
       const gz = next.z - w.pos.z;
       const d = Math.hypot(gx, gz);
-      if (d < 0.2) {
+      // pass waypoints on the way (stop exactly only at the last one)
+      if (d < (w.route.length > 1 ? 0.3 : 0.06)) {
         w.route.shift();
       } else {
-        const s = Math.min(indoors ? ROUTE_SPEED : WALK_SPEED * 1.4, d * 3);
+        // ease out only towards the end of the whole route (not at every waypoint on the way)
+        let rest = d;
+        for (let i = 1; i < w.route.length; i++) rest += Math.hypot(w.route[i].x - w.route[i - 1].x, w.route[i].z - w.route[i - 1].z);
+        const s = Math.min(indoors ? ROUTE_SPEED : WALK_SPEED * 1.4, rest * 3);
         vx = (gx / d) * s;
         vz = (gz / d) * s;
         // face the way we walk unless a final heading is pending

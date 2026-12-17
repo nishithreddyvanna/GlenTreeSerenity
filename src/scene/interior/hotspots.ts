@@ -214,3 +214,79 @@ function longestView(walls: Wall[], x: number, z: number): [number, number] {
   }
   return [x + best.dx * 4, z + best.dz * 4];
 }
+
+type Seg = [number, number, number, number];
+function crosses(ax: number, az: number, bx: number, bz: number, s: Seg): boolean {
+  const [cx, cz, dx, dz] = s;
+  const d1 = (bx - ax) * (cz - az) - (bz - az) * (cx - ax);
+  const d2 = (bx - ax) * (dz - az) - (bz - az) * (dx - ax);
+  const d3 = (dx - cx) * (az - cz) - (dz - cz) * (ax - cx);
+  const d4 = (dx - cx) * (bz - cz) - (dz - cz) * (bx - cx);
+  return d1 * d2 < 0 && d3 * d4 < 0;
+}
+
+/**
+ * Dead ends: from a hotspot in a small room (toilet, study, closet…) often no other ring is in
+ * sight (InteriorHotspots shows only rings with a clear sight line), so there is nothing to click to
+ * leave. For every such spot, add a ring just past each doorway of its room, in the room beyond.
+ */
+export function exitSpots(p: Plan, spots: Hotspot[], furniture: (Box2 & { floor: number })[]): Hotspot[] {
+  const all = planWalls(p);
+  const wallsAt = p.levels.map((L) => all.filter((w) => w.y0 <= L + 1.2 && w.y1 >= L + 1.2).map((w) => [w.x0, w.z0, w.x1, w.z1] as Seg));
+  const sees = (a: { x: number; z: number; floor: number }, b: Hotspot) =>
+    b.floor === a.floor &&
+    Math.hypot(a.x - b.x, a.z - b.z) > 0.55 &&
+    Math.hypot(a.x - b.x, a.z - b.z) < 16 &&
+    !wallsAt[a.floor].some((w) => crosses(a.x, a.z, b.x, b.z, w));
+  const out = [...spots];
+  const added = new Set<string>();
+  const roomById = new Map(p.rooms.map((r) => [r.id, r]));
+  for (const s of spots) {
+    if (s.kind !== 'room' || spots.some((o) => o !== s && sees(s, o))) continue;
+    const node = s.id.split('.')[0]; // `${room}#${rect}`
+    const feet = furniture.filter((b) => b.floor === s.floor);
+    for (const l of p.links) {
+      if (l.a !== node && l.b !== node) continue;
+      const other = l.a === node ? l.b : l.a;
+      if (other === 'out') continue;
+      const [rid, ri] = other.split('#');
+      const room = roomById.get(rid);
+      if (!room || room.floor !== s.floor || room.kind === 'stair' || room.kind === 'lift') continue;
+      const rc = room.rects[Number(ri)];
+      // the link point on the far side of the door, then a little further in (clear of furniture)
+      const far = l.a === node ? l.pts[l.pts.length - 1] : l.pts[0];
+      const nearPt = l.a === node ? l.pts[0] : l.pts[l.pts.length - 1];
+      const dx = far[0] - nearPt[0];
+      const dz = far[1] - nearPt[1];
+      const dl = Math.hypot(dx, dz) || 1;
+      const own = roomById.get(node.split('#')[0])!;
+      const ownRc = own.rects[Number(node.split('#')[1])];
+      // prefer a ring just past the door (in sight from the spot); else one just inside it, by the door
+      type Cand = { x: number; z: number; mine: boolean };
+      const cands: Cand[] = [];
+      for (const ext of [0.35, 0.55, 0.2, 0.75, 0]) cands.push({ x: far[0] + (dx / dl) * ext, z: far[1] + (dz / dl) * ext, mine: false });
+      for (const ext of [0, 0.2]) cands.push({ x: nearPt[0] - (dx / dl) * ext, z: nearPt[1] - (dz / dl) * ext, mine: true });
+      const best = cands.find(
+        (c) =>
+          inRect(c.mine ? ownRc : rc, c.x, c.z, -0.2) &&
+          clearance(feet, c.x, c.z) >= 0.3 &&
+          sees(s, { id: '', kind: 'room', floor: s.floor, x: c.x, z: c.z, lookX: 0, lookZ: 0, label: '' }),
+      );
+      if (!best) continue;
+      const id = `${best.mine ? node : other}.x${s.id.replace(/[#.]/g, '_')}`;
+      if (added.has(id)) continue;
+      added.add(id);
+      out.push({
+        id,
+        kind: 'room',
+        floor: s.floor,
+        x: best.x,
+        z: best.z,
+        lookX: best.x + (dx / dl) * 3,
+        lookZ: best.z + (dz / dl) * 3,
+        label: best.mine ? `To ${room.name || 'Passage'}` : room.name || 'Passage',
+      });
+    }
+  }
+  return out;
+}

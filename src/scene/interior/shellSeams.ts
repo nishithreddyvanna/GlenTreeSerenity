@@ -195,3 +195,80 @@ export function cutBox(src: THREE.BufferGeometry, b: { x0: number; y0: number; z
   out.computeBoundingBox();
   return { geo: out, cut: (pos.count - keep.length) / 3 };
 }
+
+/**
+ * Punches an axis-aligned rectangular hole through flat, axis-aligned faces (glass panes, glazed
+ * walls) that cross a thin box (villa-local): triangles on a plane x = c or z = c inside the box's
+ * thickness are clipped to the parts outside the box's (along, y) rectangle. Other triangles are
+ * kept as they are. Vertex attributes are interpolated.
+ */
+export function punchBox(src: THREE.BufferGeometry, b: { x0: number; y0: number; z0: number; x1: number; y1: number; z1: number }) {
+  const geo = src.index ? src.toNonIndexed() : src.clone();
+  const pos = geo.attributes.position;
+  const names = Object.keys(geo.attributes);
+  const out: Record<string, number[]> = Object.fromEntries(names.map((k) => [k, []]));
+  let changed = false;
+  type V = { u: number; v: number; w: number[] }; // in-plane coords + barycentric weights of the source tri
+  const push = (t: number, poly: V[]) => {
+    for (let i = 1; i + 1 < poly.length; i++)
+      for (const p of [poly[0], poly[i], poly[i + 1]])
+        for (const k of names) {
+          const a = geo.attributes[k];
+          for (let c = 0; c < a.itemSize; c++) out[k].push(p.w[0] * a.getComponent(t, c) + p.w[1] * a.getComponent(t + 1, c) + p.w[2] * a.getComponent(t + 2, c));
+        }
+  };
+  const copy = (t: number) => {
+    for (const k of names) {
+      const a = geo.attributes[k];
+      for (let j = 0; j < 3; j++) for (let c = 0; c < a.itemSize; c++) out[k].push(a.getComponent(t + j, c));
+    }
+  };
+  /** clip a polygon to u·s >= lim·s on coordinate `key` */
+  const clip = (poly: V[], key: 'u' | 'v', lim: number, keepAbove: boolean): V[] => {
+    const res: V[] = [];
+    const inside = (p: V) => (keepAbove ? p[key] >= lim : p[key] <= lim);
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i];
+      const c = poly[(i + 1) % poly.length];
+      const ia = inside(a);
+      const ic = inside(c);
+      if (ia) res.push(a);
+      if (ia !== ic) {
+        const t = (lim - a[key]) / (c[key] - a[key]);
+        res.push({ u: a.u + (c.u - a.u) * t, v: a.v + (c.v - a.v) * t, w: a.w.map((x, j) => x + (c.w[j] - x) * t) });
+      }
+    }
+    return res;
+  };
+  for (let t = 0; t < pos.count; t += 3) {
+    const xs = [pos.getX(t), pos.getX(t + 1), pos.getX(t + 2)];
+    const ys = [pos.getY(t), pos.getY(t + 1), pos.getY(t + 2)];
+    const zs = [pos.getZ(t), pos.getZ(t + 1), pos.getZ(t + 2)];
+    const flatZ = Math.max(...zs) - Math.min(...zs) < 1e-4 && zs[0] >= b.z0 && zs[0] <= b.z1;
+    const flatX = Math.max(...xs) - Math.min(...xs) < 1e-4 && xs[0] >= b.x0 && xs[0] <= b.x1;
+    if (!flatZ && !flatX) {
+      copy(t);
+      continue;
+    }
+    const us = flatZ ? xs : zs;
+    const u0 = flatZ ? b.x0 : b.z0;
+    const u1 = flatZ ? b.x1 : b.z1;
+    if (Math.max(...us) <= u0 || Math.min(...us) >= u1 || Math.max(...ys) <= b.y0 || Math.min(...ys) >= b.y1) {
+      copy(t);
+      continue;
+    }
+    changed = true;
+    const tri: V[] = [0, 1, 2].map((j) => ({ u: us[j], v: ys[j], w: [j === 0 ? 1 : 0, j === 1 ? 1 : 0, j === 2 ? 1 : 0] }));
+    push(t, clip(tri, 'u', u0, false)); // left of the hole
+    push(t, clip(tri, 'u', u1, true)); // right of it
+    const mid = clip(clip(tri, 'u', u0, true), 'u', u1, false);
+    push(t, clip(mid, 'v', b.y0, false)); // below
+    push(t, clip(mid, 'v', b.y1, true)); // above
+  }
+  if (!changed) return src;
+  const res = new THREE.BufferGeometry();
+  for (const k of names) res.setAttribute(k, new THREE.BufferAttribute(new Float32Array(out[k]), geo.attributes[k].itemSize));
+  res.computeBoundingSphere();
+  res.computeBoundingBox();
+  return res;
+}

@@ -16,6 +16,7 @@ import { ModelLoader } from './scene/ModelLoader';
 import { PostProcessingRig } from './scene/PostProcessingRig';
 // ---- Interaction (Agent 3) ----
 import { VillaInteractionLayer } from './scene/VillaInteractionLayer';
+import { EntranceArrows } from './scene/EntranceArrows';
 import { AmenityPinsLayer } from './scene/AmenityPinsLayer';
 import { PlanNameMarkings } from './scene/PlanNameMarkings';
 import { CameraRig } from './scene/CameraRig';
@@ -38,6 +39,7 @@ import { PerfOverlay } from './components/PerfOverlay';
 // ---- QA / boot ----
 import { PerfProbe } from './scene/PerfProbe';
 import { SceneReady } from './scene/SceneReady';
+import { QAThreeHook } from './qa/QAThreeHook';
 
 /**
  * The satellite map with the 3D scene on top. In aerial view the map takes the input and drives
@@ -93,6 +95,7 @@ function SceneCanvas() {
           <ModelLoader />
         </group>
         <VillaInteractionLayer />
+        <EntranceArrows />
         <AmenityPinsLayer />
         <PlanNameMarkings visible={plan2d} />
         {eyeLevel && <PostProcessingRig />}
@@ -100,6 +103,7 @@ function SceneCanvas() {
       </Suspense>
       <CameraRig />
       <PerfProbe />
+      {import.meta.env.DEV && <QAThreeHook />}
     </Canvas>
     </div>
   );

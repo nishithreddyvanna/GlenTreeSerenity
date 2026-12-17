@@ -1,6 +1,6 @@
 import type { PrimOpts } from '../../arch/GeoBuilder';
 import { plane } from '../kit/bake';
-import { C, LINING, M, Placer, atWall, innerRect, swingsInto, type Ctx, type WallFrame } from '../kit/ctx';
+import { C, DOOR_MARGIN, LINING, MIN_WINDOW, M, Placer, atWall, innerRect, swingsInto, type Ctx, type WallFrame } from '../kit/ctx';
 import { curtainRod, drape } from '../kit/furniture';
 import { SIDES, sideSeg, subtract, type Plan, type Rect, type Room, type RoomKind, type Side } from '../plan';
 
@@ -135,7 +135,12 @@ export function InteriorWalls(k: Ctx, p: Plan, room: Room, i: number, rc: Rect, 
   const wins = p.windows
     .filter((w) => w.axis === seg.axis && Math.abs(w.line - seg.line) < 0.55 && w.y1 > y0 && w.y0 < y1 && w.t1 > seg.t0 && w.t0 < seg.t1)
     .map((w) => ({ t0: Math.max(seg.t0, w.t0), t1: Math.min(seg.t1, w.t1), y0: Math.max(y0, w.y0), y1: Math.min(y1, w.y1) }))
-    .filter((w) => !gaps.some((g) => g.t0 <= w.t0 + 0.01 && g.t1 >= w.t1 - 0.01));
+    // a window never runs through a doorway (same clipping as wallFrame)
+    .flatMap((w) =>
+      subtract(w.t0, w.t1, gaps.map((g) => [g.t0 - DOOR_MARGIN, g.t1 + DOOR_MARGIN] as [number, number]))
+        .filter(([a, b]) => b - a >= MIN_WINDOW)
+        .map(([t0, t1]) => ({ ...w, t0, t1 })),
+    );
   const [nx, nz] = seg.n;
   const face = seg.line + (seg.axis === 'x' ? nx : nz) * LINING;
   const innerKey = seg.axis === 'x' ? (nx > 0 ? 'px' : 'nx') : nz > 0 ? 'pz' : 'nz';
@@ -212,6 +217,8 @@ export function InteriorDoors(k: Ctx, p: Plan, room: Room, frames: WallFrame[][]
           k.box(o.u0 + 0.012, 0.005, 0.0, o.u0 + 0.052, 2.12, w, M.walnut);
           k.box(o.u0 + 0.052, 0.95, w - 0.12, o.u0 + 0.065, 1.35, w - 0.1, M.brass);
           k.box(o.u0 - 0.001, 0.95, w - 0.12, o.u0 + 0.012, 1.35, w - 0.1, M.brass);
+          // the open leaf is an obstacle: hotspots, routes and walking keep clear of it
+          k.footprint(o.u0, 0, o.u0 + 0.065, w);
         });
       }
     }

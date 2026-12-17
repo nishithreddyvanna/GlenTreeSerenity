@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { ArrowDown, ArrowUp, DoorOpen } from 'lucide-react';
 import { useTourStore } from '../../store/useTourStore';
 import { rigEvents } from '../CameraRig';
 import { planWalls } from './layout';
@@ -97,8 +95,6 @@ export function InteriorHotspots({ plan, spots }: { plan: Plan; spots: Hotspot[]
   const group = useRef<THREE.Group>(null);
   const viewMode = useTourStore((s) => s.viewMode);
   const [hover, setHover] = useState<string | null>(null);
-  /** spots in view, refreshed a few times a second (drives the labels) */
-  const [shown, setShown] = useState<Set<string>>(() => new Set());
   const meshes = useRef(new Map<string, THREE.Mesh>());
 
   const textures = useMemo(() => ({ room: ringTexture('room'), up: ringTexture('up'), down: ringTexture('down'), enter: ringTexture('enter') }), []);
@@ -136,7 +132,6 @@ export function InteriorHotspots({ plan, spots }: { plan: Plan; spots: Hotspot[]
     });
     const outside = eye.z > zFront + 0.2 || Math.abs(eye.x) > plan.W / 2;
     const refresh = ++frame.current % 5 === 0;
-    const next = refresh ? new Set<string>() : null;
     const pulse = 1 + Math.sin(clock.elapsedTime * 2.4) * 0.04;
     for (const s of spots) {
       const m = meshes.current.get(s.id);
@@ -147,12 +142,10 @@ export function InteriorHotspots({ plan, spots }: { plan: Plan; spots: Hotspot[]
         if (vis) vis = s.kind === 'enter' ? outside && floor === 0 : !outside && s.floor === floor;
         if (vis && s.kind !== 'enter') vis = !wallsByFloor[s.floor].some((w) => crosses(eye.x, eye.z, s.x, s.z, w));
         m.visible = vis;
-        if (vis) next!.add(s.id);
       }
       const k = hover === s.id ? 1.22 : pulse;
       m.scale.setScalar(k);
     }
-    if (next && (next.size !== shown.size || [...next].some((id) => !shown.has(id)))) setShown(next);
   });
 
   useEffect(() => {
@@ -178,11 +171,8 @@ export function InteriorHotspots({ plan, spots }: { plan: Plan; spots: Hotspot[]
     go(s);
   };
 
-  const pill =
-    'pointer-events-auto flex select-none items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/40 bg-navy-deep/80 px-3 py-1 text-[11.5px] font-semibold text-ivory shadow-lg backdrop-blur-md transition-colors hover:border-gold hover:text-gold';
-
   return (
-    <group ref={group}>
+    <group ref={group} name="interior-hotspots">
       {spots.map((s) => (
         <mesh
           key={s.id}
@@ -206,20 +196,6 @@ export function InteriorHotspots({ plan, spots }: { plan: Plan; spots: Hotspot[]
           onPointerOut={() => setHover((h) => (h === s.id ? null : h))}
         />
       ))}
-      {spots
-        .filter((s) => shown.has(s.id) && (s.kind !== 'room' || hover === s.id))
-        .map((s) => (
-          <Html key={`l-${s.id}`} position={[s.x, yOf(s) + (s.kind === 'room' ? 0.35 : 0.55), s.z]} center zIndexRange={[20, 0]}>
-            {s.kind === 'room' ? (
-              <div className={pill.replace('pointer-events-auto', 'pointer-events-none')}>{s.label}</div>
-            ) : (
-              <button type="button" className={pill} onClick={() => go(s)} onPointerEnter={() => setHover(s.id)} onPointerLeave={() => setHover(null)}>
-                {s.kind === 'up' ? <ArrowUp className="h-3.5 w-3.5 text-gold" /> : s.kind === 'down' ? <ArrowDown className="h-3.5 w-3.5 text-gold" /> : <DoorOpen className="h-3.5 w-3.5 text-gold" />}
-                {s.label}
-              </button>
-            )}
-          </Html>
-        ))}
     </group>
   );
 }
