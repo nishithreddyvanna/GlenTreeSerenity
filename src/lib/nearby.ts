@@ -1,6 +1,6 @@
 import maplibregl, { type GeoJSONSource, type Map as MLMap } from 'maplibre-gl';
 import { useTourStore } from '../store/useTourStore';
-import { mapView, hudPadding } from './mapView';
+import { mapView, hudPadding, is3D } from './mapView';
 import { kmBetween, toLngLat } from './mapGeo';
 
 /**
@@ -345,7 +345,8 @@ function routeCamera(m: MLMap, place: Place, geom: [number, number][] | null): m
     right: Math.max(0, want.right - cur.right),
   };
   const cam = m.cameraForBounds(b, { padding: pad, bearing: m.getBearing() }) || { center: m.getCenter(), zoom: m.getZoom() };
-  return { center: cam.center, zoom: Math.min(16, (cam.zoom ?? 12) - 0.1), bearing: m.getBearing(), pitch: m.getPitch() };
+  // directions read as a flat map (Nearby opens in 2D); a 3D view the user switched to is kept
+  return { center: cam.center, zoom: Math.min(16, (cam.zoom ?? 12) - 0.1), bearing: m.getBearing(), pitch: is3D() ? m.getPitch() : 0 };
 }
 
 function originPin(m: MLMap) {
@@ -426,7 +427,7 @@ export function clearRoute() {
 export function flyToSurroundings() {
   const m = mapView.map;
   if (!m) return;
-  m.flyTo({ center: origin(), zoom: 12.4, pitch: m.getPitch(), bearing: m.getBearing(), duration: 1600, essential: true, padding: hudPadding() });
+  m.flyTo({ center: origin(), zoom: 12.4, pitch: is3D() ? m.getPitch() : 0, bearing: m.getBearing(), duration: 1600, essential: true, padding: hudPadding() });
 }
 
 export { ROUTE_LAYERS };

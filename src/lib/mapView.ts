@@ -23,7 +23,23 @@ export const mapView = {
   /** called by the custom layer on every map frame (R3F renders the 3D scene here) */
   onRender: null as null | ((matrix: Float64Array | number[]) => void),
   listeners: new Set<Listener>(),
+  /** one-shot: the 2D/3D switch just made comes with its own flight, so applyMapView leaves the camera alone */
+  flightHandlesTilt: false,
 };
+
+/**
+ * Switch 2D ↔ 3D when the caller is about to fly the camera itself (that flight sets the new pitch;
+ * the usual tilt ease would cancel it). Returns whether the view changed.
+ */
+export function switchMapViewForFlight(view: '2d' | '3d'): boolean {
+  const st = useTourStore.getState();
+  if (st.mapView === view) return false;
+  const m = mapView.map;
+  if (view === '2d' && m && m.getPitch() > 1) mapView.tilt3d = m.getPitch();
+  mapView.flightHandlesTilt = true;
+  st.setMapView(view);
+  return true;
+}
 
 export function setMap(m: MLMap | null) {
   mapView.map = m;
@@ -74,28 +90,39 @@ export function flyHome(duration = 1800) {
   m.flyTo({ ...cam, duration, essential: true });
 }
 
+/** pitch of the three-quarter front views */
+export const FRONT_PITCH = 58;
+
+/** Map bearing that looks back at a front facing local +Z rotated by rotationY, swung 0.55 rad aside. */
+export function frontBearing(rotationY: number): number {
+  // front normal in world space, then look back at the facade from one side
+  const bx = -Math.sin(rotationY);
+  const bz = -Math.cos(rotationY);
+  const a = 0.55;
+  return bearingTo(bx * Math.cos(a) - bz * Math.sin(a), bx * Math.sin(a) + bz * Math.cos(a));
+}
+
+/** Camera of a villa's three-quarter front view (3D). */
+export function villaFrontCamera(v: VillaRecord) {
+  return {
+    center: toLngLat(v.positionXZ[0], v.positionXZ[1]),
+    zoom: isMobile() ? 18.3 : 18.8,
+    pitch: FRONT_PITCH,
+    bearing: frontBearing(v.rotationY),
+  };
+}
+
 /** Three-quarter view of a villa front, like the elevation renders (reference: aerialTo). */
 export function flyToVillaFront(v: VillaRecord, duration = 1800) {
   const m = mapView.map;
   if (!m) return;
-  const r = v.rotationY;
-  // villa front normal in world space (local +Z rotated by rotationY)
-  const fx = Math.sin(r);
-  const fz = Math.cos(r);
-  // look back at the facade, swung 0.55 rad to one side
-  const bx = -fx;
-  const bz = -fz;
-  const a = 0.55;
-  const dx = bx * Math.cos(a) - bz * Math.sin(a);
-  const dz = bx * Math.sin(a) + bz * Math.cos(a);
-  const ll = toLngLat(v.positionXZ[0], v.positionXZ[1]);
-  const zoom = isMobile() ? 18.3 : 18.8;
+  const cam = villaFrontCamera(v);
   if (!is3D()) {
-    m.flyTo({ center: ll, zoom, duration, essential: true, padding: hudPadding() });
+    m.flyTo({ center: cam.center, zoom: cam.zoom, duration, essential: true, padding: hudPadding() });
     return;
   }
-  mapView.tilt3d = 58;
-  m.flyTo({ center: ll, zoom, pitch: 58, bearing: bearingTo(dx, dz), duration, essential: true, padding: hudPadding() });
+  mapView.tilt3d = FRONT_PITCH;
+  m.flyTo({ ...cam, duration, essential: true, padding: hudPadding() });
 }
 
 /** Pan (never rotate/tilt) so a villa is on screen and clear of the panels (reference: keepInView). */
@@ -164,12 +191,14 @@ export function northUp() {
 export function applyMapView(view: '2d' | '3d') {
   const m = mapView.map;
   if (!m) return;
+  const flight = mapView.flightHandlesTilt;
+  mapView.flightHandlesTilt = false;
   if (view === '3d') {
     m.doubleClickZoom.disable();
-    m.easeTo({ pitch: mapView.tilt3d || DEF_TILT, duration: 900 });
+    if (!flight) m.easeTo({ pitch: mapView.tilt3d || DEF_TILT, duration: 900 });
   } else {
-    if (m.getPitch() > 1) mapView.tilt3d = m.getPitch();
+    if (!flight && m.getPitch() > 1) mapView.tilt3d = m.getPitch();
     m.doubleClickZoom.enable();
-    m.easeTo({ pitch: 0, duration: 900 });
+    if (!flight) m.easeTo({ pitch: 0, duration: 900 });
   }
 }

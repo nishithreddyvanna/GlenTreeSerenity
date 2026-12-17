@@ -6,6 +6,7 @@ import { Building2, Footprints } from 'lucide-react';
 import { visitSpot } from '../lib/visits';
 import { useData } from '../lib/data';
 import { useTourStore } from '../store/useTourStore';
+import { mapView } from '../lib/mapView';
 import { AMENITY_CATEGORY_COLORS, fmtInt } from '../lib/theme';
 import type { AmenityRecord, ClubhouseRecord, PanoramaHotspot, ParkZone } from '../types/serenity';
 
@@ -38,16 +39,18 @@ function useRegister(registry: Registry, id: string, kind: LabelKind, pos: Vecto
   // must not clear the entry of the copy that is on screen now
   const attach = useCallback(
     (slot: 'el' | 'nameEl') => (node: HTMLDivElement | null) => {
-      if (!node) return;
+      // a discarded copy (its container already removed) can render after the live one: ignore it,
+      // or it would take the live label's place in the registry
+      if (!node || !node.isConnected) return;
       const entry = registry.current.get(id) ?? { kind, pos, el: null, nameEl: null };
       entry[slot] = node;
       entry.pos = pos;
       registry.current.set(id, entry);
+      // never delete the entry: a stale cleanup that runs after the live label attached would drop
+      // it, and that label would then never fade
       return () => {
         const e = registry.current.get(id);
-        if (!e || e[slot] !== node) return;
-        e[slot] = null;
-        if (!e.el && !e.nameEl) registry.current.delete(id);
+        if (e && e[slot] === node) e[slot] = null;
       };
     },
     [registry, id, kind, pos],
@@ -73,27 +76,38 @@ export function AmenityPinsLayer() {
     frame.current = (frame.current + 1) % 3;
     if (frame.current !== 0) return;
     const cam = state.camera.position;
-    const walk = useTourStore.getState().viewMode === 'streetWalk';
+    const st = useTourStore.getState();
+    const walk = st.viewMode === 'streetWalk';
+    // flat 2D plan seen from the top: every name stays up (the plan reads like a signed map);
+    // 3D aerial: a name only appears once you are near it, so the overview stays clean
+    const plan2d = st.mapView === '2d' && st.cameraDriver !== 'rig';
+    // "near" = zoomed in on it: flying to a park lands at zoom ≈ 18.25, an amenity ≈ 19, a villa front
+    // 18.8, a clubhouse view higher still; the whole-project overview sits around 16–17
+    const zoom = mapView.map?.getZoom() ?? 0;
+    const zPlace = fadeIn(zoom, 17.55, 17.85); // park & clubhouse names
+    const zPin = fadeIn(zoom, 17.95, 18.25); // numbered amenity pins, eye-level spots
+    // 2D: park & clubhouse names always; the numbered pins once a step in from the overview
+    const zPin2d = fadeIn(zoom, 16.75, 17.05);
     registry.current.forEach((e) => {
-      if (!e.el) return;
+      if (!e.el?.isConnected) return;
       const d = cam.distanceTo(e.pos);
       let o = 1;
       let near = false;
       switch (e.kind) {
         case 'amenity':
-          o = walk ? fadeOut(d, 70, 120) : fadeOut(d, 420, 560);
-          near = d < (walk ? 40 : 150);
+          o = plan2d ? zPin2d : walk ? fadeOut(d, 70, 120) : zPin * fadeOut(d, 170, 240);
+          near = walk ? d < 40 : plan2d ? zoom >= 18.6 : zoom >= 18.9 && d < 95;
           break;
         case 'pano':
           // eye-level spots (also in the dock's Eye level menu): only once zoomed in
-          o = walk ? fadeOut(d, 120, 190) : fadeOut(d, 420, 560);
-          near = d < (walk ? 55 : 230);
+          o = plan2d ? zPin2d : walk ? fadeOut(d, 120, 190) : zPin * fadeOut(d, 170, 240);
+          near = walk ? d < 55 : !plan2d && zoom >= 18.9 && d < 95;
           break;
         case 'park':
-          o = (walk ? fadeOut(d, 90, 150) : fadeOut(d, 950, 1200)) * fadeIn(d, 22, 48);
+          o = plan2d ? 1 : (walk ? fadeOut(d, 90, 150) : zPlace * fadeOut(d, 270, 350)) * fadeIn(d, 22, 48);
           break;
         case 'club':
-          o = (walk ? fadeOut(d, 140, 220) : fadeOut(d, 1000, 1250)) * fadeIn(d, 24, 52);
+          o = plan2d ? 1 : (walk ? fadeOut(d, 140, 220) : zPlace * fadeOut(d, 320, 400)) * fadeIn(d, 24, 52);
           break;
       }
       const s = e.el.style;
@@ -124,7 +138,7 @@ function AmenityPin({ a, registry }: { a: AmenityRecord; registry: Registry }) {
   const refs = useRegister(registry, `amenity-${a.code}`, 'amenity', pos);
   const accent = AMENITY_CATEGORY_COLORS[a.category];
   return (
-    <Html position={pos} zIndexRange={Z_RANGE}>
+    <Html position={pos} zIndexRange={Z_RANGE} className="amenity-label">
       <div ref={refs.root} className="group relative -translate-x-1/2 -translate-y-full select-none transition-opacity duration-300">
         <button
           type="button"
@@ -156,7 +170,7 @@ function PanoPin({ p, registry }: { p: PanoramaHotspot; registry: Registry }) {
   const pos = useMemo(() => new Vector3(p.positionXZ[0], y, p.positionXZ[1]), [p, y]);
   const refs = useRegister(registry, `pano-${p.id}`, 'pano', pos);
   return (
-    <Html position={pos} zIndexRange={Z_RANGE}>
+    <Html position={pos} zIndexRange={Z_RANGE} className="amenity-label">
       <div ref={refs.root} className="group relative -translate-x-1/2 -translate-y-1/2 select-none transition-opacity duration-300">
         <button
           type="button"
@@ -185,7 +199,7 @@ function ParkLabel({ park, registry }: { park: ParkZone; registry: Registry }) {
   const pos = useMemo(() => new Vector3(park.centerXZ[0], 7, park.centerXZ[1]), [park]);
   const refs = useRegister(registry, `park-${park.id}`, 'park', pos);
   return (
-    <Html position={pos} zIndexRange={Z_RANGE}>
+    <Html position={pos} zIndexRange={Z_RANGE} className="amenity-label">
       <div ref={refs.root} className="-translate-x-1/2 -translate-y-1/2 select-none transition-opacity duration-300">
         <button
           type="button"
@@ -212,7 +226,7 @@ function ClubLabel({ club, registry }: { club: ClubhouseRecord; registry: Regist
   const pos = useMemo(() => new Vector3(club.positionXZ[0], club.heightM + 5, club.positionXZ[1]), [club]);
   const refs = useRegister(registry, `club-${club.id}`, 'club', pos);
   return (
-    <Html position={pos} zIndexRange={Z_RANGE}>
+    <Html position={pos} zIndexRange={Z_RANGE} className="amenity-label">
       <div ref={refs.root} className="-translate-x-1/2 -translate-y-full select-none transition-opacity duration-300">
         <button
           type="button"

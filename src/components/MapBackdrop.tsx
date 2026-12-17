@@ -3,6 +3,7 @@ import maplibregl from 'maplibre-gl';
 import { useTourStore } from '../store/useTourStore';
 import { TILES, planOverlayCorners, toLngLat } from '../lib/mapGeo';
 import { applyMapView, mapView, setMap } from '../lib/mapView';
+import { attachScrollToFront } from '../lib/scrollToFront';
 import { PLAN_OVERLAY_URL } from '../lib/embed/embedded';
 
 /** opacity of the master plan overlay in the flat 2D view (reference: 65 %) */
@@ -132,7 +133,11 @@ export function MapBackdrop() {
     };
     raf = requestAnimationFrame(tick);
 
+    // scroll in on a villa / clubhouse / amenity → glide down to its front view
+    const detachScroll = attachScrollToFront(m);
+
     return () => {
+      detachScroll();
       window.clearTimeout(lazyTimer);
       cancelAnimationFrame(raf);
       setMap(null);

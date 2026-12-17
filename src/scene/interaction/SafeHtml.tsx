@@ -11,6 +11,8 @@ interface SafeHtmlProps {
   /** centre the content on the projected point */
   center?: boolean;
   style?: CSSProperties;
+  /** extra class on the label container (next to `scene-label`) */
+  className?: string;
 }
 
 const _world = new THREE.Vector3();
@@ -24,7 +26,7 @@ const _ndc = new THREE.Vector3();
  * defers the root unmount to a macrotask, so labels can mount/unmount freely (StrictMode,
  * layer toggles, hover tooltips) without errors.
  */
-export function SafeHtml({ position, children, zIndexRange = [20, 0], center = false, style }: SafeHtmlProps) {
+export function SafeHtml({ position, children, zIndexRange = [20, 0], center = false, style, className }: SafeHtmlProps) {
   const gl = useThree((s) => s.gl);
   const connected = useThree((s) => s.events.connected) as HTMLElement | undefined;
   const group = useRef<THREE.Group>(null);
@@ -34,7 +36,7 @@ export function SafeHtml({ position, children, zIndexRange = [20, 0], center = f
     const target = connected ?? gl.domElement.parentElement;
     if (!target) return;
     const el = document.createElement('div');
-    el.className = 'scene-label';
+    el.className = className ? `scene-label ${className}` : 'scene-label';
     el.style.cssText = 'position:absolute;top:0;left:0;will-change:transform;display:none;';
     target.appendChild(el);
     const root = createRoot(el);
@@ -44,7 +46,7 @@ export function SafeHtml({ position, children, zIndexRange = [20, 0], center = f
       el.remove();
       setTimeout(() => root.unmount(), 0);
     };
-  }, [gl, connected]);
+  }, [gl, connected, className]);
 
   // Re-render the portal content whenever this component renders (same contract as drei <Html>).
   useLayoutEffect(() => {

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Briefcase, GraduationCap, HeartPulse, Home, Hotel, Loader2, MapPin, Navigation, Plane, RotateCcw, Search, Ticket, X } from 'lucide-react';
 import { useTourStore } from '../store/useTourStore';
 import { useData } from '../lib/data';
-import { flyHome } from '../lib/mapView';
+import { flyHome, switchMapViewForFlight } from '../lib/mapView';
 import {
   NEAR_GENERIC,
   QUICK,
@@ -83,7 +83,10 @@ export function NearbyPanel() {
     if (!open) return;
     const st = useTourStore.getState();
     if (st.viewMode === 'streetWalk') st.setViewMode('aerial');
+    // nearby places and directions open on the flat 2D map; closing returns to the view you had
+    let was3d = false;
     const t = setTimeout(() => {
+      was3d = switchMapViewForFlight('2d');
       showNearPins((p) => void go(p));
       flyToSurroundings();
     }, st.viewMode === 'streetWalk' ? 700 : 0);
@@ -96,7 +99,12 @@ export function NearbyPanel() {
       setQuery('');
       setSugg(null);
       setKeyForm(false);
-      if (!useTourStore.getState().selectedVilla) flyHome(1800);
+      const flyBack = !useTourStore.getState().selectedVilla;
+      if (was3d && useTourStore.getState().mapView === '2d') {
+        if (flyBack) switchMapViewForFlight('3d');
+        else useTourStore.getState().setMapView('3d');
+      }
+      if (flyBack) flyHome(1800);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
