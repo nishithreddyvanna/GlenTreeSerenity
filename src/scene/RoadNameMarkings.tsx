@@ -30,9 +30,6 @@ interface Marking {
   maxGrow: number;
   /** longest the text may run along the road (m) */
   maxLen: number;
-  /** divided roads: road centre, and whether this is the second carriageway's line */
-  center?: Vec2;
-  second?: boolean;
   /** 'far': shown from the top, fades away when zoomed in; 'near': 30 ft lanes, only once zoomed in */
   show: 'far' | 'near';
 }
@@ -155,20 +152,14 @@ export function RoadNameMarkings({ roads, visible }: { roads: RoadRecord[]; visi
       let [dx, dz] = dir;
       if (dx < -1e-3 || (Math.abs(dx) <= 1e-3 && dz > 0)) [dx, dz] = [-dx, -dz];
       const angle = Math.atan2(-dz, dx);
-      const nx = dz; // the text's "up" (left of the reading direction)
-      const nz = -dx;
       const half = carriageHalf(r);
       const median = r.medianWidthM ?? 0;
       if (dest) {
         // name over destination, one block centred on the road, the same wording at every zoom
         out.push({ key: r.id, text: main, sub: dest, pos: at, angle, height: half * 2 * 0.36, minPx, maxGrow, maxLen, show });
       } else if (median > 0) {
-        // one line per carriageway (the name on both)
-        const cw = half - median / 2;
-        const off = median / 2 + cw / 2;
-        const h = cw * 0.72;
-        out.push({ key: `${r.id}-a`, text: main, pos: [at[0] + nx * off, at[1] + nz * off], angle, height: h, minPx, maxGrow, maxLen, center: at, show });
-        out.push({ key: `${r.id}-b`, text: main, pos: [at[0] - nx * off, at[1] - nz * off], angle, height: h, minPx, maxGrow, maxLen, center: at, second: true, show });
+        // divided road: the name once, down the middle (over the median)
+        out.push({ key: r.id, text: main, pos: at, angle, height: half * 2 * 0.5, minPx, maxGrow, maxLen, show });
       } else {
         out.push({ key: r.id, text: main, pos: at, angle, height: half * 2 * 0.7, minPx, maxGrow, maxLen, show });
       }
@@ -227,14 +218,7 @@ export function RoadNameMarkings({ roads, visible }: { roads: RoadRecord[]; visi
       const s = t * t * (3 - 2 * t);
       const fade = tmp.a.z < 1 ? (k.show === 'near' ? s : 1 - s) : 0;
       materials[i].opacity = 0.92 * fade;
-      let show = fade > 0.01;
-      // divided road seen from far: one line down the middle instead of two colliding ones
-      if (k.center) {
-        const far = h > k.height * 1.3;
-        if (far && k.second) show = false;
-        const p = far ? k.center : k.pos;
-        mesh.position.set(p[0], Y, p[1]);
-      }
+      const show = fade > 0.01;
       mesh.visible = show;
     });
   });
