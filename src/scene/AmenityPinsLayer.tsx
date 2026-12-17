@@ -78,7 +78,7 @@ export function AmenityPinsLayer() {
     const cam = state.camera.position;
     const st = useTourStore.getState();
     const walk = st.viewMode === 'streetWalk';
-    // flat 2D plan seen from the top: every name stays up (the plan reads like a signed map);
+    // flat 2D plan: the names are painted on the ground instead (PlanNameMarkings);
     // 3D aerial: a name only appears once you are near it, so the overview stays clean
     const plan2d = st.mapView === '2d' && st.cameraDriver !== 'rig';
     // "near" = zoomed in on it: flying to a park lands at zoom ≈ 18.25, an amenity ≈ 19, a villa front
@@ -86,8 +86,6 @@ export function AmenityPinsLayer() {
     const zoom = mapView.map?.getZoom() ?? 0;
     const zPlace = fadeIn(zoom, 17.55, 17.85); // park & clubhouse names
     const zPin = fadeIn(zoom, 17.95, 18.25); // numbered amenity pins, eye-level spots
-    // 2D: park & clubhouse names always; the numbered pins once a step in from the overview
-    const zPin2d = fadeIn(zoom, 16.75, 17.05);
     registry.current.forEach((e) => {
       if (!e.el?.isConnected) return;
       const d = cam.distanceTo(e.pos);
@@ -95,19 +93,19 @@ export function AmenityPinsLayer() {
       let near = false;
       switch (e.kind) {
         case 'amenity':
-          o = plan2d ? zPin2d : walk ? fadeOut(d, 70, 120) : zPin * fadeOut(d, 170, 240);
-          near = walk ? d < 40 : plan2d ? zoom >= 18.6 : zoom >= 18.9 && d < 95;
+          o = plan2d ? 0 : walk ? fadeOut(d, 70, 120) : zPin * fadeOut(d, 170, 240);
+          near = walk ? d < 40 : zoom >= 18.9 && d < 95;
           break;
         case 'pano':
           // eye-level spots (also in the dock's Eye level menu): only once zoomed in
-          o = plan2d ? zPin2d : walk ? fadeOut(d, 120, 190) : zPin * fadeOut(d, 170, 240);
-          near = walk ? d < 55 : !plan2d && zoom >= 18.9 && d < 95;
+          o = plan2d ? 0 : walk ? fadeOut(d, 120, 190) : zPin * fadeOut(d, 170, 240);
+          near = walk ? d < 55 : zoom >= 18.9 && d < 95;
           break;
         case 'park':
-          o = plan2d ? 1 : (walk ? fadeOut(d, 90, 150) : zPlace * fadeOut(d, 270, 350)) * fadeIn(d, 22, 48);
+          o = plan2d ? 0 : (walk ? fadeOut(d, 90, 150) : zPlace * fadeOut(d, 270, 350)) * fadeIn(d, 22, 48);
           break;
         case 'club':
-          o = plan2d ? 1 : (walk ? fadeOut(d, 140, 220) : zPlace * fadeOut(d, 320, 400)) * fadeIn(d, 24, 52);
+          o = plan2d ? 0 : (walk ? fadeOut(d, 140, 220) : zPlace * fadeOut(d, 320, 400)) * fadeIn(d, 24, 52);
           break;
       }
       const s = e.el.style;

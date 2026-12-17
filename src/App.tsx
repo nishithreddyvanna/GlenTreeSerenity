@@ -17,6 +17,7 @@ import { PostProcessingRig } from './scene/PostProcessingRig';
 // ---- Interaction (Agent 3) ----
 import { VillaInteractionLayer } from './scene/VillaInteractionLayer';
 import { AmenityPinsLayer } from './scene/AmenityPinsLayer';
+import { PlanNameMarkings } from './scene/PlanNameMarkings';
 import { CameraRig } from './scene/CameraRig';
 import { MapBackdrop } from './components/MapBackdrop';
 import { MapControls, Toast } from './components/MapControls';
@@ -93,6 +94,7 @@ function SceneCanvas() {
         </group>
         <VillaInteractionLayer />
         <AmenityPinsLayer />
+        <PlanNameMarkings visible={plan2d} />
         {eyeLevel && <PostProcessingRig />}
         <SceneReady />
       </Suspense>

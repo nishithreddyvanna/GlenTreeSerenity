@@ -139,4 +139,4 @@ input[type="range"].gold-range::-moz-range-thumb {
 /* eye level: no floating names / pins over the view */
 .street-walk .scene-label { display: none !important; }
 /* flat 2D plan: no floating 3D labels, except the amenity / park / clubhouse names (AmenityPinsLayer) */
-.map-2d .scene-label:not(.amenity-label) { display: none !important; }
+.map-2d .scene-label { display: none !important; }

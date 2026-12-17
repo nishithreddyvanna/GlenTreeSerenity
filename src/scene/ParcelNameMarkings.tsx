@@ -8,9 +8,18 @@ import { noRaycast } from './materials/archMaterials';
  * the parcel (never spilling over its edges), instead of a floating label.
  */
 
-const PX = 120;
+/** canvas pixels per first-line letter height */
+export const PX = 120;
 
-function makeTexture(lines: string[]): { tex: THREE.CanvasTexture; aspect: number } {
+export interface InkStyle {
+  fill: string;
+  stroke: string;
+}
+/** navy on the pale frosted parcel top */
+const NAVY_INK: InkStyle = { fill: '#14213D', stroke: 'rgba(255, 255, 255, 0.35)' };
+
+/** stacked lines, the first large and the rest smaller, each centred */
+export function makeTexture(lines: string[], ink: InkStyle = NAVY_INK): { tex: THREE.CanvasTexture; aspect: number } {
   const c = document.createElement('canvas');
   const ctx = c.getContext('2d')!;
   const big = `800 ${PX}px "Inter Variable", Inter, "Segoe UI", Arial, sans-serif`;
@@ -27,10 +36,9 @@ function makeTexture(lines: string[]): { tex: THREE.CanvasTexture; aspect: numbe
   c.height = Math.round(lineH.slice(0, lines.length).reduce((a, b) => a + b, 0) + PX * 0.2);
   const k = c.width / w;
   ctx.textBaseline = 'middle';
-  // navy on the pale frosted parcel top
-  ctx.fillStyle = '#14213D';
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-  ctx.lineWidth = PX * 0.07;
+  ctx.fillStyle = ink.fill;
+  ctx.strokeStyle = ink.stroke;
+  ctx.lineWidth = PX * (ink === NAVY_INK ? 0.07 : 0.12);
   ctx.lineJoin = 'round';
   let y = PX * 0.1;
   lines.forEach((t, i) => {
@@ -54,7 +62,7 @@ function makeTexture(lines: string[]): { tex: THREE.CanvasTexture; aspect: numbe
 }
 
 /** largest text box (given width / height aspect) inside a polygon, over a few reading directions */
-function fitBest(poly: Vec2[], aspect: number) {
+export function fitBest(poly: Vec2[], aspect: number) {
   const dirs: Vec2[] = [
     [1, 0],
     [0, -1],
@@ -125,7 +133,8 @@ function fit(poly: Vec2[], dir: Vec2) {
   return { center: toXZ(uc, vc), angle: Math.atan2(-dz, dx), L, W };
 }
 
-export function ParcelNameMarkings({ parcels, label, y, visible }: { parcels: Vec2[][]; label: string; y: number; visible: boolean }) {
+/** `overlay`: drawn over everything (the 2D plan, where the 3D model is hidden) */
+export function ParcelNameMarkings({ parcels, label, y, visible, overlay = false }: { parcels: Vec2[][]; label: string; y: number; visible: boolean; overlay?: boolean }) {
   // stacked to suit the near-square parcels: OWNER LAND / FOR FUTURE / DEVELOPMENT
   const lines = useMemo(() => {
     const [a, b] = label.split('·').map((t) => t.trim().toUpperCase());
@@ -143,11 +152,12 @@ export function ParcelNameMarkings({ parcels, label, y, visible }: { parcels: Ve
         opacity: 0.9,
         roughness: 0.9,
         depthWrite: false,
+        depthTest: !overlay,
         polygonOffset: true,
         polygonOffsetFactor: -2,
         polygonOffsetUnits: -2,
       }),
-    [tex],
+    [tex, overlay],
   );
   const plane = useMemo(() => new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), []);
   const items = useMemo(
@@ -174,7 +184,7 @@ export function ParcelNameMarkings({ parcels, label, y, visible }: { parcels: Ve
           position={[it.center[0], y, it.center[1]]}
           rotation={[0, it.angle, 0]}
           scale={[it.len, 1, it.h]}
-          renderOrder={3}
+          renderOrder={overlay ? 19 : 3}
           raycast={noRaycast}
         />
       ))}
