@@ -8,7 +8,8 @@ import { useData } from '../lib/data';
 import { useTourStore } from '../store/useTourStore';
 import { mapView } from '../lib/mapView';
 import { AMENITY_CATEGORY_COLORS, fmtInt } from '../lib/theme';
-import type { AmenityRecord, ClubhouseRecord, PanoramaHotspot, ParkZone } from '../types/serenity';
+import { computeParkLayout } from './arch/layout';
+import type { AmenityRecord, ClubhouseRecord, PanoramaHotspot, ParkZone, Vec2 } from '../types/serenity';
 
 type LabelKind = 'amenity' | 'pano' | 'park' | 'club';
 
@@ -71,6 +72,8 @@ export function AmenityPinsLayer() {
   const showParks = useTourStore((s) => s.layers.parkLabels);
   const registry = useRef(new Map<string, LabelEntry>());
   const frame = useRef(0);
+  // features fitted inside their park (Sahavas stage / amphitheatre): pins follow them
+  const moved = useMemo(() => computeParkLayout(data).moved, [data]);
 
   useFrame((state) => {
     frame.current = (frame.current + 1) % 3;
@@ -118,7 +121,7 @@ export function AmenityPinsLayer() {
 
   return (
     <group>
-      {showAmenities && data.amenities.map((a) => <AmenityPin key={a.code} a={a} registry={registry} />)}
+      {showAmenities && data.amenities.map((a) => <AmenityPin key={a.code} a={a} xz={moved[a.code] ?? a.positionXZ} registry={registry} />)}
       {data.panoramas.map((p) => (
         <PanoPin key={p.id} p={p} registry={registry} />
       ))}
@@ -130,9 +133,10 @@ export function AmenityPinsLayer() {
 
 // ---------------------------------------------------------------------------------------------
 
-function AmenityPin({ a, registry }: { a: AmenityRecord; registry: Registry }) {
+/** an amenity pin, at its 3D feature (`xz`: moved there when the feature was fitted inside its park) */
+function AmenityPin({ a, xz, registry }: { a: AmenityRecord; xz: Vec2; registry: Registry }) {
   const y = a.category === 'entrance' || a.code === '10' ? 6.5 : 2.6;
-  const pos = useMemo(() => new Vector3(a.positionXZ[0], y, a.positionXZ[1]), [a, y]);
+  const pos = useMemo(() => new Vector3(xz[0], y, xz[1]), [xz, y]);
   const refs = useRegister(registry, `amenity-${a.code}`, 'amenity', pos);
   const accent = AMENITY_CATEGORY_COLORS[a.category];
   return (
@@ -141,7 +145,7 @@ function AmenityPin({ a, registry }: { a: AmenityRecord; registry: Registry }) {
         <button
           type="button"
           aria-label={`${a.code} ${a.name}`}
-          onClick={() => useTourStore.getState().flyToPoint(a.positionXZ, 38)}
+          onClick={() => useTourStore.getState().flyToPoint(xz, 38)}
           className="flex cursor-pointer flex-col items-center outline-none"
         >
           <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/75 bg-navy/90 text-[10.5px] font-semibold tracking-wide text-gold shadow-[0_4px_14px_rgba(3,8,24,0.55)] transition-all duration-200 group-hover:scale-110 group-hover:bg-gold group-hover:text-navy">
