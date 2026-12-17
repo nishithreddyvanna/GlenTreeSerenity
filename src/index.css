@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1636;
+  --color-navy-deep: #070e24;
+  --color-navy-light: #15224a;
+  --color-gold: #c9a86a;
+  --color-gold-soft: #e3cb98;
+  --color-gold-deep: #a8874c;
+  --color-ivory: #f8f6f2;
+  --color-slate-warm: #94a3b8;
+  --color-status-available: #10b981;
+  --color-status-hold: #f59e0b;
+  --color-status-sold: #64748b;
+
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+
+  --shadow-glass: 0 10px 40px -10px rgb(3 8 24 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-navy-deep);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: rgb(201 168 106 / 0.35);
+  }
+}
+
+@layer components {
+  /* Midnight-navy translucent glass panel with a hairline champagne border */
+  .glass {
+    background: rgb(11 22 54 / 0.85);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgb(201 168 106 / 0.22);
+    box-shadow: var(--shadow-glass);
+  }
+  .glass-soft {
+    background: rgb(11 22 54 / 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgb(201 168 106 / 0.16);
+  }
+  .gold-hairline {
+    background: linear-gradient(90deg, transparent, rgb(201 168 106 / 0.7), transparent);
+    height: 1px;
+  }
+  .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    font-weight: 600;
+  }
+}
+
+/* Thin gold scrollbars inside HUD panels */
+.hud-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(201 168 106 / 0.35) transparent;
+}
+.hud-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgb(201 168 106 / 0.35);
+  border-radius: 999px;
+}
+
+/* Range input styled in champagne gold */
+input[type="range"].gold-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(148 163 184 / 0.25);
+  outline: none;
+}
+input[type="range"].gold-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  border: 2px solid var(--color-ivory);
+  box-shadow: 0 0 0 4px rgb(201 168 106 / 0.2);
+  cursor: pointer;
+}
+input[type="range"].gold-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  border: 2px solid var(--color-ivory);
+  cursor: pointer;
+}
+
+/* ---------- nearby pins and route markers on the map (MapLibre markers) ---------- */
+.near-pin {
+  display: flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; border-radius: 999px;
+  background: rgb(11 22 54 / 0.88); border: 1px solid rgb(201 168 106 / 0.45); color: var(--color-ivory);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35); cursor: pointer; font: 500 11px/1.15 var(--font-sans, system-ui);
+  backdrop-filter: blur(8px); transition: transform .15s, border-color .15s; white-space: nowrap;
+}
+.near-pin:hover { transform: translateY(-2px); border-color: var(--color-gold); }
+.near-pin .np-ic { width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; background: rgb(201 168 106 / 0.18); color: var(--color-gold); }
+.near-pin .np-t { display: flex; flex-direction: column; text-align: left; }
+.near-pin b { font-weight: 600; }
+.near-pin small { color: var(--color-gold-soft); font-size: 10px; }
+.rpin { display: flex; flex-direction: column; align-items: center; pointer-events: none; transition: opacity .3s; }
+.rpin-lbl {
+  padding: 3px 9px; border-radius: 999px; background: rgb(11 22 54 / 0.92); border: 1px solid rgb(201 168 106 / 0.5);
+  color: var(--color-ivory); font: 600 11px/1.3 var(--font-sans, system-ui); white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis;
+}
+.rpin-dot { width: 14px; height: 14px; margin-top: 4px; border-radius: 999px; border: 3px solid var(--color-ivory); background: var(--color-gold); box-shadow: 0 0 0 4px rgb(201 168 106 / 0.3); }
+.rpin.from .rpin-dot { background: var(--color-navy-deep); border-color: var(--color-gold); }
+.rpin.drop { animation: rpin-drop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes rpin-drop { from { transform: translateY(-18px); } to { transform: none; } }
+.dist-pill {
+  display: flex; flex-direction: column; align-items: center; padding: 6px 12px; border-radius: 14px; pointer-events: none;
+  background: var(--color-gold); color: var(--color-navy-deep); box-shadow: 0 8px 22px rgb(0 0 0 / 0.4); transition: opacity .3s; white-space: nowrap;
+}
+.dist-pill b { font: 700 13px/1.2 var(--font-sans, system-ui); }
+.dist-pill small { font: 500 10px/1.2 var(--font-sans, system-ui); opacity: .8; }
+
+/* project labels hidden while the map is zoomed out to the surroundings */
+.map-far .scene-label { display: none !important; }
+/* eye level: no floating names / pins over the view */
+.street-walk .scene-label { display: none !important; }
+/* flat 2D plan: the master plan image carries the plot / amenity numbers, park and road names */
+.map-2d .scene-label { display: none !important; }

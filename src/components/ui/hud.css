@@ -1,0 +1,55 @@
+/* HUD motion primitives (Agent 4). */
+@keyframes hudFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hudRise {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hudSlideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hudShimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(260%); }
+}
+@keyframes hudPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes hudGlyph {
+  from { stroke-dashoffset: 120; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+.hud-anim-fade { animation: hudFade 220ms ease-out both; }
+.hud-anim-rise { animation: hudRise 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hud-anim-slide { animation: hudSlideIn 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hud-shimmer { animation: hudShimmer 1.6s ease-in-out infinite; }
+.hud-pulse { animation: hudPulse 1.8s ease-in-out infinite; }
+.hud-glyph path { stroke-dasharray: 120; animation: hudGlyph 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+.hud-glyph path:nth-child(2) { animation-delay: 0.12s; }
+.hud-glyph path:nth-child(3) { animation-delay: 0.24s; }
+.hud-glyph path:nth-child(4) { animation-delay: 0.36s; }
+.hud-glyph path:nth-child(5) { animation-delay: 0.48s; }
+.hud-glyph path:nth-child(6) { animation-delay: 0.6s; }
+
+/* Hide number input spinners & style date pickers in the enquiry form */
+.hud-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(7 14 36 / 0.6);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8rem;
+  color: #f8f6f2;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.hud-input::placeholder { color: rgb(148 163 184 / 0.7); }
+.hud-input:focus { border-color: rgb(201 168 106 / 0.7); box-shadow: 0 0 0 3px rgb(201 168 106 / 0.15); }
+.hud-input[aria-invalid="true"] { border-color: rgb(244 114 114 / 0.75); }
+.hud-input::-webkit-calendar-picker-indicator { filter: invert(0.8) sepia(0.4); cursor: pointer; }
+.hud-noscrollbar { scrollbar-width: none; }
+.hud-noscrollbar::-webkit-scrollbar { display: none; }

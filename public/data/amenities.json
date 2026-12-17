@@ -1,0 +1,263 @@
+[
+  {
+    "code": "01",
+    "name": "Entrance Gate",
+    "parkId": null,
+    "zoneLabel": "Main Entrance",
+    "category": "entrance",
+    "positionXZ": [
+      281.4,
+      -41.54
+    ]
+  },
+  {
+    "code": "02",
+    "name": "Pathway",
+    "parkId": "aranya",
+    "zoneLabel": "Aranya · Forest Park",
+    "category": "landscape",
+    "positionXZ": [
+      -80.4,
+      -103.18
+    ]
+  },
+  {
+    "code": "03",
+    "name": "Seating Under Pergola",
+    "parkId": "ekaanth",
+    "zoneLabel": "Ekaanth · Serene Garden",
+    "category": "wellness",
+    "positionXZ": [
+      -266.66,
+      -16.08
+    ]
+  },
+  {
+    "code": "04",
+    "name": "Children's Play Area",
+    "parkId": "ananda-vana",
+    "zoneLabel": "Ananda Vana · Wellness Garden",
+    "category": "kids",
+    "positionXZ": [
+      272.02,
+      -91.12
+    ]
+  },
+  {
+    "code": "05",
+    "name": "Mound",
+    "parkId": "aranya",
+    "zoneLabel": "Aranya · Forest Park",
+    "category": "landscape",
+    "positionXZ": [
+      -33.5,
+      -105.19
+    ]
+  },
+  {
+    "code": "06",
+    "name": "Lawn",
+    "parkId": "sahavas",
+    "zoneLabel": "Sahavas · The Social Park",
+    "category": "social",
+    "positionXZ": [
+      12.06,
+      0
+    ]
+  },
+  {
+    "code": "07",
+    "name": "Stage",
+    "parkId": "sahavas",
+    "zoneLabel": "Sahavas · The Social Park",
+    "category": "social",
+    "positionXZ": [
+      -2.01,
+      -1.34
+    ]
+  },
+  {
+    "code": "08",
+    "name": "Seating Area",
+    "parkId": "sahavas",
+    "zoneLabel": "Sahavas · The Social Park",
+    "category": "social",
+    "positionXZ": [
+      24.12,
+      -12.06
+    ]
+  },
+  {
+    "code": "09",
+    "name": "Stepping Stone",
+    "parkId": "aranya",
+    "zoneLabel": "Aranya · Forest Park",
+    "category": "landscape",
+    "positionXZ": [
+      -107.2,
+      -102.51
+    ]
+  },
+  {
+    "code": "10",
+    "name": "Water Feature",
+    "parkId": null,
+    "zoneLabel": "Main Entrance",
+    "category": "water",
+    "positionXZ": [
+      290.11,
+      -22.78
+    ],
+    "panoramaId": "waterfall-entrance",
+    "panoramaUrl": "/panoramas/waterfall-entrance.jpg"
+  },
+  {
+    "code": "11",
+    "name": "Feature Wall",
+    "parkId": null,
+    "zoneLabel": "Main Entrance",
+    "category": "entrance",
+    "positionXZ": [
+      286.76,
+      -26.8
+    ],
+    "panoramaId": "waterfall-entrance",
+    "panoramaUrl": "/panoramas/waterfall-entrance.jpg"
+  },
+  {
+    "code": "12",
+    "name": "Plantation",
+    "parkId": "aranya",
+    "zoneLabel": "Aranya · Forest Park",
+    "category": "landscape",
+    "positionXZ": [
+      -5.36,
+      -105.19
+    ]
+  },
+  {
+    "code": "13",
+    "name": "Amphitheatre",
+    "parkId": "sahavas",
+    "zoneLabel": "Sahavas · The Social Park",
+    "category": "social",
+    "positionXZ": [
+      1.34,
+      -13.4
+    ],
+    "panoramaId": "sahavas-amphitheatre",
+    "panoramaUrl": "/panoramas/sahavas-amphitheatre.jpg"
+  },
+  {
+    "code": "14",
+    "name": "Covered Stage",
+    "parkId": "sahavas",
+    "zoneLabel": "Sahavas · The Social Park",
+    "category": "social",
+    "positionXZ": [
+      11.39,
+      13.4
+    ]
+  },
+  {
+    "code": "15",
+    "name": "Stone Band",
+    "parkId": "ekaanth",
+    "zoneLabel": "Ekaanth · Serene Garden",
+    "category": "landscape",
+    "positionXZ": [
+      -246.56,
+      -24.12
+    ]
+  },
+  {
+    "code": "16",
+    "name": "Badminton Court",
+    "parkId": "veer-garden",
+    "zoneLabel": "Veer Garden · The Sports Park",
+    "category": "sports",
+    "positionXZ": [
+      -70.35,
+      31.49
+    ]
+  },
+  {
+    "code": "17",
+    "name": "Volleyball Court",
+    "parkId": "veer-garden",
+    "zoneLabel": "Veer Garden · The Sports Park",
+    "category": "sports",
+    "positionXZ": [
+      -83.75,
+      38.86
+    ],
+    "panoramaId": "veer-garden",
+    "panoramaUrl": "/panoramas/veer-garden.jpg"
+  },
+  {
+    "code": "18",
+    "name": "Open Gym",
+    "parkId": "veer-garden",
+    "zoneLabel": "Veer Garden · The Sports Park",
+    "category": "sports",
+    "positionXZ": [
+      -78.39,
+      61.64
+    ]
+  },
+  {
+    "code": "19",
+    "name": "Basketball Court",
+    "parkId": "veer-garden",
+    "zoneLabel": "Veer Garden · The Sports Park",
+    "category": "sports",
+    "positionXZ": [
+      -67.67,
+      73.7
+    ]
+  },
+  {
+    "code": "20",
+    "name": "Viewing Deck",
+    "parkId": "ekaanth",
+    "zoneLabel": "Ekaanth · Serene Garden",
+    "category": "wellness",
+    "positionXZ": [
+      -287.43,
+      -8.04
+    ]
+  },
+  {
+    "code": "21",
+    "name": "Cricket Practice Net",
+    "parkId": "veer-garden",
+    "zoneLabel": "Veer Garden · NW Sports Pocket",
+    "category": "sports",
+    "positionXZ": [
+      -162.14,
+      -95.14
+    ]
+  },
+  {
+    "code": "22",
+    "name": "Entry Arch",
+    "parkId": null,
+    "zoneLabel": "Main Entrance",
+    "category": "entrance",
+    "positionXZ": [
+      262.64,
+      -41.54
+    ]
+  },
+  {
+    "code": "23",
+    "name": "Senior Citizens Seating Area",
+    "parkId": "ekaanth",
+    "zoneLabel": "Ekaanth · Serene Garden",
+    "category": "wellness",
+    "positionXZ": [
+      -297.48,
+      -5.36
+    ]
+  }
+]

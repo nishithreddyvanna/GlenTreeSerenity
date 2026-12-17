@@ -1,0 +1,5852 @@
+{
+  "source": "Serenity master plan Aug2026 + Brochure pp.11–16",
+  "count": 184,
+  "typologies": [
+    {
+      "id": "V200E",
+      "label": "200 Sq. Yds. East Facing Villa",
+      "plotSqYds": 200,
+      "sizeClass": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "builtUpSft": 2876,
+      "unitCount": 15,
+      "villaNumbers": [
+        46,
+        47,
+        48,
+        49,
+        68,
+        74,
+        84,
+        85,
+        86,
+        87,
+        88,
+        98,
+        99,
+        100,
+        101
+      ],
+      "brochurePage": 11
+    },
+    {
+      "id": "V200W",
+      "label": "200 Sq. Yds. West Facing Villa",
+      "plotSqYds": 200,
+      "sizeClass": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "builtUpSft": 2836,
+      "unitCount": 20,
+      "villaNumbers": [
+        41,
+        42,
+        43,
+        51,
+        52,
+        53,
+        54,
+        61,
+        62,
+        65,
+        71,
+        77,
+        78,
+        79,
+        80,
+        81,
+        91,
+        92,
+        93,
+        94
+      ],
+      "brochurePage": 12
+    },
+    {
+      "id": "V267E",
+      "label": "267 Sq. Yds. East Facing Villa",
+      "plotSqYds": 267,
+      "sizeClass": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "builtUpSft": 3715,
+      "unitCount": 25,
+      "villaNumbers": [
+        15,
+        16,
+        17,
+        18,
+        26,
+        27,
+        122,
+        131,
+        132,
+        144,
+        145,
+        146,
+        147,
+        148,
+        159,
+        160,
+        161,
+        162,
+        171,
+        172,
+        173,
+        181,
+        182,
+        183,
+        184
+      ],
+      "brochurePage": 13
+    },
+    {
+      "id": "V267W",
+      "label": "267 Sq. Yds. West Facing Villa",
+      "plotSqYds": 267,
+      "sizeClass": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "builtUpSft": 3685,
+      "unitCount": 26,
+      "villaNumbers": [
+        21,
+        22,
+        23,
+        30,
+        124,
+        125,
+        126,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        153,
+        154,
+        155,
+        156,
+        165,
+        166,
+        167,
+        168,
+        175,
+        176,
+        177,
+        178
+      ],
+      "brochurePage": 14
+    },
+    {
+      "id": "V300E",
+      "label": "300 Sq. Yds. East Facing Triplex Villa",
+      "plotSqYds": 300,
+      "sizeClass": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "builtUpSft": 4286,
+      "unitCount": 19,
+      "villaNumbers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        19,
+        28,
+        33,
+        117,
+        118,
+        119,
+        120,
+        121,
+        129,
+        130,
+        143,
+        158,
+        170,
+        180
+      ],
+      "brochurePage": 15
+    },
+    {
+      "id": "V300W",
+      "label": "300 Sq. Yds. West Facing Triplex Villa",
+      "plotSqYds": 300,
+      "sizeClass": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "builtUpSft": 4276,
+      "unitCount": 20,
+      "villaNumbers": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        20,
+        29,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        127,
+        128,
+        142,
+        152,
+        157,
+        169,
+        179
+      ],
+      "brochurePage": 16
+    },
+    {
+      "id": "V_CORNER",
+      "label": "Corner / Custom Plot Triplex Villa",
+      "plotSqYds": 0,
+      "sizeClass": 267,
+      "dimensionsFt": "Per Master Plan",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "3 or 4 BHK Corner Triplex",
+      "floorBreakdown": {
+        "gf": 0,
+        "ff": 0,
+        "sf": 0
+      },
+      "builtUpSft": 0,
+      "unitCount": 59,
+      "villaNumbers": [
+        1,
+        12,
+        13,
+        14,
+        24,
+        25,
+        31,
+        32,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        44,
+        45,
+        50,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        63,
+        64,
+        66,
+        67,
+        69,
+        70,
+        72,
+        73,
+        75,
+        76,
+        82,
+        83,
+        89,
+        90,
+        95,
+        96,
+        97,
+        102,
+        103,
+        104,
+        105,
+        106,
+        108,
+        115,
+        116,
+        123,
+        133,
+        134,
+        149,
+        150,
+        151,
+        163,
+        164,
+        174,
+        185
+      ],
+      "brochurePage": null
+    }
+  ],
+  "villas": [
+    {
+      "villaNumber": 1,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 525,
+      "dimensionsFt": "≈ 50'-10\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 5700,
+      "floorBreakdown": {
+        "gf": 2257,
+        "ff": 2164,
+        "sf": 1279
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.51,
+        -124.62
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        15.5,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 2,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.51,
+        -108.87
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 3,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.51,
+        -94.64
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 4,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.51,
+        -80.8
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.43,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 5,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.51,
+        -68.27
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.43,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 6,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        203.51,
+        -54
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 7,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        185.52,
+        -54
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 8,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        185.52,
+        -68.27
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.43,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 9,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        185.52,
+        -80.8
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.43,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 10,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        185.52,
+        -94.64
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 11,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        185.52,
+        -108.87
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.7,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 12,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 291,
+      "dimensionsFt": "≈ 39'-10\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4205,
+      "floorBreakdown": {
+        "gf": 1618,
+        "ff": 1586,
+        "sf": 1001
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        185.52,
+        -122.68
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.15,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 13,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 312,
+      "dimensionsFt": "≈ 39'-10\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4369,
+      "floorBreakdown": {
+        "gf": 1681,
+        "ff": 1648,
+        "sf": 1040
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        185.52,
+        -135.07
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.15,
+        18.29
+      ],
+      "blockId": "NE-A",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 14,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 382,
+      "dimensionsFt": "≈ 38'-4\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4931,
+      "floorBreakdown": {
+        "gf": 1952,
+        "ff": 1872,
+        "sf": 1107
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        157.18,
+        -115.57
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.68,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 15,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        157.18,
+        -103.65
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.83,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 16,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        157.18,
+        -91.29
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.06,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 17,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        157.18,
+        -79.13
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.06,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 18,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        157.18,
+        -66.6
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.19,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 19,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        157.18,
+        -53.6
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.9,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 20,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        139.43,
+        -53.6
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.9,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 21,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        139.43,
+        -66.6
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.19,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 22,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        139.43,
+        -79.13
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.06,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 23,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        139.43,
+        -91.29
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.06,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 24,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 413,
+      "dimensionsFt": "≈ 39'-9\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 5162,
+      "floorBreakdown": {
+        "gf": 1986,
+        "ff": 1947,
+        "sf": 1229
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        139.43,
+        -103.65
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.11,
+        18.29
+      ],
+      "blockId": "NE-B",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 25,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 328,
+      "dimensionsFt": "≈ 39'-1\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4506,
+      "floorBreakdown": {
+        "gf": 1784,
+        "ff": 1711,
+        "sf": 1011
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        111.39,
+        -91.29
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.91,
+        18.29
+      ],
+      "blockId": "NE-C",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 26,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        111.39,
+        -79.13
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.06,
+        18.29
+      ],
+      "blockId": "NE-C",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 27,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        111.39,
+        -66.6
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.19,
+        18.29
+      ],
+      "blockId": "NE-C",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 28,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        111.39,
+        -53.6
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.9,
+        18.29
+      ],
+      "blockId": "NE-C",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 29,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        93.8,
+        -53.6
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.9,
+        18.29
+      ],
+      "blockId": "NE-C",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 30,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        93.8,
+        -66.6
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.19,
+        18.29
+      ],
+      "blockId": "NE-C",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 31,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 362,
+      "dimensionsFt": "≈ 40'-3\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4762,
+      "floorBreakdown": {
+        "gf": 1832,
+        "ff": 1796,
+        "sf": 1134
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        93.8,
+        -79.13
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.28,
+        18.29
+      ],
+      "blockId": "NE-C",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 32,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 290,
+      "dimensionsFt": "≈ 40'-6\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4207,
+      "floorBreakdown": {
+        "gf": 1666,
+        "ff": 1597,
+        "sf": 944
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.46,
+        -65.86
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.35,
+        18.29
+      ],
+      "blockId": "N1",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 33,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.46,
+        -53.26
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.5,
+        18.29
+      ],
+      "blockId": "N1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 34,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 363,
+      "dimensionsFt": "≈ 54'-5\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4770,
+      "floorBreakdown": {
+        "gf": 1835,
+        "ff": 1799,
+        "sf": 1136
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        49.71,
+        -53.26
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        16.6,
+        18.29
+      ],
+      "blockId": "N1",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 35,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 230,
+      "dimensionsFt": "≈ 35'-8\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3114,
+      "floorBreakdown": {
+        "gf": 1349,
+        "ff": 1349,
+        "sf": 416
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -10.59,
+        -48.04
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.87,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 36,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 214,
+      "dimensionsFt": "≈ 32'-2\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2987,
+      "floorBreakdown": {
+        "gf": 1294,
+        "ff": 1294,
+        "sf": 399
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -10.59,
+        -59.16
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.8,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 37,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 220,
+      "dimensionsFt": "≈ 32'-2\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3035,
+      "floorBreakdown": {
+        "gf": 1315,
+        "ff": 1315,
+        "sf": 405
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -10.59,
+        -69.21
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.8,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 38,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 227,
+      "dimensionsFt": "≈ 34'-2\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3091,
+      "floorBreakdown": {
+        "gf": 1339,
+        "ff": 1339,
+        "sf": 413
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -10.59,
+        -79.86
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.4,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 39,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 306,
+      "dimensionsFt": "≈ 35'-8\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4334,
+      "floorBreakdown": {
+        "gf": 1716,
+        "ff": 1645,
+        "sf": 973
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -10.59,
+        -90.99
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.87,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 40,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 287,
+      "dimensionsFt": "≈ 35'-8\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4175,
+      "floorBreakdown": {
+        "gf": 1606,
+        "ff": 1575,
+        "sf": 994
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -26.26,
+        -90.99
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.87,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 41,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -26.26,
+        -79.86
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 42,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -26.26,
+        -69.21
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 43,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -26.26,
+        -59.16
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 44,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 222,
+      "dimensionsFt": "≈ 35'-8\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3007,
+      "floorBreakdown": {
+        "gf": 1268,
+        "ff": 1321,
+        "sf": 418
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -26.26,
+        -48.04
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.87,
+        16
+      ],
+      "blockId": "N2-E",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 45,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 222,
+      "dimensionsFt": "≈ 35'-8\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3049,
+      "floorBreakdown": {
+        "gf": 1321,
+        "ff": 1321,
+        "sf": 407
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -51.59,
+        -48.04
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.87,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 46,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -51.59,
+        -59.16
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 47,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -51.59,
+        -69.21
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 48,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -51.59,
+        -79.86
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 49,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -51.59,
+        -90.99
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 50,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 209,
+      "dimensionsFt": "≈ 32'-2\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2948,
+      "floorBreakdown": {
+        "gf": 1277,
+        "ff": 1277,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -51.59,
+        -101.04
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.8,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 51,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -67,
+        -90.99
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 52,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -67,
+        -79.86
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 53,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -67,
+        -69.21
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 54,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -67,
+        -59.16
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 55,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 222,
+      "dimensionsFt": "≈ 35'-8\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3007,
+      "floorBreakdown": {
+        "gf": 1268,
+        "ff": 1321,
+        "sf": 418
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -67,
+        -48.04
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.87,
+        16
+      ],
+      "blockId": "N2-M",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 56,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 254,
+      "dimensionsFt": "≈ 35'-8\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3615,
+      "floorBreakdown": {
+        "gf": 1416,
+        "ff": 1366,
+        "sf": 833
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -93.8,
+        -48.04
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.87,
+        16
+      ],
+      "blockId": "N2-W",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 57,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 230,
+      "dimensionsFt": "≈ 34'-2\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3114,
+      "floorBreakdown": {
+        "gf": 1349,
+        "ff": 1349,
+        "sf": 416
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -93.8,
+        -59.16
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.4,
+        16
+      ],
+      "blockId": "N2-W",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 58,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 230,
+      "dimensionsFt": "≈ 33'-11\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3114,
+      "floorBreakdown": {
+        "gf": 1349,
+        "ff": 1349,
+        "sf": 416
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -93.8,
+        -69.81
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.34,
+        16
+      ],
+      "blockId": "N2-W",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 59,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 293,
+      "dimensionsFt": "≈ 33'-11\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4231,
+      "floorBreakdown": {
+        "gf": 1675,
+        "ff": 1606,
+        "sf": 950
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -93.8,
+        -80.4
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.34,
+        16
+      ],
+      "blockId": "N2-W",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 60,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 256,
+      "dimensionsFt": "≈ 33'-11\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3601,
+      "floorBreakdown": {
+        "gf": 1377,
+        "ff": 1367,
+        "sf": 857
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -110.55,
+        -80.4
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.34,
+        16
+      ],
+      "blockId": "N2-W",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 61,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -110.55,
+        -69.81
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "N2-W",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 62,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -110.55,
+        -59.16
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "N2-W",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 63,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 222,
+      "dimensionsFt": "≈ 35'-8\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3007,
+      "floorBreakdown": {
+        "gf": 1268,
+        "ff": 1321,
+        "sf": 418
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -110.55,
+        -48.04
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.87,
+        16
+      ],
+      "blockId": "N2-W",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 64,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 295,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4237,
+      "floorBreakdown": {
+        "gf": 1630,
+        "ff": 1598,
+        "sf": 1009
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -290.78,
+        34.84
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W1-A",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 65,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -290.78,
+        24.12
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 66,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 215,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2952,
+      "floorBreakdown": {
+        "gf": 1245,
+        "ff": 1297,
+        "sf": 410
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -290.78,
+        13.4
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W1-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 67,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 215,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2994,
+      "floorBreakdown": {
+        "gf": 1297,
+        "ff": 1297,
+        "sf": 400
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -275.37,
+        13.4
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W1-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 68,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -275.37,
+        24.12
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 69,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 272,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3753,
+      "floorBreakdown": {
+        "gf": 1470,
+        "ff": 1418,
+        "sf": 865
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -275.37,
+        34.84
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W1-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 70,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 235,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3109,
+      "floorBreakdown": {
+        "gf": 1311,
+        "ff": 1366,
+        "sf": 432
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -251.92,
+        34.84
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W1-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 71,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -251.92,
+        24.12
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 72,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 215,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2952,
+      "floorBreakdown": {
+        "gf": 1245,
+        "ff": 1297,
+        "sf": 410
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -251.92,
+        13.4
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W1-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 73,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 215,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2994,
+      "floorBreakdown": {
+        "gf": 1297,
+        "ff": 1297,
+        "sf": 400
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -235.84,
+        13.4
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W1-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 74,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -235.84,
+        24.12
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 75,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 212,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2971,
+      "floorBreakdown": {
+        "gf": 1287,
+        "ff": 1287,
+        "sf": 397
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -235.84,
+        34.84
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W1-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 76,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 202,
+      "dimensionsFt": "≈ 32'-2\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2852,
+      "floorBreakdown": {
+        "gf": 1203,
+        "ff": 1253,
+        "sf": 396
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -208.37,
+        84.42
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.8,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 77,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -208.37,
+        74.37
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 78,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -208.37,
+        63.65
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 79,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -208.37,
+        53.6
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 80,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -208.37,
+        42.88
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 81,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -208.37,
+        32.16
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 82,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 332,
+      "dimensionsFt": "≈ 38'-9\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4528,
+      "floorBreakdown": {
+        "gf": 1742,
+        "ff": 1708,
+        "sf": 1078
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -208.37,
+        20.1
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.81,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 83,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 275,
+      "dimensionsFt": "≈ 38'-9\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3776,
+      "floorBreakdown": {
+        "gf": 1479,
+        "ff": 1427,
+        "sf": 870
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -192.69,
+        20.1
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.81,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 84,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -192.69,
+        32.16
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 85,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -192.69,
+        42.88
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 86,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -192.69,
+        53.6
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 87,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -192.69,
+        63.65
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 88,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -192.69,
+        74.37
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 89,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 204,
+      "dimensionsFt": "≈ 32'-2\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2908,
+      "floorBreakdown": {
+        "gf": 1260,
+        "ff": 1260,
+        "sf": 388
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -192.69,
+        84.42
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.8,
+        16
+      ],
+      "blockId": "W2-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 90,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 208,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2898,
+      "floorBreakdown": {
+        "gf": 1222,
+        "ff": 1273,
+        "sf": 403
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -166.83,
+        85.09
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 91,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -166.83,
+        74.37
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 92,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -166.83,
+        63.65
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 93,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -166.83,
+        53.6
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 94,
+      "typologyId": "V200W",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2836,
+      "floorBreakdown": {
+        "gf": 1196,
+        "ff": 1246,
+        "sf": 394
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -166.83,
+        42.88
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 95,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 239,
+      "dimensionsFt": "≈ 29'-11\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3472,
+      "floorBreakdown": {
+        "gf": 1328,
+        "ff": 1318,
+        "sf": 826
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -166.83,
+        32.16
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.13,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 96,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 237,
+      "dimensionsFt": "≈ 29'-11\" × 52'-6\" (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3458,
+      "floorBreakdown": {
+        "gf": 1322,
+        "ff": 1313,
+        "sf": 823
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -166.83,
+        22.78
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.13,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 97,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 234,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3146,
+      "floorBreakdown": {
+        "gf": 1363,
+        "ff": 1363,
+        "sf": 420
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -151.42,
+        32.16
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 98,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -151.42,
+        42.88
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 99,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -151.42,
+        53.6
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 100,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -151.42,
+        63.65
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.95,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 101,
+      "typologyId": "V200E",
+      "sizeClass": 200,
+      "plotSqYds": 200,
+      "dimensionsFt": "34'-5\" × 52'-6\"",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 2876,
+      "floorBreakdown": {
+        "gf": 1246,
+        "ff": 1246,
+        "sf": 384
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -151.42,
+        74.37
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.49,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 102,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 211,
+      "dimensionsFt": "≈ 34'-4\" × 52'-6\" (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2964,
+      "floorBreakdown": {
+        "gf": 1284,
+        "ff": 1284,
+        "sf": 396
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -151.42,
+        85.09
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        10.47,
+        16
+      ],
+      "blockId": "W2-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 103,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 296,
+      "dimensionsFt": "≈ 33' × 52'-6\" (irregular)",
+      "facing": "North",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4255,
+      "floorBreakdown": {
+        "gf": 1685,
+        "ff": 1615,
+        "sf": 955
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -135.07,
+        99.16
+      ],
+      "rotationY": 3.142,
+      "footprintXZ": [
+        10.07,
+        16
+      ],
+      "blockId": "S1",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 104,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 218,
+      "dimensionsFt": "≈ 33' × 52'-6\" (irregular)",
+      "facing": "North",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3019,
+      "floorBreakdown": {
+        "gf": 1308,
+        "ff": 1308,
+        "sf": 403
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -124.62,
+        99.16
+      ],
+      "rotationY": 3.142,
+      "footprintXZ": [
+        10.07,
+        16
+      ],
+      "blockId": "S1",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 105,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 208,
+      "dimensionsFt": "≈ 33' × 52'-6\" (irregular)",
+      "facing": "North",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2938,
+      "floorBreakdown": {
+        "gf": 1273,
+        "ff": 1273,
+        "sf": 392
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -114.3,
+        99.16
+      ],
+      "rotationY": 3.142,
+      "footprintXZ": [
+        10.07,
+        16
+      ],
+      "blockId": "S1",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 106,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 199,
+      "dimensionsFt": "≈ 33' × 52'-6\" (irregular)",
+      "facing": "North",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2869,
+      "floorBreakdown": {
+        "gf": 1243,
+        "ff": 1243,
+        "sf": 383
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -103.85,
+        99.16
+      ],
+      "rotationY": 3.142,
+      "footprintXZ": [
+        10.07,
+        16
+      ],
+      "blockId": "S1",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 108,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 303,
+      "dimensionsFt": "≈ 32'-2\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4300,
+      "floorBreakdown": {
+        "gf": 1654,
+        "ff": 1622,
+        "sf": 1024
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -42.88,
+        105.19
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.8,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 109,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -42.88,
+        95.14
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 110,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -42.88,
+        81.74
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 111,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -42.88,
+        68.34
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 112,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -42.88,
+        54.27
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 113,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -42.88,
+        40.87
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 114,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -42.88,
+        27.47
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 115,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 342,
+      "dimensionsFt": "≈ 45'-4\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4605,
+      "floorBreakdown": {
+        "gf": 1772,
+        "ff": 1737,
+        "sf": 1096
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -42.88,
+        13.4
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.82,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 116,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 573,
+      "dimensionsFt": "≈ 54'-2\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 5700,
+      "floorBreakdown": {
+        "gf": 2257,
+        "ff": 2164,
+        "sf": 1279
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        -24.79,
+        10.72
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        16.5,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 117,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -24.79,
+        27.47
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 118,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -24.79,
+        40.87
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 119,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -24.79,
+        54.27
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 120,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        -24.79,
+        68.34
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 121,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -24.79,
+        81.74
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 122,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        -24.79,
+        95.14
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.19,
+        18.29
+      ],
+      "blockId": "C1",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 123,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 278,
+      "dimensionsFt": "≈ 29'-11\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3769,
+      "floorBreakdown": {
+        "gf": 1441,
+        "ff": 1431,
+        "sf": 897
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        2.68,
+        87.77
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.13,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 124,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        2.68,
+        78.39
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.28,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 125,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        2.68,
+        65.66
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 126,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        2.68,
+        53.6
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 127,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        2.68,
+        40.87
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        12.63,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 128,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        2.68,
+        27.47
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 129,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        20.77,
+        27.47
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 130,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        20.77,
+        40.87
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.63,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 131,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        20.77,
+        53.6
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 132,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        20.77,
+        65.66
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 133,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 207,
+      "dimensionsFt": "≈ 31'-1\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2931,
+      "floorBreakdown": {
+        "gf": 1270,
+        "ff": 1270,
+        "sf": 391
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        20.77,
+        78.39
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.46,
+        18.29
+      ],
+      "blockId": "C2",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 134,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 249,
+      "dimensionsFt": "≈ 32'-2\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3548,
+      "floorBreakdown": {
+        "gf": 1357,
+        "ff": 1347,
+        "sf": 844
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        48.24,
+        70.35
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.8,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 135,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        48.24,
+        60.3
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 136,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        48.24,
+        48.24
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.29,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 137,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        48.24,
+        36.85
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.29,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 138,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        48.24,
+        24.12
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 139,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        48.24,
+        12.06
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 140,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        48.24,
+        0
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 141,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        48.24,
+        -12.06
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 142,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        48.24,
+        -25.46
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 143,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.33,
+        -25.46
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 144,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.33,
+        -12.06
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 145,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        66.33,
+        0
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 146,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.33,
+        12.06
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 147,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.33,
+        24.12
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 148,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.33,
+        36.85
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.29,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 149,
+      "typologyId": "V_CORNER",
+      "sizeClass": 267,
+      "plotSqYds": 247,
+      "dimensionsFt": "≈ 36'-7\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3562,
+      "floorBreakdown": {
+        "gf": 1395,
+        "ff": 1346,
+        "sf": 821
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.33,
+        48.24
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.14,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 150,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 197,
+      "dimensionsFt": "≈ 29'-7\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2853,
+      "floorBreakdown": {
+        "gf": 1236,
+        "ff": 1236,
+        "sf": 381
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        66.33,
+        60.3
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.01,
+        18.29
+      ],
+      "blockId": "E1-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 151,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 327,
+      "dimensionsFt": "≈ 32'-2\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4487,
+      "floorBreakdown": {
+        "gf": 1726,
+        "ff": 1693,
+        "sf": 1068
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        94.47,
+        46.9
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.8,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 152,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        94.47,
+        36.85
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        9.95,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 153,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        94.47,
+        24.12
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 154,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        94.47,
+        12.06
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 155,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        94.47,
+        0
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 156,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        94.47,
+        -12.06
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 157,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        94.47,
+        -25.46
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 158,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        112.56,
+        -25.46
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.3,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 159,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        112.56,
+        -12.06
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 160,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        112.56,
+        0
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 161,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        112.56,
+        12.06
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 162,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        112.56,
+        24.12
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 163,
+      "typologyId": "V_CORNER",
+      "sizeClass": 300,
+      "plotSqYds": 291,
+      "dimensionsFt": "≈ 40'-11\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Corner Triplex",
+      "builtUpSft": 4215,
+      "floorBreakdown": {
+        "gf": 1669,
+        "ff": 1600,
+        "sf": 946
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        112.56,
+        36.85
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        12.48,
+        18.29
+      ],
+      "blockId": "E1-B",
+      "isCorner": true,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 164,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 162,
+      "dimensionsFt": "≈ 27'-6\" × 60' (irregular)",
+      "facing": "West",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2601,
+      "floorBreakdown": {
+        "gf": 1097,
+        "ff": 1143,
+        "sf": 361
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        140.03,
+        33.5
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        8.39,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 165,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        140.03,
+        24.79
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        8.61,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 166,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        140.03,
+        12.73
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 167,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        140.03,
+        0
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 168,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        140.03,
+        -12.06
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 169,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        140.03,
+        -26.13
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 170,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        158.12,
+        -26.13
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 171,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        158.12,
+        -12.06
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 172,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        158.12,
+        0
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 173,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        158.12,
+        12.73
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 174,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 202,
+      "dimensionsFt": "≈ 30'-4\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 2892,
+      "floorBreakdown": {
+        "gf": 1253,
+        "ff": 1253,
+        "sf": 386
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        158.12,
+        24.79
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        9.24,
+        18.29
+      ],
+      "blockId": "E2-A",
+      "isCorner": true,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 175,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        185.59,
+        24.79
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 176,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        185.59,
+        12.73
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 177,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        185.59,
+        0
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 178,
+      "typologyId": "V267W",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3685,
+      "floorBreakdown": {
+        "gf": 1409,
+        "ff": 1399,
+        "sf": 877
+      },
+      "roadWidthFt": 30,
+      "status": "sold",
+      "positionXZ": [
+        185.59,
+        -12.06
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 179,
+      "typologyId": "V300W",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "West",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4276,
+      "floorBreakdown": {
+        "gf": 1645,
+        "ff": 1613,
+        "sf": 1018
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        185.59,
+        -26.13
+      ],
+      "rotationY": -1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 180,
+      "typologyId": "V300E",
+      "sizeClass": 300,
+      "plotSqYds": 300,
+      "dimensionsFt": "45' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Maid Room + Multipurpose Triplex Villa",
+      "builtUpSft": 4286,
+      "floorBreakdown": {
+        "gf": 1697,
+        "ff": 1627,
+        "sf": 962
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.68,
+        -26.13
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        13.72,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": true
+    },
+    {
+      "villaNumber": 181,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.68,
+        -12.06
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 182,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.68,
+        0
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 183,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "hold",
+      "positionXZ": [
+        203.68,
+        12.73
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        11.96,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 184,
+      "typologyId": "V267E",
+      "sizeClass": 267,
+      "plotSqYds": 267,
+      "dimensionsFt": "40' × 60'",
+      "facing": "East",
+      "bhk": 4,
+      "bhkConfig": "4 BHK + Multipurpose Triplex Villa",
+      "builtUpSft": 3715,
+      "floorBreakdown": {
+        "gf": 1455,
+        "ff": 1404,
+        "sf": 856
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.68,
+        24.79
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        8.61,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": false,
+      "hasMaidRoom": false
+    },
+    {
+      "villaNumber": 185,
+      "typologyId": "V_CORNER",
+      "sizeClass": 200,
+      "plotSqYds": 229,
+      "dimensionsFt": "≈ 27'-9\" × 60' (irregular)",
+      "facing": "East",
+      "bhk": 3,
+      "bhkConfig": "3 BHK + Multipurpose Corner Triplex",
+      "builtUpSft": 3105,
+      "floorBreakdown": {
+        "gf": 1345,
+        "ff": 1345,
+        "sf": 415
+      },
+      "roadWidthFt": 30,
+      "status": "available",
+      "positionXZ": [
+        203.68,
+        33.5
+      ],
+      "rotationY": 1.571,
+      "footprintXZ": [
+        8.46,
+        18.29
+      ],
+      "blockId": "E2-B",
+      "isCorner": true,
+      "hasMaidRoom": false
+    }
+  ]
+}

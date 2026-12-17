@@ -1,0 +1,188 @@
+[
+  {
+    "id": "sahavas",
+    "name": "SAHAVAS",
+    "subtitle": "The Social Park",
+    "centerXZ": [
+      13.4,
+      -5.36
+    ],
+    "polygonXZ": [
+      [
+        18.76,
+        -32.16
+      ],
+      [
+        31.49,
+        -18.09
+      ],
+      [
+        28.81,
+        16.08
+      ],
+      [
+        -4.69,
+        16.08
+      ],
+      [
+        -5.36,
+        -16.75
+      ]
+    ],
+    "amenityCodes": [
+      "13",
+      "14",
+      "06",
+      "07",
+      "08",
+      "10"
+    ],
+    "description": "The community's social heart — a stepped amphitheatre and covered stage framing a central event lawn, with shaded seating and a calming water feature for celebrations, performances and evening gatherings.",
+    "areaSqFt": 24500,
+    "accent": "#C9A86A"
+  },
+  {
+    "id": "veer-garden",
+    "name": "VEER GARDEN",
+    "subtitle": "The Sports Park",
+    "centerXZ": [
+      -76.38,
+      50.25
+    ],
+    "polygonXZ": [
+      [
+        -105.19,
+        40.2
+      ],
+      [
+        -62.98,
+        20.1
+      ],
+      [
+        -61.64,
+        100.5
+      ]
+    ],
+    "amenityCodes": [
+      "16",
+      "17",
+      "18",
+      "19",
+      "21"
+    ],
+    "description": "An active triangle of colour-coded courts — badminton, volleyball, basketball and an open gym — paired with a cricket practice net in the north-west sports pocket.",
+    "areaSqFt": 21800,
+    "accent": "#D9475E"
+  },
+  {
+    "id": "aranya",
+    "name": "ARANYA",
+    "subtitle": "Forest Park",
+    "centerXZ": [
+      -60.3,
+      -105.19
+    ],
+    "polygonXZ": [
+      [
+        -135.34,
+        -107.87
+      ],
+      [
+        13.4,
+        -109.21
+      ],
+      [
+        14.07,
+        -99.83
+      ],
+      [
+        -130.65,
+        -97.82
+      ]
+    ],
+    "amenityCodes": [
+      "12",
+      "05",
+      "02",
+      "09"
+    ],
+    "description": "A dense canopy plantation belt along the northern edge with sculpted mounds, a meandering pathway and stepping-stone trails through layered native planting.",
+    "areaSqFt": 14200,
+    "accent": "#4F8A4B"
+  },
+  {
+    "id": "ekaanth",
+    "name": "EKAANTH",
+    "subtitle": "Serene Garden",
+    "centerXZ": [
+      -273.36,
+      -13.4
+    ],
+    "polygonXZ": [
+      [
+        -310.88,
+        -2.68
+      ],
+      [
+        -269.34,
+        -21.44
+      ],
+      [
+        -227.8,
+        -41.54
+      ],
+      [
+        -214.4,
+        -37.52
+      ],
+      [
+        -221.1,
+        -1.34
+      ],
+      [
+        -308.2,
+        0
+      ]
+    ],
+    "amenityCodes": [
+      "03",
+      "20",
+      "23",
+      "15"
+    ],
+    "description": "A quiet retreat of pergola-shaded seating, a viewing deck and senior citizens' seating, threaded together by a textured stone band and soft ornamental grasses.",
+    "areaSqFt": 11600,
+    "accent": "#7FA7A2"
+  },
+  {
+    "id": "ananda-vana",
+    "name": "ANANDA VANA",
+    "subtitle": "Wellness Garden",
+    "centerXZ": [
+      246.56,
+      -103.18
+    ],
+    "polygonXZ": [
+      [
+        223.11,
+        -134
+      ],
+      [
+        291.45,
+        -87.1
+      ],
+      [
+        221.77,
+        -86.43
+      ]
+    ],
+    "amenityCodes": [
+      "04",
+      "06",
+      "02"
+    ],
+    "description": "The Club Serene garden — a wellness lawn, children's play area and looping garden pathway beside the clubhouse, with a western green pocket for morning walks.",
+    "areaSqFt": 12400,
+    "accent": "#9BBF6A"
+  }
+]

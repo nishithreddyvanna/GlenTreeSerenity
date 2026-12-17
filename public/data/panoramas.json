@@ -1,0 +1,86 @@
+[
+  {
+    "id": "waterfall-entrance",
+    "name": "Waterfall Entrance",
+    "subtitle": "Glentree Serenity Feature Wall",
+    "positionXZ": [
+      296.14,
+      -29.48
+    ],
+    "elevationM": 1.7,
+    "panoramaUrl": "/panoramas/waterfall-entrance.jpg",
+    "initialYawDeg": 250
+  },
+  {
+    "id": "club-serene-lobby",
+    "name": "Club Serene Lobby",
+    "subtitle": "Triple-Height Entrance Lobby",
+    "positionXZ": [
+      235.84,
+      -61.64
+    ],
+    "elevationM": 1.7,
+    "panoramaUrl": "/panoramas/club-serene-lobby.jpg",
+    "initialYawDeg": 0
+  },
+  {
+    "id": "club-serene-pool",
+    "name": "Club Serene Pool Deck",
+    "subtitle": "Swimming Pool & Poolside Deck",
+    "positionXZ": [
+      249.24,
+      -62.98
+    ],
+    "elevationM": 1.7,
+    "panoramaUrl": "/panoramas/club-serene-pool.jpg",
+    "initialYawDeg": 0
+  },
+  {
+    "id": "veranda-pavilion",
+    "name": "Veranda Pavilion",
+    "subtitle": "Double-Height Lobby & Sports Hub",
+    "positionXZ": [
+      -128.64,
+      60.3
+    ],
+    "elevationM": 1.7,
+    "panoramaUrl": "/panoramas/veranda-pavilion.jpg",
+    "initialYawDeg": 180
+  },
+  {
+    "id": "sahavas-amphitheatre",
+    "name": "Sahavas Amphitheatre",
+    "subtitle": "The Social Park",
+    "positionXZ": [
+      6.7,
+      -5.36
+    ],
+    "elevationM": 1.7,
+    "panoramaUrl": "/panoramas/sahavas-amphitheatre.jpg",
+    "initialYawDeg": 0
+  },
+  {
+    "id": "veer-garden",
+    "name": "Veer Garden",
+    "subtitle": "The Sports Park",
+    "positionXZ": [
+      -73.7,
+      46.9
+    ],
+    "elevationM": 1.7,
+    "panoramaUrl": "/panoramas/veer-garden.jpg",
+    "initialYawDeg": 0
+  },
+  {
+    "id": "villa-300-living",
+    "name": "Sample 300 Sq.Yd. Villa",
+    "subtitle": "Double-Height Living Room · Villa #117",
+    "positionXZ": [
+      -24.79,
+      27.47
+    ],
+    "elevationM": 1.7,
+    "panoramaUrl": "/panoramas/villa-300-living.jpg",
+    "initialYawDeg": 90
+  }
+]

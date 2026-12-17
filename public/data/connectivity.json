@@ -1,0 +1,177 @@
+[
+  {
+    "name": "Adibatla IT Hub",
+    "category": "Major Connectivity",
+    "driveMins": 12
+  },
+  {
+    "name": "Karmanghat",
+    "category": "Major Connectivity",
+    "driveMins": 24
+  },
+  {
+    "name": "Rajiv Gandhi International Airport",
+    "category": "Major Connectivity",
+    "driveMins": 24
+  },
+  {
+    "name": "LB Nagar",
+    "category": "Major Connectivity",
+    "driveMins": 28
+  },
+  {
+    "name": "TSIIC Aerospace SEZ",
+    "category": "Employment & Growth Hubs",
+    "driveMins": 5
+  },
+  {
+    "name": "TCS Adibatla",
+    "category": "Employment & Growth Hubs",
+    "driveMins": 12
+  },
+  {
+    "name": "Foxconn (KK Park)",
+    "category": "Employment & Growth Hubs",
+    "driveMins": 20
+  },
+  {
+    "name": "Fab City",
+    "category": "Employment & Growth Hubs",
+    "driveMins": 23
+  },
+  {
+    "name": "DRDO",
+    "category": "Employment & Growth Hubs",
+    "driveMins": 24
+  },
+  {
+    "name": "Future City",
+    "category": "Employment & Growth Hubs",
+    "driveMins": 45
+  },
+  {
+    "name": "DPS Nadergul",
+    "category": "Educational Institutions",
+    "driveMins": 5
+  },
+  {
+    "name": "MVSR Engineering College",
+    "category": "Educational Institutions",
+    "driveMins": 5
+  },
+  {
+    "name": "Spoorthy Engineering College",
+    "category": "Educational Institutions",
+    "driveMins": 10
+  },
+  {
+    "name": "Narayana Institutions",
+    "category": "Educational Institutions",
+    "driveMins": 15
+  },
+  {
+    "name": "Sri Chaitanya Institutions",
+    "category": "Educational Institutions",
+    "driveMins": 15
+  },
+  {
+    "name": "Velocity International School",
+    "category": "Educational Institutions",
+    "driveMins": 27
+  },
+  {
+    "name": "Sri Sri Academy",
+    "category": "Educational Institutions",
+    "driveMins": 27
+  },
+  {
+    "name": "Aga Khan Academy",
+    "category": "Educational Institutions",
+    "driveMins": 30
+  },
+  {
+    "name": "GMR School of Business",
+    "category": "Educational Institutions",
+    "driveMins": 30
+  },
+  {
+    "name": "Apollo Clinics (Diagnostics)",
+    "category": "Hospitals & Healthcare",
+    "driveMins": 10
+  },
+  {
+    "name": "Diagnostic Centres",
+    "category": "Hospitals & Healthcare",
+    "driveMins": 10
+  },
+  {
+    "name": "Government Hospital",
+    "category": "Hospitals & Healthcare",
+    "driveMins": 18
+  },
+  {
+    "name": "Owaisi Hospital",
+    "category": "Hospitals & Healthcare",
+    "driveMins": 24
+  },
+  {
+    "name": "Kamineni Hospital",
+    "category": "Hospitals & Healthcare",
+    "driveMins": 29
+  },
+  {
+    "name": "Rainbow Children's Hospital",
+    "category": "Hospitals & Healthcare",
+    "driveMins": 29
+  },
+  {
+    "name": "Yashoda Hospital",
+    "category": "Hospitals & Healthcare",
+    "driveMins": 39
+  },
+  {
+    "name": "Wonderla",
+    "category": "Entertainment & Lifestyle",
+    "driveMins": 16
+  },
+  {
+    "name": "Eco Tourism Park",
+    "category": "Entertainment & Lifestyle",
+    "driveMins": 26
+  },
+  {
+    "name": "LB Nagar Shopping & Entertainment Hub",
+    "category": "Entertainment & Lifestyle",
+    "driveMins": 28
+  },
+  {
+    "name": "Ramoji Film City",
+    "category": "Entertainment & Lifestyle",
+    "driveMins": 30
+  },
+  {
+    "name": "Mahavir Harina Vanasthali National Park",
+    "category": "Entertainment & Lifestyle",
+    "driveMins": 32
+  },
+  {
+    "name": "Statue of Equality",
+    "category": "Entertainment & Lifestyle",
+    "driveMins": 38
+  },
+  {
+    "name": "Nehru Zoological Park",
+    "category": "Entertainment & Lifestyle",
+    "driveMins": 42
+  },
+  {
+    "name": "Airport Hospitality Corridor",
+    "category": "Hotels & Hospitality",
+    "driveMins": 27
+  },
+  {
+    "name": "Airport Business Hotels",
+    "category": "Hotels & Hospitality",
+    "driveMins": 27
+  }
+]

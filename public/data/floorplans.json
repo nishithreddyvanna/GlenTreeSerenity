@@ -1,0 +1,365 @@
+{
+  "note": "Room schedules are indicative and based on the brochure floor plans. Drop official plan images into /public/floorplans/ to display them.",
+  "plans": {
+    "200": {
+      "gf": [
+        {
+          "name": "Car Parking (2 cars)",
+          "size": "13'-6\" × 16'-0\""
+        },
+        {
+          "name": "Foyer",
+          "size": "6'-0\" × 7'-6\""
+        },
+        {
+          "name": "Living (Double Ht.)",
+          "size": "14'-0\" × 12'-0\""
+        },
+        {
+          "name": "Dining",
+          "size": "12'-6\" × 10'-6\""
+        },
+        {
+          "name": "Kitchen",
+          "size": "12'-6\" × 7'-6\""
+        },
+        {
+          "name": "Utility",
+          "size": "5'-0\" × 7'-6\""
+        },
+        {
+          "name": "Guest Bedroom",
+          "size": "12'-0\" × 11'-6\""
+        },
+        {
+          "name": "Toilet",
+          "size": "5'-0\" × 8'-0\""
+        },
+        {
+          "name": "Puja",
+          "size": "4'-6\" × 4'-0\""
+        },
+        {
+          "name": "Powder Room",
+          "size": "4'-0\" × 5'-0\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ],
+      "ff": [
+        {
+          "name": "Master Bedroom",
+          "size": "13'-0\" × 14'-0\""
+        },
+        {
+          "name": "Walk-in Closet",
+          "size": "6'-0\" × 7'-0\""
+        },
+        {
+          "name": "Master Toilet",
+          "size": "5'-6\" × 9'-0\""
+        },
+        {
+          "name": "Bedroom 3",
+          "size": "12'-0\" × 11'-6\""
+        },
+        {
+          "name": "Toilet",
+          "size": "5'-0\" × 8'-0\""
+        },
+        {
+          "name": "Family Lounge",
+          "size": "13'-0\" × 12'-0\""
+        },
+        {
+          "name": "Balcony / Sit-out",
+          "size": "13'-0\" × 4'-0\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ],
+      "sf": [
+        {
+          "name": "Multipurpose Hall",
+          "size": "15'-0\" × 12'-6\""
+        },
+        {
+          "name": "Powder Room",
+          "size": "4'-6\" × 5'-0\""
+        },
+        {
+          "name": "Verandah",
+          "size": "13'-0\" × 6'-0\""
+        },
+        {
+          "name": "Open Terrace",
+          "size": "34'-0\" × 14'-0\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ]
+    },
+    "267": {
+      "gf": [
+        {
+          "name": "Car Parking (2 cars)",
+          "size": "15'-0\" × 16'-6\""
+        },
+        {
+          "name": "Foyer",
+          "size": "6'-6\" × 7'-6\""
+        },
+        {
+          "name": "Living (Double Ht.)",
+          "size": "16'-6\" × 12'-6\""
+        },
+        {
+          "name": "Drawing",
+          "size": "15'-0\" × 11'-6\""
+        },
+        {
+          "name": "Dining",
+          "size": "14'-6\" × 11'-6\""
+        },
+        {
+          "name": "Kitchen",
+          "size": "14'-6\" × 7'-9\""
+        },
+        {
+          "name": "Utility",
+          "size": "5'-6\" × 7'-9\""
+        },
+        {
+          "name": "Bedroom 1",
+          "size": "14'-0\" × 12'-6\""
+        },
+        {
+          "name": "Toilet",
+          "size": "5'-6\" × 8'-0\""
+        },
+        {
+          "name": "Puja",
+          "size": "5'-0\" × 4'-6\""
+        },
+        {
+          "name": "Store",
+          "size": "5'-6\" × 5'-6\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ],
+      "ff": [
+        {
+          "name": "Master Bedroom 2",
+          "size": "15'-0\" × 13'-0\""
+        },
+        {
+          "name": "Walk-in Closet",
+          "size": "7'-0\" × 11'-0\""
+        },
+        {
+          "name": "Master Toilet",
+          "size": "8'-6\" × 7'-0\""
+        },
+        {
+          "name": "Bedroom 3",
+          "size": "15'-0\" × 12'-6\""
+        },
+        {
+          "name": "Toilet",
+          "size": "5'-6\" × 10'-0\""
+        },
+        {
+          "name": "Study",
+          "size": "9'-6\" × 7'-6\""
+        },
+        {
+          "name": "Family Lounge",
+          "size": "15'-0\" × 16'-0\""
+        },
+        {
+          "name": "Sit-out",
+          "size": "15'-0\" × 3'-6\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ],
+      "sf": [
+        {
+          "name": "Bedroom 4",
+          "size": "12'-6\" × 13'-0\""
+        },
+        {
+          "name": "Toilet",
+          "size": "5'-0\" × 8'-0\""
+        },
+        {
+          "name": "Multipurpose Hall",
+          "size": "17'-0\" × 13'-0\""
+        },
+        {
+          "name": "Powder Room",
+          "size": "5'-6\" × 5'-0\""
+        },
+        {
+          "name": "Verandah",
+          "size": "18'-0\" × 6'-6\""
+        },
+        {
+          "name": "Open Terrace",
+          "size": "40'-0\" × 14'-0\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ]
+    },
+    "300": {
+      "gf": [
+        {
+          "name": "Car Parking (2 cars)",
+          "size": "16'-6\" × 14'-6\""
+        },
+        {
+          "name": "Living (Double Ht.)",
+          "size": "17'-6\" × 12'-6\""
+        },
+        {
+          "name": "Drawing",
+          "size": "17'-2\" × 11'-10\""
+        },
+        {
+          "name": "Dining",
+          "size": "16'-6\" × 12'-6\""
+        },
+        {
+          "name": "Kitchen",
+          "size": "16'-6\" × 7'-11\""
+        },
+        {
+          "name": "Utility",
+          "size": "5'-0\" × 11'-0\""
+        },
+        {
+          "name": "Bedroom 1",
+          "size": "15'-6\" × 13'-0\""
+        },
+        {
+          "name": "Toilet",
+          "size": "6'-0\" × 8'-0\""
+        },
+        {
+          "name": "Maid Room",
+          "size": "6'-6\" × 8'-0\""
+        },
+        {
+          "name": "Maid Toilet",
+          "size": "4'-6\" × 5'-8\""
+        },
+        {
+          "name": "Puja",
+          "size": "5'-0\" × 4'-6\""
+        },
+        {
+          "name": "Store",
+          "size": "5'-10\" × 5'-11\""
+        },
+        {
+          "name": "Kitchen Garden",
+          "size": "16'-6\" × 6'-0\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ],
+      "ff": [
+        {
+          "name": "Master Bedroom 2",
+          "size": "16'-6\" × 13'-0\""
+        },
+        {
+          "name": "Walk-in Closet",
+          "size": "7'-6\" × 13'-4\""
+        },
+        {
+          "name": "Dress",
+          "size": "9'-0\" × 5'-0\""
+        },
+        {
+          "name": "Master Toilet",
+          "size": "9'-0\" × 7'-6\""
+        },
+        {
+          "name": "Study",
+          "size": "10'-7\" × 7'-8\""
+        },
+        {
+          "name": "Bedroom 3",
+          "size": "16'-6\" × 13'-0\""
+        },
+        {
+          "name": "Walk-in Closet",
+          "size": "10'-4\" × 7'-1\""
+        },
+        {
+          "name": "Toilet",
+          "size": "5'-10\" × 10'-6\""
+        },
+        {
+          "name": "Family Lounge",
+          "size": "16'-6\" × 17'-2\""
+        },
+        {
+          "name": "Sit-out",
+          "size": "16'-6\" × 3'-6\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ],
+      "sf": [
+        {
+          "name": "Bedroom 4",
+          "size": "13'-0\" × 13'-9\""
+        },
+        {
+          "name": "Toilet",
+          "size": "5'-2\" × 8'-4\""
+        },
+        {
+          "name": "Powder Room",
+          "size": "5'-10\" × 5'-1\""
+        },
+        {
+          "name": "Multipurpose Hall",
+          "size": "18'-6\" × 13'-9\""
+        },
+        {
+          "name": "Verandah",
+          "size": "19'-6\" × 7'-0\""
+        },
+        {
+          "name": "Open Terrace",
+          "size": "47'-2\" × 14'-6\""
+        },
+        {
+          "name": "Lift Provision",
+          "size": "5'-3\" × 4'-9\""
+        }
+      ]
+    }
+  }
+}

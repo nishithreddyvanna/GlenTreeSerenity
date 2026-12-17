@@ -1,0 +1,107 @@
+[
+  {
+    "id": "aerial",
+    "name": "Aerial Overview",
+    "description": "18-acre master plan",
+    "position": [
+      30,
+      330,
+      390
+    ],
+    "target": [
+      10,
+      0,
+      -18
+    ]
+  },
+  {
+    "id": "entrance",
+    "name": "Waterfall Entrance",
+    "description": "Feature wall & gate",
+    "position": [
+      316.76,
+      7,
+      -9.46
+    ],
+    "target": [
+      286.76,
+      3,
+      -25.46
+    ]
+  },
+  {
+    "id": "club-serene",
+    "name": "Club Serene & Pool",
+    "description": "29,479 Sq. Ft. clubhouse",
+    "position": [
+      196.52,
+      26,
+      -23
+    ],
+    "target": [
+      238.52,
+      8,
+      -67
+    ]
+  },
+  {
+    "id": "veranda-pavilion",
+    "name": "Veranda Pavilion",
+    "description": "12,866 Sq. Ft. sports hub",
+    "position": [
+      -96.64,
+      18,
+      33.7
+    ],
+    "target": [
+      -128.64,
+      7,
+      73.7
+    ]
+  },
+  {
+    "id": "sahavas",
+    "name": "Sahavas (Social Park)",
+    "description": "Amphitheatre & lawn",
+    "position": [
+      61.4,
+      46,
+      46.64
+    ],
+    "target": [
+      13.4,
+      0,
+      -5.36
+    ]
+  },
+  {
+    "id": "veer-garden",
+    "name": "Veer Garden (Sports)",
+    "description": "Courts & open gym",
+    "position": [
+      -24.38,
+      52,
+      108.25
+    ],
+    "target": [
+      -76.38,
+      0,
+      50.25
+    ]
+  },
+  {
+    "id": "avenue-300",
+    "name": "300 Sq.Yd. Avenue",
+    "description": "Villas 109–133 street view",
+    "position": [
+      -12.06,
+      11,
+      112
+    ],
+    "target": [
+      -12.06,
+      4,
+      30
+    ]
+  }
+]

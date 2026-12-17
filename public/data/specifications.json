@@ -1,0 +1,229 @@
+{
+  "project": {
+    "developer": "Glentree Homes",
+    "llp": "Glentree Villas LLP",
+    "tagline": "Built on Promise",
+    "project": "GLENTREE SERENITY",
+    "subtitle": "Premium 3 & 4 BHK Triplex Villas @ Nadergul, Hyderabad",
+    "location": "Nadergul, Hyderabad",
+    "acres": 18,
+    "villas": 184,
+    "greenSpacesSqFt": "83,000+",
+    "parks": 5,
+    "clubhouseSqFt": "42,000+",
+    "amenities": "85+",
+    "certification": "IGBC Gold Pre-Certified (Proposed)",
+    "reraNo": "P02400010707",
+    "hmdaPermitNo": "012013/LO/HMDA/3194/SMD/2024",
+    "architect": "VAC Architects",
+    "corporateAddress": "Glentree Villas LLP, H. No. 8-2-293/82/A/1130 & 1130/1, Plot No. 1130, Ground Floor, Shreya Towers, Jubilee Hills, Road No. 36, Hyderabad – 500033.",
+    "siteAddress": "Sy. No. 578, Nadergul Village, Balapur, Ranga Reddy, Balapur Mandal, Hyderabad, Telangana – 501510.",
+    "email": "sales@glentreehomes.in",
+    "phone": "96466 44644",
+    "reraWebsite": "https://rera.telangana.gov.in"
+  },
+  "highlights": [
+    "Spread across 18 acres with 184 Premium Villas",
+    "83,000+ Sq. Ft. of lush green spaces with Five Themed Parks",
+    "85+ thoughtfully curated amenities for all age groups",
+    "Two Grand Clubhouses spanning over 42,000 Sq. Ft.",
+    "Project located right on a 150 Ft. wide road",
+    "Dedicated parking for every villa",
+    "A dedicated cycling track for active living",
+    "A serene lakeside living experience",
+    "HMDA Master Plan roads of 150 Ft, 120 Ft & 60 Ft passing through the project"
+  ],
+  "sections": [
+    {
+      "id": "structure",
+      "title": "Structure",
+      "items": [
+        {
+          "label": "Framed Structure",
+          "text": "RCC framed structure designed to withstand wind and seismic loads."
+        },
+        {
+          "label": "Super Structure",
+          "text": "8\" thick solid blockwork for external walls and 4\" thick solid blockwork for internal walls."
+        },
+        {
+          "label": "Plastering",
+          "text": "Double coat cement plaster with smooth finish for internal and external walls."
+        }
+      ]
+    },
+    {
+      "id": "doors-windows",
+      "title": "Doors & Windows",
+      "items": [
+        {
+          "label": "Main Door",
+          "text": "Teak wood door frame and veneer shutter finished with melamine polish and premium hardware."
+        },
+        {
+          "label": "Internal Doors",
+          "text": "Hard wood door frame and designer shutters with premium hardware."
+        },
+        {
+          "label": "French Doors",
+          "text": "UPVC frame and shutters with toughened glass and provision for mosquito mesh."
+        },
+        {
+          "label": "Windows",
+          "text": "UPVC frame and shutters with provision for mosquito mesh."
+        }
+      ]
+    },
+    {
+      "id": "painting",
+      "title": "Painting",
+      "items": [
+        {
+          "label": "Internal Walls",
+          "text": "Two coats of acrylic emulsion paint over smooth putty finish of reputed make."
+        },
+        {
+          "label": "External Walls",
+          "text": "Combination of texture and putty finish with two coats of weatherproof exterior emulsion paint as per elevation."
+        }
+      ]
+    },
+    {
+      "id": "flooring",
+      "title": "Flooring & Dado",
+      "items": [
+        {
+          "label": "Drawing / Living / Dining / Kitchen / Bedrooms",
+          "text": "800 × 800 mm double charged vitrified tiles."
+        },
+        {
+          "label": "Home Theater",
+          "text": "Wooden finish flooring."
+        },
+        {
+          "label": "Toilets",
+          "text": "Glazed vitrified tiles 600 × 1200 mm for walls and anti-skid vitrified tiles for flooring."
+        },
+        {
+          "label": "Staircase",
+          "text": "Granite flooring."
+        },
+        {
+          "label": "Sit-out & Balconies",
+          "text": "Anti-skid vitrified tiles."
+        },
+        {
+          "label": "Parking and Setbacks",
+          "text": "Paver tiles / natural stone."
+        }
+      ]
+    },
+    {
+      "id": "bathrooms",
+      "title": "Bathrooms",
+      "items": [
+        {
+          "text": "Wall-hung EWC of Jaquar / Grohe or equivalent with concealed flush tank / valve."
+        },
+        {
+          "text": "Wash basin of Grohe / Jaquar or equivalent."
+        },
+        {
+          "text": "Single-lever hot and cold diverter with shower from Grohe / Jaquar or equivalent."
+        },
+        {
+          "text": "All CP fittings of Grohe / Jaquar or equivalent."
+        },
+        {
+          "text": "Provision for geysers in all bathrooms."
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "title": "Kitchen",
+      "items": [
+        {
+          "text": "Granite platform with stainless steel sink."
+        },
+        {
+          "text": "Provision for electrical points of all appliances like refrigerator, microwave oven, mixer grinders, chimney and water purifier."
+        },
+        {
+          "text": "Provision for municipal / softener water and domestic water."
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "title": "Electrical",
+      "items": [
+        {
+          "text": "3 phase electrical supply for each villa."
+        },
+        {
+          "text": "Concealed copper wiring of Finolex / Polycab / Havells or equivalent."
+        },
+        {
+          "text": "Elegant designer modular electrical switches of reputed make — Legrand / Havells or equivalent."
+        },
+        {
+          "text": "Electrical and communication distribution board with MCBs as per design — Legrand or equivalent."
+        },
+        {
+          "text": "Power points for geysers in all bathrooms."
+        },
+        {
+          "label": "Air Conditioning",
+          "text": "Provision for air conditioners in all rooms."
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "Communication · Cable TV & Internet",
+      "items": [
+        {
+          "text": "Intercom facility for all villas connecting security."
+        },
+        {
+          "text": "Provision for internet for each villa."
+        },
+        {
+          "text": "Provision of cable connection in all bedrooms, living area and multipurpose room."
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "title": "Utilities & Services",
+      "items": [
+        {
+          "text": "100% power backup for all villas through acoustic DG sets (excluding ACs and geysers)."
+        },
+        {
+          "text": "Thoughtfully designed landscaping and parks for the entire community."
+        },
+        {
+          "text": "Sewage treatment plant (STP) of adequate capacity as per norms; treated water used for landscaping."
+        },
+        {
+          "text": "Sophisticated round-the-clock security with compound wall for the entire community, CCTV surveillance in common areas and continuous monitoring."
+        },
+        {
+          "text": "Rainwater harvesting system as per norms."
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "title": "Lift",
+      "items": [
+        {
+          "label": "Lift",
+          "text": "Space provision for the installation of a hydraulic lift is provided."
+        }
+      ]
+    }
+  ]
+}

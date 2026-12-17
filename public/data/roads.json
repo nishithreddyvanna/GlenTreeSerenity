@@ -1,0 +1,702 @@
+{
+  "roads": [
+    {
+      "id": "mp-150",
+      "name": "150-ft Master Plan Road",
+      "label": "150 FT WIDE MASTER PLAN ROAD → ORR · SRISAILAM RD · AIRPORT",
+      "widthFt": 150,
+      "widthM": 45.72,
+      "kind": "masterplan",
+      "points": [
+        [
+          258.89,
+          226.12
+        ],
+        [
+          367.43,
+          -256.28
+        ]
+      ],
+      "medianWidthM": 3,
+      "external": true,
+      "labelAtXZ": [
+        311.55,
+        -100.5
+      ],
+      "labelRotationY": 1.349
+    },
+    {
+      "id": "mp-120",
+      "name": "Proposed 120-ft HMDA Master Plan Road",
+      "label": "PROPOSED 120 FT HMDA MASTER PLAN ROAD → SRISAILAM RD · HAYATHNAGAR",
+      "widthFt": 120,
+      "widthM": 36.58,
+      "kind": "masterplan",
+      "points": [
+        [
+          -450.43,
+          78.95
+        ],
+        [
+          -8.23,
+          -261.15
+        ]
+      ],
+      "medianWidthM": 2.5,
+      "external": true,
+      "labelAtXZ": [
+        -234.5,
+        -80.4
+      ],
+      "labelRotationY": 0.656
+    },
+    {
+      "id": "mp-60",
+      "name": "Proposed 60-ft HMDA Master Plan Road",
+      "label": "PROPOSED 60 FT HMDA MASTER PLAN ROAD",
+      "widthFt": 60,
+      "widthM": 18.29,
+      "kind": "masterplan",
+      "points": [
+        [
+          -216.41,
+          -81.07
+        ],
+        [
+          26.8,
+          227.8
+        ]
+      ],
+      "medianWidthM": 2.4,
+      "external": true,
+      "labelAtXZ": [
+        -127.3,
+        33.5
+      ],
+      "labelRotationY": -0.904
+    },
+    {
+      "id": "spine-east",
+      "name": "40-ft Entrance Boulevard",
+      "label": "40 FT WIDE ROAD",
+      "widthFt": 40,
+      "widthM": 12.19,
+      "kind": "primary",
+      "points": [
+        [
+          298.82,
+          -41.54
+        ],
+        [
+          30.82,
+          -40.2
+        ]
+      ],
+      "labelAtXZ": [
+        164.82,
+        -40.87
+      ],
+      "labelRotationY": -3.137
+    },
+    {
+      "id": "spine-west",
+      "name": "40-ft North Avenue",
+      "label": "40 FT WIDE ROAD",
+      "widthFt": 40,
+      "widthM": 12.19,
+      "kind": "primary",
+      "points": [
+        [
+          30.82,
+          -39.86
+        ],
+        [
+          -129.98,
+          -36.51
+        ]
+      ],
+      "labelAtXZ": [
+        -49.58,
+        -38.18
+      ],
+      "labelRotationY": -3.121
+    },
+    {
+      "id": "spine-diagonal",
+      "name": "40-ft Park Avenue",
+      "label": "40 FT WIDE ROAD",
+      "widthFt": 40,
+      "widthM": 12.19,
+      "kind": "primary",
+      "points": [
+        [
+          30.82,
+          -40.2
+        ],
+        [
+          -119.26,
+          38.86
+        ]
+      ],
+      "labelAtXZ": [
+        -44.22,
+        -0.67
+      ],
+      "labelRotationY": -2.657
+    },
+    {
+      "id": "ne-30-a",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          79.73,
+          -41.54
+        ],
+        [
+          79.73,
+          -79.06
+        ]
+      ],
+      "labelAtXZ": [
+        79.73,
+        -60.3
+      ],
+      "labelRotationY": 1.571
+    },
+    {
+      "id": "ne-30-b",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          125.96,
+          -41.54
+        ],
+        [
+          125.96,
+          -111.22
+        ]
+      ],
+      "labelAtXZ": [
+        125.96,
+        -76.38
+      ],
+      "labelRotationY": 1.571
+    },
+    {
+      "id": "ne-30-c",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          170.18,
+          -41.54
+        ],
+        [
+          170.18,
+          -136.68
+        ]
+      ],
+      "labelAtXZ": [
+        170.18,
+        -89.11
+      ],
+      "labelRotationY": 1.571
+    },
+    {
+      "id": "ne-30-d",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          215.74,
+          -41.54
+        ],
+        [
+          215.74,
+          -138.02
+        ]
+      ],
+      "labelAtXZ": [
+        215.74,
+        -89.78
+      ],
+      "labelRotationY": 1.571
+    },
+    {
+      "id": "se-30-a",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          36.18,
+          -40.2
+        ],
+        [
+          36.18,
+          77.72
+        ]
+      ],
+      "labelAtXZ": [
+        36.18,
+        18.76
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "se-30-b",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          81.07,
+          -40.87
+        ],
+        [
+          81.07,
+          64.32
+        ]
+      ],
+      "labelAtXZ": [
+        81.07,
+        11.72
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "se-30-c",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          125.96,
+          -40.87
+        ],
+        [
+          125.96,
+          52.26
+        ]
+      ],
+      "labelAtXZ": [
+        125.96,
+        5.7
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "se-30-d",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          171.52,
+          -41.54
+        ],
+        [
+          171.52,
+          42.88
+        ]
+      ],
+      "labelAtXZ": [
+        171.52,
+        0.67
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "se-30-e",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          217.75,
+          -41.54
+        ],
+        [
+          217.75,
+          33.5
+        ]
+      ],
+      "labelAtXZ": [
+        217.75,
+        -4.02
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "c-30-a",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -56.95,
+          6.03
+        ],
+        [
+          -56.95,
+          117.92
+        ]
+      ],
+      "labelAtXZ": [
+        -56.95,
+        61.98
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "c-30-b",
+      "name": "9.0 m Avenue (300 Sq.Yd. Avenue)",
+      "label": "9.0 M WIDE ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -12.06,
+          -17.42
+        ],
+        [
+          -12.06,
+          100.5
+        ]
+      ],
+      "labelAtXZ": [
+        -12.06,
+        41.54
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "n2-30-a",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -124.62,
+          -37.52
+        ],
+        [
+          -124.62,
+          -91.12
+        ]
+      ],
+      "labelAtXZ": [
+        -124.62,
+        -64.32
+      ],
+      "labelRotationY": 1.571
+    },
+    {
+      "id": "n2-30-b",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -81.07,
+          -38.19
+        ],
+        [
+          -81.07,
+          -96.48
+        ]
+      ],
+      "labelAtXZ": [
+        -81.07,
+        -67.34
+      ],
+      "labelRotationY": 1.571
+    },
+    {
+      "id": "n2-30-c",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -39.53,
+          -38.86
+        ],
+        [
+          -39.53,
+          -107.2
+        ]
+      ],
+      "labelAtXZ": [
+        -39.53,
+        -73.03
+      ],
+      "labelRotationY": 1.571
+    },
+    {
+      "id": "n2-30-d",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          2.68,
+          -39.53
+        ],
+        [
+          2.68,
+          -100.5
+        ]
+      ],
+      "labelAtXZ": [
+        2.68,
+        -70.01
+      ],
+      "labelRotationY": 1.571
+    },
+    {
+      "id": "w-30-top",
+      "name": "30-ft Street",
+      "label": "30 FT WIDE ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -308.2,
+          2.68
+        ],
+        [
+          -221.1,
+          4.69
+        ],
+        [
+          -147.4,
+          15.41
+        ],
+        [
+          -136.68,
+          17.42
+        ]
+      ],
+      "labelAtXZ": [
+        -222.44,
+        10.05
+      ],
+      "labelRotationY": -0.086
+    },
+    {
+      "id": "w-30-a",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -304.18,
+          2.68
+        ],
+        [
+          -304.18,
+          45.56
+        ]
+      ],
+      "labelAtXZ": [
+        -304.18,
+        24.12
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "w-30-b",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -263.98,
+          3.35
+        ],
+        [
+          -263.98,
+          45.56
+        ]
+      ],
+      "labelAtXZ": [
+        -263.98,
+        24.46
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "w-30-c",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -223.11,
+          4.69
+        ],
+        [
+          -223.11,
+          90.45
+        ]
+      ],
+      "labelAtXZ": [
+        -223.11,
+        47.57
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "w-30-d",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -181.57,
+          10.72
+        ],
+        [
+          -181.57,
+          90.45
+        ]
+      ],
+      "labelAtXZ": [
+        -181.57,
+        50.59
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "w-30-e",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -142.04,
+          15.41
+        ],
+        [
+          -142.04,
+          90.45
+        ]
+      ],
+      "labelAtXZ": [
+        -142.04,
+        52.93
+      ],
+      "labelRotationY": -1.571
+    },
+    {
+      "id": "w-30-bottom",
+      "name": "30-ft Street",
+      "label": "30 FT ROAD",
+      "widthFt": 30,
+      "widthM": 9.14,
+      "kind": "secondary",
+      "points": [
+        [
+          -147.4,
+          90.45
+        ],
+        [
+          -81.74,
+          90.45
+        ]
+      ],
+      "labelAtXZ": [
+        -114.57,
+        90.45
+      ],
+      "labelRotationY": 0
+    }
+  ],
+  "cyclingTrack": {
+    "id": "cycling-loop",
+    "name": "Dedicated Cycling Track",
+    "widthM": 2.2,
+    "closed": true,
+    "points": [
+      [
+        31.96,
+        -35.61
+      ],
+      [
+        -53.75,
+        9.55
+      ],
+      [
+        -53.75,
+        125.41
+      ],
+      [
+        -21.88,
+        110.54
+      ],
+      [
+        35.49,
+        82.19
+      ],
+      [
+        136.39,
+        55.28
+      ],
+      [
+        220.95,
+        37.02
+      ],
+      [
+        220.95,
+        -36.55
+      ]
+    ]
+  }
+}
