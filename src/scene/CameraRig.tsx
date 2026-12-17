@@ -98,7 +98,12 @@ function mapFov(): number {
 export const rigEvents = {
   /** walk (indoors: along a door-to-door route) to a clicked feet position */
   walkTo: (_p: Vector3) => {},
+  /** walk the door-to-door route to a hotspot of the visited villa, then face `look` (world) */
+  goTo: (_p: Vector3, _look: Vector3) => {},
 };
+
+/** within this distance (m) of a villa's front door, its interior opens up to the walker */
+const DOOR_REACH = 11;
 
 const _pos = new Vector3();
 const _tgt = new Vector3();
@@ -153,6 +158,7 @@ export function CameraRig() {
     camMem: null as maplibregl.FlyToOptions | null,
     nav: null as InteriorNav | null,
     frame: 0,
+    lastSpotHint: 0,
     walk: {
       pos: new Vector3(), // feet
       heading: 0,
@@ -456,12 +462,38 @@ export function CameraRig() {
     [walkPoints],
   );
 
-  // clicks on interior floors (from the interior layer) and on the ground
+  // clicks on the ground, and on the hotspots of the visited villa
   useEffect(() => {
+    rigEvents.goTo = (p: Vector3, look: Vector3) => {
+      const r = rig.current;
+      if (r.mode !== 'walk') return;
+      const walkVilla = useTourStore.getState().walkVilla;
+      const v = walkVilla != null ? data.villaByNumber.get(walkVilla) : null;
+      if (!r.nav && v) r.nav = getInteriorNav(v);
+      if (!r.nav) return;
+      const w = r.walk;
+      const path = r.nav.route(w.pos, p);
+      if (!path.length) return;
+      w.route = path;
+      w.glide = null;
+      w.snapHeading = Math.atan2(look.x - p.x, -(look.z - p.z));
+      w.vHeading = 0;
+      w.vPitch = 0;
+      // level the view on the way
+      w.pitch = MathUtils.clamp(w.pitch, -0.25, 0.15);
+    };
     rigEvents.walkTo = (p: Vector3) => {
       const r = rig.current;
       if (r.mode !== 'walk') return;
       const w = r.walk;
+      // inside the rooms, the floor hotspots are the way to move (no walking into corners / furniture)
+      if (r.nav && r.nav.contains(p.x, p.z) && r.nav.indoors(p)) {
+        if (performance.now() - r.lastSpotHint > 6000) {
+          r.lastSpotHint = performance.now();
+          useTourStore.getState().showToast('Click a circle on the floor to move inside the house');
+        }
+        return;
+      }
       if (r.nav && (r.nav.contains(p.x, p.z) || r.nav.contains(w.pos.x, w.pos.z))) {
         w.route = r.nav.route(w.pos, p);
         w.glide = null;
@@ -474,7 +506,8 @@ export function CameraRig() {
         w.glide = { from: w.pos.clone(), to, t: 0, dur: MathUtils.clamp(w.pos.distanceTo(to) * 0.11, 0.38, 1.2) };
       }
     };
-  }, [walls]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [walls, data]);
 
   // North snap
   useEffect(() => {
@@ -645,6 +678,17 @@ export function CameraRig() {
     if (++r.frame % 6 === 0) {
       const room = r.nav && r.nav.contains(r.walk.pos.x, r.walk.pos.z) ? r.nav.room(r.walk.pos) : null;
       useTourStore.getState().setWalkRoom(room);
+      // walked up to a villa's front door: open up its interior (walk in through the door)
+      if (r.mode === 'walk' && !r.walk.route.length && !(r.nav && r.nav.contains(r.walk.pos.x, r.walk.pos.z))) {
+        const near = frontDoorVilla(r.walk.pos);
+        if (near && near.villa !== r.nav?.villa) {
+          const cur = r.nav ? r.nav.frontDoor.distanceTo(_a.set(r.walk.pos.x, 0, r.walk.pos.z)) : Infinity;
+          if (near.d < cur - 1.5) {
+            r.nav = near.nav;
+            useTourStore.getState().setWalkVilla(near.villa.villaNumber);
+          }
+        }
+      }
       // strolled well away from the visited villa: back to a plain street walk
       if (r.nav && !r.walk.route.length) {
         const [vx, vz] = r.nav.villa.positionXZ;
@@ -749,7 +793,7 @@ export function CameraRig() {
     collide(w.pos, obstacles, visited);
     stopAtWalls(sx, sz, w.pos, walls, WALL_CLEARANCE);
     if (nav && nav.contains(w.pos.x, w.pos.z)) {
-      nav.collide(w.pos);
+      nav.collide(w.pos, !w.route.length);
       const gy = nav.groundY(w.pos.x, w.pos.z, w.pos.y);
       w.pos.y += (gy - w.pos.y) * Math.min(1, dt * 14);
     } else {
@@ -757,6 +801,25 @@ export function CameraRig() {
     }
     w.pos.x = MathUtils.clamp(w.pos.x, bounds.walkMin.x, bounds.walkMax.x);
     w.pos.z = MathUtils.clamp(w.pos.z, bounds.walkMin.y, bounds.walkMax.y);
+  }
+
+  /** the villa whose front door the walker is nearest to, within reach */
+  function frontDoorVilla(pos: Vector3): { villa: VillaRecord; nav: InteriorNav; d: number } | null {
+    let best: { villa: VillaRecord; nav: InteriorNav; d: number } | null = null;
+    for (const v of data.villas) {
+      const [vx, vz] = v.positionXZ;
+      if (Math.hypot(pos.x - vx, pos.z - vz) > DOOR_REACH + 14) continue;
+      const nav = getInteriorNav(v);
+      if (!nav) continue;
+      const d = Math.hypot(pos.x - nav.frontDoor.x, pos.z - nav.frontDoor.z);
+      if (d > DOOR_REACH) continue;
+      // in front of the house, not beside or behind it
+      const fx = Math.sin(v.rotationY);
+      const fz = Math.cos(v.rotationY);
+      if ((pos.x - vx) * fx + (pos.z - vz) * fz < v.footprintXZ[1] / 2 - 2) continue;
+      if (!best || d < best.d) best = { villa: v, nav, d };
+    }
+    return best;
   }
 
   // ---------------------------------------------------------------------------------------------

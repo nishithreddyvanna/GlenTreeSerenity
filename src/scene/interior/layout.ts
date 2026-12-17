@@ -47,6 +47,14 @@ const inRect = (r: Rect, x: number, z: number, m = 0) => x >= r.x0 - m && x <= r
 
 const navCache = new Map<number, InteriorNav>();
 
+/** furniture footprints per size class (villa-local, from the interior builder), for walking collisions */
+const furnitureByClass = new Map<SizeClass, { floor: number; x0: number; z0: number; x1: number; z1: number }[]>();
+export function setFurniture(cls: SizeClass, boxes: { floor: number; x0: number; z0: number; x1: number; z1: number }[]) {
+  furnitureByClass.set(cls, boxes);
+}
+/** walker radius against furniture (a little tighter than against walls) */
+const FURN_RADIUS = 0.22;
+
 /** Interior navigation for a villa, in world space. */
 export function getInteriorNav(v: VillaRecord): InteriorNav | null {
   const hit = navCache.get(v.villaNumber);
@@ -207,10 +215,29 @@ function makeNav(v: VillaRecord, p: Plan): InteriorNav {
       const [lx, lz] = toLocal(x, z);
       return groundLocal(lx, lz, y);
     },
-    collide(pos: Vector3) {
+    collide(pos: Vector3, furniture = true) {
       const [lx, lz] = toLocal(pos.x, pos.z);
       let X = lx * sx;
       let Z = lz * sz;
+      // furniture (not on the stair): push out of the nearest box edge
+      const boxes = furniture && !inRect(S, lx, lz) ? furnitureByClass.get(p.cls) : undefined;
+      if (boxes) {
+        const f = floorOf(pos.y);
+        for (const b of boxes) {
+          if (b.floor !== f) continue;
+          const x0 = b.x0 * sx - FURN_RADIUS;
+          const x1 = b.x1 * sx + FURN_RADIUS;
+          const z0 = b.z0 * sz - FURN_RADIUS;
+          const z1 = b.z1 * sz + FURN_RADIUS;
+          if (X <= x0 || X >= x1 || Z <= z0 || Z >= z1) continue;
+          const push = [X - x0, x1 - X, Z - z0, z1 - Z];
+          const k = push.indexOf(Math.min(...push));
+          if (k === 0) X = x0;
+          else if (k === 1) X = x1;
+          else if (k === 2) Z = z0;
+          else Z = z1;
+        }
+      }
       const yb = pos.y + 0.3;
       const yt = pos.y + 1.7;
       for (let it = 0; it < 2; it++) {
@@ -237,6 +264,15 @@ function makeNav(v: VillaRecord, p: Plan): InteriorNav {
       pos.x = wx;
       pos.z = wz;
     },
+    indoors(pos) {
+      const [lx, lz] = toLocal(pos.x, pos.z);
+      const hit = roomAt(lx, lz, pos.y);
+      return !!hit && hit.room.kind !== 'out';
+    },
+    frontDoor: (() => {
+      const [wx, wz] = toWorld(p.key.doorX, p.key.zf + 1.1);
+      return new Vector3(wx, 0, wz);
+    })(),
     room(pos) {
       const [lx, lz] = toLocal(pos.x, pos.z);
       const hit = roomAt(lx, lz, pos.y);

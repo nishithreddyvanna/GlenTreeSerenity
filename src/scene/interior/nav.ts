@@ -18,8 +18,12 @@ export interface InteriorNav {
   contains(x: number, z: number): boolean;
   /** feet height at (x,z) for a walker whose feet are at `y` (handles stairs) */
   groundY(x: number, z: number, y: number): number;
-  /** pushes `p` (feet position) out of interior walls, in place */
-  collide(p: Vector3): void;
+  /** pushes `p` (feet position) out of interior walls — and furniture unless `furniture` is false — in place */
+  collide(p: Vector3, furniture?: boolean): void;
+  /** true if a feet position is inside one of the villa's indoor rooms (not the garden, porch or decks) */
+  indoors(p: Vector3): boolean;
+  /** feet position (world) on the garden side of the main door */
+  frontDoor: Vector3;
   /** floor index and room name at a feet position, or null outside the rooms */
   room(p: Vector3): { floor: number; name: string } | null;
   /** walking waypoints (feet positions) from `from` to `to`, through doors and stairs */
