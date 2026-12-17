@@ -296,7 +296,7 @@ const road = (id, name, label, widthFt, kind, ptPoints, extra = {}) => ({
 const roads = [
   { id: 'mp-150', name: '150-ft Master Plan Road', label: '150 FT WIDE MASTER PLAN ROAD → ORR · SRISAILAM RD · AIRPORT', widthFt: 150, widthM: r2(150 * FT), kind: 'masterplan', points: c150, medianWidthM: 3, external: true },
   { id: 'mp-120', name: 'Proposed 120-ft HMDA Master Plan Road', label: 'PROPOSED 120 FT HMDA MASTER PLAN ROAD → SRISAILAM RD · HAYATHNAGAR', widthFt: 120, widthM: r2(120 * FT), kind: 'masterplan', points: c120, medianWidthM: 2.5, external: true },
-  { id: 'mp-60', name: 'Proposed 60-ft HMDA Master Plan Road', label: 'PROPOSED 60 FT HMDA MASTER PLAN ROAD', widthFt: 60, widthM: r2(60 * FT), kind: 'masterplan', points: c60, medianWidthM: 2.4, external: true },
+  { id: 'mp-60', name: 'Proposed 60-ft HMDA Master Plan Road', label: '60 FT ROAD', widthFt: 60, widthM: r2(60 * FT), kind: 'masterplan', points: c60, medianWidthM: 2.4, external: true },
   road('spine-east', '40-ft Entrance Boulevard', '40 FT WIDE ROAD', 40, 'primary', [[966, 208], [566, 210]]),
   road('spine-west', '40-ft North Avenue', '40 FT WIDE ROAD', 40, 'primary', [[566, 210.5], [326, 215.5]]),
   road('spine-diagonal', '40-ft Park Avenue', '40 FT WIDE ROAD', 40, 'primary', [[566, 210], [342, 328]]),

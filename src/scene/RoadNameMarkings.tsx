@@ -60,6 +60,20 @@ function nearestOnPolyline(pts: Vec2[], p: Vec2): { at: Vec2; dir: Vec2; len: nu
   return { at: best.at, dir: best.dir, len };
 }
 
+/** the point halfway along the polyline (by length) */
+function midAlong(pts: Vec2[]): Vec2 {
+  const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+  let left = seg.reduce((s, l) => s + l, 0) / 2;
+  for (let i = 0; i < seg.length; i++) {
+    if (left <= seg[i]) {
+      const t = left / (seg[i] || 1e-6);
+      return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t];
+    }
+    left -= seg[i];
+  }
+  return pts[pts.length - 1];
+}
+
 /** second line's letter size, × the first */
 const SUB = 0.78;
 const SUB_GAP = 0.3; // × PX between the lines
@@ -141,7 +155,8 @@ export function RoadNameMarkings({ roads, visible }: { roads: RoadRecord[]; visi
     const out: Marking[] = [];
     for (const r of labelledRoads(roads)) {
       const [main, dest] = roadTexts(r);
-      const { at, dir, len } = nearestOnPolyline(r.points, r.labelAtXZ);
+      // master-plan roads: the name at the middle of the road's length; the others at their anchor
+      const { at, dir, len } = nearestOnPolyline(r.points, r.kind === 'masterplan' ? midAlong(r.points) : r.labelAtXZ);
       const near = r.kind === 'secondary';
       const show = near ? ('near' as const) : ('far' as const);
       const minPx = r.kind === 'masterplan' ? 20 : near ? 14 : 16;
