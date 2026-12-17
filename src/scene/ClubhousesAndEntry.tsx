@@ -5,27 +5,18 @@ import { useData } from '../lib/data';
 import { buildLandmarks } from './arch/landmarks';
 import { makeSignageTexture } from './arch/textures';
 import { acquireArchMaterials, noRaycast, releaseArchMaterials, sharedUniforms } from './materials/archMaterials';
-import { modelOverride } from './ModelLoader';
 
 /**
  * Club Serene (+ pool deck), Veranda Pavilion, security gate, entry arch and the waterfall
  * feature wall. One merged geometry per material: atlas, lit glass, railing glass, signage
- * → 4 draw calls. Landmarks with a /public/models GLB are skipped here (ModelLoader draws them).
+ * → 4 draw calls.
  */
 export function ClubhousesAndEntry() {
   const data = useData();
   const mats = useMemo(() => acquireArchMaterials(), []);
   useEffect(() => () => releaseArchMaterials(), [mats]);
 
-  const geos = useMemo(
-    () =>
-      buildLandmarks(data, {
-        club: !!modelOverride('club_serene'),
-        veranda: !!modelOverride('veranda_pavilion'),
-        entrance: !!modelOverride('entrance_feature_wall'),
-      }),
-    [data],
-  );
+  const geos = useMemo(() => buildLandmarks(data), [data]);
   useEffect(
     () => () => {
       Object.values(geos).forEach((g) => g.dispose());

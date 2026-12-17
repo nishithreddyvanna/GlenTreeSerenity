@@ -8,7 +8,6 @@
       -29.48
     ],
     "elevationM": 1.7,
-    "panoramaUrl": "/panoramas/waterfall-entrance.jpg",
     "initialYawDeg": 250
   },
   {
@@ -20,7 +19,6 @@
       -61.64
     ],
     "elevationM": 1.7,
-    "panoramaUrl": "/panoramas/club-serene-lobby.jpg",
     "initialYawDeg": 0
   },
   {
@@ -32,7 +30,6 @@
       -62.98
     ],
     "elevationM": 1.7,
-    "panoramaUrl": "/panoramas/club-serene-pool.jpg",
     "initialYawDeg": 0
   },
   {
@@ -44,7 +41,6 @@
       60.3
     ],
     "elevationM": 1.7,
-    "panoramaUrl": "/panoramas/veranda-pavilion.jpg",
     "initialYawDeg": 180
   },
   {
@@ -56,7 +52,6 @@
       -5.36
     ],
     "elevationM": 1.7,
-    "panoramaUrl": "/panoramas/sahavas-amphitheatre.jpg",
     "initialYawDeg": 0
   },
   {
@@ -68,7 +63,6 @@
       46.9
     ],
     "elevationM": 1.7,
-    "panoramaUrl": "/panoramas/veer-garden.jpg",
     "initialYawDeg": 0
   },
   {
@@ -80,7 +74,6 @@
       27.47
     ],
     "elevationM": 1.7,
-    "panoramaUrl": "/panoramas/villa-300-living.jpg",
     "initialYawDeg": 90
   }
 ]

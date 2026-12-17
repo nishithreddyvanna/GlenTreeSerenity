@@ -1,5 +1,5 @@
-import type { ClubhouseRecord, RoadRecord, SerenityData, Vec2, VillaRecord } from '../../types/serenity';
-import { distToPolyline, localToWorld, pointInPolygon, polygonCentroid, rectCorners } from '../../lib/geo';
+import type { RoadRecord, SerenityData, Vec2, VillaRecord } from '../../types/serenity';
+import { distToPolyline, pointInPolygon, polygonCentroid, rectCorners } from '../../lib/geo';
 
 /**
  * Shared spatial layout used by several scene layers (parks, water, landscaping) so that
@@ -305,16 +305,6 @@ export const CLUB_SERENE = {
   pool: { x0: 6.4, x1: 12.6, z0: -12.0, z1: 0.0 },
   waterY: 0.36,
 };
-
-export function clubPoolWorld(club: ClubhouseRecord): Vec2[] {
-  const p = CLUB_SERENE.pool;
-  return ([
-    [p.x0, p.z0],
-    [p.x1, p.z0],
-    [p.x1, p.z1],
-    [p.x0, p.z1],
-  ] as Vec2[]).map((q) => localToWorld(club.positionXZ, club.rotationY, q));
-}
 
 /** Entrance reflection pool (frame: feature wall position/rotation; +Z = signage face). */
 export const FEATURE_WALL = {

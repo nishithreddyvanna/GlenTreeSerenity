@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
-/** Folders under /public whose files are optional drop-ins (models, panoramas, floor plans, textures). */
-const ASSET_DIRS = ['models', 'panoramas', 'floorplans', 'textures'] as const;
+/** Folders under /public whose files are optional drop-ins (floor-plan images). */
+const ASSET_DIRS = ['floorplans'] as const;
 const IGNORED = /(^|[\\/])(\.gitkeep|README\.md|\.DS_Store|Thumbs\.db)$/i;
 const VIRTUAL_ID = 'virtual:asset-manifest';
 const RESOLVED_ID = '\0' + VIRTUAL_ID;

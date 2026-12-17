@@ -60,7 +60,6 @@ export function setSpots(cls: SizeClass, spots: SpotRef[]) {
 }
 /** (QA) the floor hotspots / furniture footprints of a size class, once its interior is built */
 export const getSpots = (cls: SizeClass) => spotsByClass.get(cls);
-export const getFurniture = (cls: SizeClass) => furnitureByClass.get(cls);
 /** walker radius against furniture (a little tighter than against walls) */
 const FURN_RADIUS = 0.22;
 

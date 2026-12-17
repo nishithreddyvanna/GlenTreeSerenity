@@ -365,7 +365,3 @@ export class GeoBuilder {
     return g;
   }
 }
-
-export function disposeGeometries(geos: (THREE.BufferGeometry | null | undefined)[]) {
-  for (const g of geos) g?.dispose();
-}

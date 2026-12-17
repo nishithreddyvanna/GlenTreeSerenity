@@ -485,7 +485,6 @@ const amenities = [
   amenity('22', 'Entry Arch', null, 'Main Entrance', 'entrance', [912, 208]),
   amenity('23', 'Senior Citizens Seating Area', 'ekaanth', 'Ekaanth · Serene Garden', 'wellness', [76, 262]),
 ];
-for (const a of amenities) if (a.panoramaId) a.panoramaUrl = `/panoramas/${a.panoramaId}.jpg`;
 
 // ---------------------------------------------------------------------------------------------
 // Clubhouses
@@ -502,14 +501,14 @@ const clubhouses = [
       'Swimming Pool', 'Poolside Deck', 'Barbeque Terrace', "Indoor Kids' Play Area", 'Gaming Zone', 'Library', 'Crèche',
       'Co-Working Area', 'Guest House Suites (3 Nos.)', 'Office Space', 'Facility Office', 'Pantry Area', 'Toilets',
     ],
-    panoramaId: 'club-serene-lobby', panoramaUrl: '/panoramas/club-serene-lobby.jpg',
+    panoramaId: 'club-serene-lobby',
   },
   {
     id: 'veranda-pavilion', name: 'Veranda Pavilion', tagline: 'A dedicated hub for fitness, sports, and active recreation.',
     areaSft: 12866, floors: 'G+3', heightM: 17.5,
     positionXZ: P(328, 380), rotationY: r3(Math.PI), footprintXZ: [16, 22],
     offerings: ['Double-Height Entrance Lobby', 'Gym / Multipurpose Hall', 'Badminton Courts (2)', 'Squash Court', 'Indoor Games Area', 'Board Games Zone', 'Toilets'],
-    panoramaId: 'veranda-pavilion', panoramaUrl: '/panoramas/veranda-pavilion.jpg',
+    panoramaId: 'veranda-pavilion',
   },
 ];
 
@@ -518,13 +517,13 @@ const clubhouses = [
 // ---------------------------------------------------------------------------------------------
 const v117 = villas.find((v) => v.villaNumber === 117);
 const panoramas = [
-  { id: 'waterfall-entrance', name: 'Waterfall Entrance', subtitle: 'Glentree Serenity Feature Wall', positionXZ: P(962, 226), elevationM: 1.7, panoramaUrl: '/panoramas/waterfall-entrance.jpg', initialYawDeg: 250 },
-  { id: 'club-serene-lobby', name: 'Club Serene Lobby', subtitle: 'Triple-Height Entrance Lobby', positionXZ: P(872, 178), elevationM: 1.7, panoramaUrl: '/panoramas/club-serene-lobby.jpg', initialYawDeg: 0 },
-  { id: 'club-serene-pool', name: 'Club Serene Pool Deck', subtitle: 'Swimming Pool & Poolside Deck', positionXZ: P(892, 176), elevationM: 1.7, panoramaUrl: '/panoramas/club-serene-pool.jpg', initialYawDeg: 0 },
-  { id: 'veranda-pavilion', name: 'Veranda Pavilion', subtitle: 'Double-Height Lobby & Sports Hub', positionXZ: P(328, 360), elevationM: 1.7, panoramaUrl: '/panoramas/veranda-pavilion.jpg', initialYawDeg: 180 },
-  { id: 'sahavas-amphitheatre', name: 'Sahavas Amphitheatre', subtitle: 'The Social Park', positionXZ: P(530, 262), elevationM: 1.7, panoramaUrl: '/panoramas/sahavas-amphitheatre.jpg', initialYawDeg: 0 },
-  { id: 'veer-garden', name: 'Veer Garden', subtitle: 'The Sports Park', positionXZ: P(410, 340), elevationM: 1.7, panoramaUrl: '/panoramas/veer-garden.jpg', initialYawDeg: 0 },
-  { id: 'villa-300-living', name: 'Sample 300 Sq.Yd. Villa', subtitle: `Double-Height Living Room · Villa #${v117.villaNumber}`, positionXZ: v117.positionXZ, elevationM: 1.7, panoramaUrl: '/panoramas/villa-300-living.jpg', initialYawDeg: 90 },
+  { id: 'waterfall-entrance', name: 'Waterfall Entrance', subtitle: 'Glentree Serenity Feature Wall', positionXZ: P(962, 226), elevationM: 1.7, initialYawDeg: 250 },
+  { id: 'club-serene-lobby', name: 'Club Serene Lobby', subtitle: 'Triple-Height Entrance Lobby', positionXZ: P(872, 178), elevationM: 1.7, initialYawDeg: 0 },
+  { id: 'club-serene-pool', name: 'Club Serene Pool Deck', subtitle: 'Swimming Pool & Poolside Deck', positionXZ: P(892, 176), elevationM: 1.7, initialYawDeg: 0 },
+  { id: 'veranda-pavilion', name: 'Veranda Pavilion', subtitle: 'Double-Height Lobby & Sports Hub', positionXZ: P(328, 360), elevationM: 1.7, initialYawDeg: 180 },
+  { id: 'sahavas-amphitheatre', name: 'Sahavas Amphitheatre', subtitle: 'The Social Park', positionXZ: P(530, 262), elevationM: 1.7, initialYawDeg: 0 },
+  { id: 'veer-garden', name: 'Veer Garden', subtitle: 'The Sports Park', positionXZ: P(410, 340), elevationM: 1.7, initialYawDeg: 0 },
+  { id: 'villa-300-living', name: 'Sample 300 Sq.Yd. Villa', subtitle: `Double-Height Living Room · Villa #${v117.villaNumber}`, positionXZ: v117.positionXZ, elevationM: 1.7, initialYawDeg: 90 },
 ];
 
 // ---------------------------------------------------------------------------------------------

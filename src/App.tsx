@@ -12,7 +12,6 @@ import { ClubhousesAndEntry } from './scene/ClubhousesAndEntry';
 import { WaterSurface } from './scene/WaterSurface';
 import { ParksAndSports } from './scene/ParksAndSports';
 import { InstancedLandscaping } from './scene/InstancedLandscaping';
-import { ModelLoader } from './scene/ModelLoader';
 import { PostProcessingRig } from './scene/PostProcessingRig';
 // ---- Interaction (Agent 3) ----
 import { VillaInteractionLayer } from './scene/VillaInteractionLayer';
@@ -92,7 +91,6 @@ function SceneCanvas() {
           <WaterSurface />
           <ParksAndSports />
           <InstancedLandscaping />
-          <ModelLoader />
         </group>
         <VillaInteractionLayer />
         <EntranceArrows />

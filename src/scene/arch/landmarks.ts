@@ -336,7 +336,7 @@ export interface LandmarkGeos {
 }
 
 /** Builds all landmarks into one geometry per material. Skips any that are replaced by a GLB. */
-export function buildLandmarks(data: SerenityData, skip: { club: boolean; veranda: boolean; entrance: boolean }): LandmarkGeos {
+export function buildLandmarks(data: SerenityData): LandmarkGeos {
   const b: LandmarkBuilders = { o: new GeoBuilder(), g: new GeoBuilder(), r: new GeoBuilder(), s: new GeoBuilder() };
   const club = data.clubhouses.find((c) => c.id === 'club-serene');
   const veranda = data.clubhouses.find((c) => c.id === 'veranda-pavilion');
@@ -347,11 +347,11 @@ export function buildLandmarks(data: SerenityData, skip: { club: boolean; verand
     fn();
     all.forEach((q) => q.pop());
   };
-  if (club && !skip.club) place(club.positionXZ[0], club.positionXZ[1], club.rotationY, () => clubSerene(b));
-  if (veranda && !skip.veranda) place(veranda.positionXZ[0], veranda.positionXZ[1], veranda.rotationY, () => verandaPavilion(b));
+  if (club) place(club.positionXZ[0], club.positionXZ[1], club.rotationY, () => clubSerene(b));
+  if (veranda) place(veranda.positionXZ[0], veranda.positionXZ[1], veranda.rotationY, () => verandaPavilion(b));
   place(e.gateXZ[0], e.gateXZ[1], e.gateRotationY, () => gateComplex(b));
   place(e.archXZ[0], e.archXZ[1], e.gateRotationY, () => entryArch(b));
-  if (!skip.entrance) place(e.featureWallXZ[0], e.featureWallXZ[1], e.featureWallRotationY, () => featureWall(b));
+  place(e.featureWallXZ[0], e.featureWallXZ[1], e.featureWallRotationY, () => featureWall(b));
   return {
     opaque: b.o.toGeometry({ tile: true, color: true }),
     lit: b.g.toGeometry({ glow: true, color: true }),

@@ -1,5 +1,5 @@
 import type { Vector3 } from 'three';
-import type { Vec2, Vec3, VillaRecord, VillaSpot } from '../../types/serenity';
+import type { Vec3, VillaRecord, VillaSpot } from '../../types/serenity';
 
 /** Eye-level pose: where to stand, where to look, lens. */
 export interface EyePose {
@@ -47,12 +47,4 @@ export function streetPose(v: VillaRecord): EyePose {
   const eye: Vec3 = [cx + fx * back, 1.6, cz + fz * back];
   const look: Vec3 = [cx, 5.2, cz];
   return { eye, look, fov: 80 };
-}
-
-/** horizontal unit direction of a pose */
-export function poseDir(p: EyePose): Vec2 {
-  const dx = p.look[0] - p.eye[0];
-  const dz = p.look[2] - p.eye[2];
-  const l = Math.hypot(dx, dz) || 1;
-  return [dx / l, dz / l];
 }

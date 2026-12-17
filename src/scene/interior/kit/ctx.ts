@@ -270,8 +270,6 @@ export function longest(spans: [number, number][]): [number, number] | null {
 
 export const OPPOSITE: Record<Side, Side> = { x0: 'x1', x1: 'x0', z0: 'z1', z1: 'z0' };
 export const SIDES4: Side[] = ['z0', 'x1', 'z1', 'x0'];
-/** the two sides adjacent to a side */
-export const ADJ: Record<Side, [Side, Side]> = { z0: ['x0', 'x1'], z1: ['x1', 'x0'], x0: ['z1', 'z0'], x1: ['z0', 'z1'] };
 
 // ------------------------------------------------------------------------------------ placer
 /**

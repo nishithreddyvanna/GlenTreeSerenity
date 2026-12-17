@@ -52,8 +52,7 @@
       "Pantry Area",
       "Toilets"
     ],
-    "panoramaId": "club-serene-lobby",
-    "panoramaUrl": "/panoramas/club-serene-lobby.jpg"
+    "panoramaId": "club-serene-lobby"
   },
   {
     "id": "veranda-pavilion",
@@ -80,7 +79,6 @@
       "Board Games Zone",
       "Toilets"
     ],
-    "panoramaId": "veranda-pavilion",
-    "panoramaUrl": "/panoramas/veranda-pavilion.jpg"
+    "panoramaId": "veranda-pavilion"
   }
 ]

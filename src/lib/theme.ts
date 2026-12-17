@@ -1,4 +1,4 @@
-import type { AmenityCategory, Facing, SizeClass, VillaStatus } from '../types/serenity';
+import type { AmenityCategory, VillaStatus } from '../types/serenity';
 
 /** Glentree Serenity HUD palette. Tailwind equivalents: navy, gold, ivory, slate-warm (see index.css). */
 export const BRAND = {
@@ -22,18 +22,6 @@ export const STATUS_LABELS: Record<VillaStatus, string> = {
   sold: 'Sold',
 };
 
-export const SIZE_LABELS: Record<SizeClass, string> = {
-  200: '200 Sq. Yds.',
-  267: '267 Sq. Yds.',
-  300: '300 Sq. Yds.',
-};
-
-export const FACING_LABELS: Record<Facing, string> = {
-  East: 'East',
-  West: 'West',
-  North: 'North',
-};
-
 export const AMENITY_CATEGORY_COLORS: Record<AmenityCategory, string> = {
   entrance: '#C9A86A',
   landscape: '#6FA35B',
@@ -45,4 +33,3 @@ export const AMENITY_CATEGORY_COLORS: Record<AmenityCategory, string> = {
 };
 
 export const fmtInt = (n: number) => n.toLocaleString('en-IN');
-export const fmtSft = (n: number) => `${n.toLocaleString('en-IN')} Sft.`;
