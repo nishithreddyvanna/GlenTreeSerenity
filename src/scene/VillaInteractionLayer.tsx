@@ -361,6 +361,18 @@ export function VillaInteractionLayer() {
     if (id == null) return null;
     const v = villas[id];
     if (!v || !matchRef.current.has(v.villaNumber)) return null;
+    // walking inside this villa (e.g. on its roof terrace, above the proxy's top): its floor rings
+    // take the click, not "enter the house" (which walks back to the ground-floor door)
+    if (useTourStore.getState().walkVilla === v.villaNumber) {
+      const c = sceneBus.cameraPosition;
+      const dx = c.x - v.positionXZ[0];
+      const dz = c.z - v.positionXZ[1];
+      const cos = Math.cos(v.rotationY);
+      const sin = Math.sin(v.rotationY);
+      const lx = dx * cos - dz * sin;
+      const lz = dx * sin + dz * cos;
+      if (Math.abs(lx) < v.footprintXZ[0] / 2 + 0.5 && Math.abs(lz) < v.footprintXZ[1] / 2 + 0.5) return null;
+    }
     return v;
   };
 
@@ -388,11 +400,13 @@ export function VillaInteractionLayer() {
     e.stopPropagation();
     const st = useTourStore.getState();
     if (st.viewMode === 'streetWalk') {
-      // reference: clicking a villa from away takes you to the road in front of it; nearby, walk there
-      st.selectVilla(v.villaNumber, { fly: false });
+      // reference: clicking a villa from away takes you to the road in front of it; nearby, a click on
+      // the house walks in through its main door (no details drawer over the view)
       const far = Math.hypot(sceneBus.cameraPosition.x - v.positionXZ[0], sceneBus.cameraPosition.z - v.positionXZ[1]) > Math.max(...v.footprintXZ) * 0.5 + 14;
-      if (far && st.walkVilla !== v.villaNumber) st.enterVilla(v.villaNumber, 'street');
-      else rigEvents.walkTo(new Vector3(e.point.x, 0, e.point.z));
+      if (far && st.walkVilla !== v.villaNumber) {
+        st.selectVilla(v.villaNumber, { fly: false });
+        st.enterVilla(v.villaNumber, 'street');
+      } else rigEvents.enterHouse(v);
     } else st.selectVilla(v.villaNumber); // three-quarter view of the villa front
   };
   /** double-click a villa: stand on the road in front of it (reference: navigate → enter 'gate') */

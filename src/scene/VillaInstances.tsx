@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useData } from '../lib/data';
 import { useTourStore } from '../store/useTourStore';
@@ -7,7 +7,6 @@ import type { SizeClass, VillaRecord } from '../types/serenity';
 import { buildVillaArchetype, type VillaArchetype } from './arch/villaArchetype';
 import { useThree } from '@react-three/fiber';
 import { acquireArchMaterials, createClippedArchMaterials, noRaycast, releaseArchMaterials } from './materials/archMaterials';
-import { InstancedGLB, modelOverride } from './ModelLoader';
 import { villaMatrix } from './arch/villaPlacement';
 
 const CLASSES: SizeClass[] = [200, 267, 300];
@@ -130,31 +129,13 @@ export function VillaInstances() {
     return out;
   }, [filters, data, groups]);
 
-  const glbUrls = useMemo(() => {
-    const out = {} as Record<SizeClass, string | null>;
-    for (const c of CLASSES) out[c] = modelOverride(`villa_${c}` as const);
-    return out;
-  }, []);
-
-  const glbMatrices = useMemo(() => {
-    const out = {} as Record<SizeClass, THREE.Matrix4[]>;
-    for (const c of CLASSES) out[c] = groups[c].map((v) => villaMatrix(v, archetypes[c]));
-    return out;
-  }, [groups, archetypes]);
-
   return (
     <group name="villas" visible={visible}>
       {CLASSES.map((c) =>
-        groups[c].length === 0 ? null : glbUrls[c] ? (
-          <Suspense key={c} fallback={<ArchetypeMeshes arch={archetypes[c]} villas={groups[c]} colors={colorsByClass[c]} mats={mats} />}>
-            <InstancedGLB url={glbUrls[c] as string} matrices={glbMatrices[c]} colors={colorsByClass[c]} />
-          </Suspense>
-        ) : (
-          <ArchetypeMeshes key={c} arch={archetypes[c]} villas={groups[c]} colors={colorsByClass[c]} mats={mats} />
-        ),
+        groups[c].length === 0 ? null : <ArchetypeMeshes key={c} arch={archetypes[c]} villas={groups[c]} colors={colorsByClass[c]} mats={mats} />,
       )}
       {CLASSES.flatMap((c) =>
-        glbUrls[c] ? [] : groups[c].map((v, i) => (v.plotClip ? <CutVilla key={v.villaNumber} v={v} arch={archetypes[c]} color={colorsByClass[c][i]} /> : null)),
+        groups[c].map((v, i) => (v.plotClip ? <CutVilla key={v.villaNumber} v={v} arch={archetypes[c]} color={colorsByClass[c][i]} /> : null)),
       )}
     </group>
   );

@@ -20,12 +20,6 @@ export function polygonCentroid(poly: Vec2[]): Vec2 {
   return [x / poly.length, z / poly.length];
 }
 
-export function polygonArea(poly: Vec2[]): number {
-  let a = 0;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) a += poly[j][0] * poly[i][1] - poly[i][0] * poly[j][1];
-  return Math.abs(a / 2);
-}
-
 export function polygonBounds(poly: Vec2[]): { min: Vec2; max: Vec2 } {
   const min: Vec2 = [Infinity, Infinity];
   const max: Vec2 = [-Infinity, -Infinity];

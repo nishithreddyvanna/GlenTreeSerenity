@@ -55,6 +55,8 @@ export interface Gap {
   t0: number;
   t1: number;
   kind: 'door' | 'open' | 'slide';
+  /** door head height above the floor (default 2.15, sliding 2.4) */
+  head?: number;
 }
 
 /** Walkable link between two rects (or a rect and the garden), with the points either side of it. */
@@ -104,6 +106,8 @@ export interface Plan {
     hall: Rect;
     balcony: Rect;
     terrace: Rect;
+    /** front-left part of the roof terrace, in front of the stair headroom */
+    roof: Rect;
     living: Rect | null;
     doorX: number;
     zf: number;
@@ -163,8 +167,10 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   const yF = 3.8;
   const yS = 7.1;
   const yR = 10.4;
-  const levels = [yG, yF + 0.08, yS + 0.06];
-  const ceilings = [yF - 0.25, yS - 0.22, yR - 0.05];
+  /** roof terrace deck (on the roof slab, top at yR + 0.32) and the stair headroom's ceiling */
+  const yDeck = yR + 0.35;
+  const levels = [yG, yF + 0.08, yS + 0.06, yDeck];
+  const ceilings = [yF - 0.25, yS - 0.22, yR - 0.05, yDeck + 2.4];
 
   // ---- layout lines
   const a = sx0;
@@ -179,7 +185,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   const zh1 = zh0 + (big ? 1.25 : 1.1);
   const fw = 1.5;
   const landing = 1.0;
-  const mids = [(levels[0] + levels[1]) / 2, (levels[1] + levels[2]) / 2];
+  const mids = [(levels[0] + levels[1]) / 2, (levels[1] + levels[2]) / 2, (levels[2] + levels[3]) / 2];
   const S: Rect = { x0: a, z0: zR, x1: a + sw, z1: zh0 };
 
   const rooms: Room[] = [];
@@ -259,9 +265,9 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   }
 
   /** opening from a room rect side to the garden */
-  function toGarden(A: Room, i: number, side: Side, t0: number, t1: number, kind: Gap['kind']) {
+  function toGarden(A: Room, i: number, side: Side, t0: number, t1: number, kind: Gap['kind'], head?: number) {
     const r = A.rects[i];
-    gaps.push({ room: A.id, rect: i, side, t0, t1, kind });
+    gaps.push({ room: A.id, rect: i, side, t0, t1, kind, head });
     const tc = (t0 + t1) / 2;
     const n = side === 'x0' ? [-1, 0] : side === 'x1' ? [1, 0] : side === 'z0' ? [0, -1] : [0, 1];
     const line = side === 'x0' ? r.x0 : side === 'x1' ? r.x1 : side === 'z0' ? r.z0 : r.z1;
@@ -420,9 +426,9 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   link(foyer, H0, 'open');
   linkAll(fbG, foyer);
   linkAll(rbG, H0);
-  link(porch, H0, 'door', 0.9, b + 1.0);
+  // (no side door from the car porch: the main pivot door is the house's one entrance)
   const doorX = b - 1.05;
-  toGarden(foyer, 0, 'z1', doorX - 0.5, doorX + 0.5, 'door');
+  toGarden(foyer, 0, 'z1', doorX - 0.5, doorX + 0.5, 'door', 2.6); // the shell's tall pivot door (villaArchetype mainEntrance)
   links.push({ a: `${porch.id}#0`, b: 'out', pts: [[(b + cG) / 2, zf + cant - 0.4], [(b + cG) / 2, zf + cant + 0.9]] });
 
   // ============================================================= FIRST FLOOR
@@ -478,8 +484,9 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   const verSpec = sf.find((s) => /Verandah/i.test(s.name));
   const terSpec = sf.find((s) => /Terrace/i.test(s.name));
   const verandah = add(verSpec?.name ?? 'Verandah', 2, [{ x0: b1, z0: hallFront, x1: c, z1: zf - 0.2 }], 'z0', { kind: 'out', size: verSpec?.size });
+  // the brochure's second-floor "terrace" is a front balcony; the terrace is on the roof (below)
   const terrace = add(
-    terSpec?.name ?? 'Open Terrace',
+    'Balcony',
     2,
     [
       { x0: a, z0: zf - 0.65, x1: b1, z1: zf + cant - 0.3 },
@@ -497,11 +504,27 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
   const bed4 = fbS.find((r) => r.kind === 'bed');
   if (bed4) link(bed4, terrace, 'slide', 1.5);
 
+  // ============================================================= ROOF TERRACE
+  // the stair rises on into a headroom on the roof; the terrace is the roof slab inside its
+  // parapets (front-left in front of the headroom, beside it, and over the hall), see villaArchetype
+  const S3 = add('Staircase', 3, [S], 'z1', { kind: 'stair', label: false });
+  const roof = add(
+    'Terrace',
+    3,
+    [
+      { x0: a - 0.15, z0: zh0, x1: b1 - 0.05, z1: zf - 0.4 },
+      { x0: a + sw + 0.15, z0: zr + 0.2, x1: b1 - 0.05, z1: zh0 },
+      { x0: b1 - 0.05, z0: zr + 0.45, x1: c - 0.15, z1: hallFront - 0.15 },
+    ],
+    'z0',
+    { kind: 'out' },
+  );
+  link(S3, roof, 'door', 0.9, a + sw / 4);
+
   // ============================================================= stairs + guards
   const xm = a + sw / 2;
-  walls.push({ x0: xm, z0: zR + landing, x1: xm, z1: zh0, y0: levels[0], y1: ceilings[2] }); // central wall
+  walls.push({ x0: xm, z0: zR + landing, x1: xm, z1: zh0, y0: levels[0], y1: ceilings[3] }); // central wall
   walls.push({ x0: a, z0: zh0, x1: xm, z1: zh0, y0: levels[0], y1: levels[1] - 0.3 }); // closet under the upper flight
-  walls.push({ x0: xm, z0: zh0, x1: a + sw, z1: zh0, y0: levels[2], y1: levels[2] + 1.1 }); // top-floor guard
   // stair links between passages (up the right half, across the landing, down... the left half)
   const xr = a + (3 * sw) / 4;
   const xl = a + sw / 4;
@@ -520,6 +543,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
     }) && k;
   flight(0, H0, H1);
   flight(1, H1, H2);
+  flight(2, H2, roof);
 
   // ============================================================= exterior windows (from the shell)
   const gw0 = sx0 + 0.6;
@@ -543,6 +567,60 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
     { axis: 'x', line: sx0, t0: zr + 1.2, t1: zr + 2.8, y0: yS + 0.8, y1: yR - 0.7 },
   ];
 
+  /** removes a link and the gap pair it passes through (the opening becomes wall) */
+  const dropLink = (l: Link) => {
+    links.splice(links.indexOf(l), 1);
+    const ends = [l.a, l.b].filter((n) => n !== 'out');
+    const mid = l.pts.reduce((a, b) => [a[0] + b[0] / l.pts.length, a[1] + b[1] / l.pts.length], [0, 0]);
+    for (let j = gaps.length - 1; j >= 0; j--) {
+      const g = gaps[j];
+      if (!ends.includes(`${g.room}#${g.rect}`)) continue;
+      const room = rooms.find((r) => r.id === g.room)!;
+      const seg = sideSeg(room.rects[g.rect], g.side);
+      const tMid = seg.axis === 'x' ? mid[1] : mid[0];
+      const lineD = Math.abs((seg.axis === 'x' ? mid[0] : mid[1]) - seg.line);
+      if (lineD < 0.1 && tMid >= g.t0 - 0.01 && tMid <= g.t1 + 0.01) gaps.splice(j, 1);
+    }
+  };
+  const nodeRoom = (n: string) => (n === 'out' ? null : rooms.find((r) => r.id === n.split('#')[0]) ?? null);
+
+  // ---- shell piers standing in the front decks (villaArchetype): solid for walking, and no way
+  // through them (the second-floor front balcony is two decks either side of the frame pier)
+  const piers: { x0: number; z0: number; x1: number; z1: number; y0: number; y1: number }[] = [
+    { x0: ffL1 - 0.05, z0: zf - 1.9, x1: ffL1 + 0.28, z1: zf + cant + 0.3, y0: yF - 0.42, y1: yR + 0.5 }, // white stucco frame
+    { x0: sx1 - 0.35, z0: zf - 1.9, x1: sx1 + 0.05, z1: zf + cant + 0.3, y0: yF - 0.42, y1: yR + 0.5 },
+    ...(cls === 300 ? [{ x0: sx0 - 0.25, z0: zf - 0.6, x1: sx0 + 0.35, z1: zf + cant + 0.15, y0: yG, y1: yS + 1.05 }] : []), // stone pier
+  ];
+  for (const { x0, z0, x1, z1, y0, y1 } of piers) {
+    walls.push({ x0, z0, x1, z1: z0, y0, y1 }, { x0, z0: z1, x1, z1, y0, y1 }, { x0, z0, x1: x0, z1, y0, y1 }, { x0: x1, z0, x1, z1, y0, y1 });
+  }
+  const crossesPier = (l: Link, floor: number) => {
+    const y = levels[floor] + 1;
+    const [a, b] = [l.pts[0], l.pts[l.pts.length - 1]];
+    return piers.some((q) => {
+      if (y < q.y0 || y > q.y1) return false;
+      for (let k = 0; k <= 20; k++) {
+        const x = a[0] + ((b[0] - a[0]) * k) / 20;
+        const z = a[1] + ((b[1] - a[1]) * k) / 20;
+        if (x > q.x0 - 0.05 && x < q.x1 + 0.05 && z > q.z0 - 0.05 && z < q.z1 + 0.05) return true;
+      }
+      return false;
+    });
+  };
+  for (const l of [...links]) {
+    const ra = nodeRoom(l.a);
+    const rb = nodeRoom(l.b);
+    const floor = ra?.floor ?? rb?.floor ?? 0;
+    if ((!ra || !rb || ra.floor === rb.floor) && crossesPier(l, floor)) dropLink(l);
+  }
+
+  // ---- rooms too thin to use are drawn as solid wall mass (interiorGeometry): no doors into them
+  const MIN_ROOM = 0.6;
+  const sliver = new Set(
+    rooms.filter((r) => r.kind !== 'stair' && r.rects.length && Math.min(r.rects[0].x1 - r.rects[0].x0, r.rects[0].z1 - r.rects[0].z0) < MIN_ROOM).map((r) => r.id),
+  );
+  for (const l of [...links]) if ([l.a, l.b].some((n) => sliver.has(n.split('#')[0]))) dropLink(l);
+
   const centre = (r: Rect): Rect => r;
   return {
     cls,
@@ -563,6 +641,7 @@ export function buildPlan(cls: SizeClass, fp: Record<FloorKey, RoomSpec[]>): Pla
       hall: hall.rects[0],
       balcony: balcony.rects[0],
       terrace: terrace.rects[0],
+      roof: roof.rects[0],
       living: centre(fbG[0]?.rects[0] ?? null as unknown as Rect) ?? null,
       doorX,
       zf,

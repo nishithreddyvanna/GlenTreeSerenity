@@ -10,9 +10,7 @@
     "build:single": "tsc --noEmit && vite build --config vite.single.config.ts",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
-    "data": "node scripts/generate-data.mjs",
-    "decoders": "node scripts/copy-decoders.mjs",
-    "postinstall": "node scripts/copy-decoders.mjs"
+    "data": "node scripts/generate-data.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
@@ -21,7 +19,6 @@
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
     "lucide-react": "^1.92.0",
-    "maath": "^0.10.8",
     "maplibre-gl": "^4.7.1",
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",

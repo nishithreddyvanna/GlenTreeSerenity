@@ -167,13 +167,6 @@ export function rotateBy(deg: number) {
   const m = mapView.map;
   if (m) m.easeTo({ bearing: m.getBearing() + deg, duration: 600 });
 }
-export function tiltBy(deg: number) {
-  const m = mapView.map;
-  if (!m || !is3D()) return;
-  const p = Math.max(0, Math.min(MAX_PITCH, m.getPitch() + deg));
-  mapView.tilt3d = p;
-  m.easeTo({ pitch: p, duration: 500 });
-}
 export function setTilt(deg: number, animate = false) {
   const m = mapView.map;
   if (!m || !is3D()) return;

@@ -1,9 +1,6 @@
 import type { SerenityData, Vec2 } from '../../types/serenity';
 import { headingFromForward } from '../../lib/camera';
 
-/** Eye height for the street-walk camera (meters). */
-export const WALK_EYE_HEIGHT = 1.7;
-
 export type WalkPointId = 'entrance-boulevard' | 'waterfall-entrance' | 'club-serene-plaza' | 'avenue-300' | 'sahavas-park';
 
 export interface WalkPoint {

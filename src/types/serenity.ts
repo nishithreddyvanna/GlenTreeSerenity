@@ -117,7 +117,6 @@ export interface AmenityRecord {
   category: AmenityCategory;
   positionXZ: Vec2;
   panoramaId?: string;
-  panoramaUrl?: string;
 }
 
 export type ClubhouseId = 'club-serene' | 'veranda-pavilion';
@@ -137,7 +136,6 @@ export interface ClubhouseRecord {
   pool?: { positionXZ: Vec2; sizeXZ: Vec2 };
   offerings: string[];
   panoramaId: string;
-  panoramaUrl: string;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -277,7 +275,6 @@ export interface PanoramaHotspot {
   positionXZ: Vec2;
   elevationM: number;
   /** expected local file, e.g. /panoramas/waterfall-entrance.jpg (.webp/.png also detected) */
-  panoramaUrl: string;
   initialYawDeg?: number;
 }
 
@@ -359,7 +356,7 @@ export interface VillaFilters {
 }
 
 /** Where to stand when visiting a villa at eye level. */
-export type VillaSpot = 'street' | 'g' | 'f1' | 'f2' | 'balcony' | 'terrace';
+export type VillaSpot = 'street' | 'g' | 'f1' | 'f2' | 'balcony' | 'terrace' | 'roof';
 
 /** A camera move for CameraRig (watch `nonce`). Aerial moves are executed by the satellite map. */
 export type CameraRequest = { nonce: number } & (

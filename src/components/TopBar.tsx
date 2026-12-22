@@ -34,11 +34,11 @@ export function TopBar() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-3">
       {/* Brand badge */}
-      <div className="glass pointer-events-auto flex h-[52px] min-w-0 items-center gap-3 rounded-2xl pl-3 pr-4">
+      <div className="glass pointer-events-auto flex h-[52px] min-w-0 items-center gap-3 rounded-2xl px-2 sm:pl-3 sm:pr-4">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-navy-deep/60">
           <PineGlyph className="h-6 w-5 text-gold" strokeWidth={1.8} />
         </div>
-        <div className="min-w-0 leading-tight">
+        <div className="hidden min-w-0 leading-tight sm:block">
           <div className="flex items-baseline gap-1.5 whitespace-nowrap">
             <span className="hidden text-[0.62rem] font-semibold tracking-[0.32em] text-gold-soft sm:inline">GLENTREE</span>
             <span className="font-display text-[1.22rem] font-medium tracking-[0.14em] text-ivory">SERENITY</span>

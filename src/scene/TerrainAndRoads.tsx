@@ -1,6 +1,5 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import { useThree } from '@react-three/fiber';
 import { useData } from '../lib/data';
 import { useTourStore } from '../store/useTourStore';
 import { distToPolyline } from '../lib/geo';
@@ -9,7 +8,7 @@ import { GeoBuilder } from './arch/GeoBuilder';
 import { T } from './arch/atlas';
 import { resolveRoads } from './arch/layout';
 import { carriageHalf, extendPolyline, freeIntervals, joins, roadRank, segmentBox, segmentQuad, sidewalkWidth, skirt } from './arch/roadKit';
-import { makeAsphaltTextures, makeGroundTexture, makeLawnTexture, useTextureOverride } from './arch/textures';
+import { makeAsphaltTextures, makeGroundTexture, makeLawnTexture } from './arch/textures';
 import { RoadNameMarkings } from './RoadNameMarkings';
 import { compoundWallRuns } from './arch/compoundWall';
 import { ParcelNameMarkings } from './ParcelNameMarkings';
@@ -241,15 +240,11 @@ function buildTerrain(data: SerenityData, roads: RoadRecord[]): TerrainGeos {
 export function TerrainAndRoads() {
   const data = useData();
   const layers = useTourStore((s) => s.layers);
-  const gl = useThree((s) => s.gl);
   const roads = useMemo(() => resolveRoads(data), [data]);
   const geos = useMemo(() => buildTerrain(data, roads), [data, roads]);
   const mats = useMemo(() => acquireArchMaterials(), []);
 
   const eyeLevel = useTourStore((s) => s.cameraDriver === 'rig');
-  const groundOverride = useTextureOverride('ground', gl);
-  const grassOverride = useTextureOverride('grass', gl);
-  const asphaltOverride = useTextureOverride('asphalt', gl);
 
   const own = useMemo(() => {
     const groundTex = makeGroundTexture();
@@ -299,26 +294,6 @@ export function TerrainAndRoads() {
     const edgeMat = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.65 });
     return { groundTex, lawnTex, asphalt, groundMat, lawnMat, asphaltMat, markMat, parcelMat, edgeMat };
   }, []);
-
-  // optional /public/textures overrides (tiling textures in meters)
-  useEffect(() => {
-    if (groundOverride) {
-      groundOverride.repeat.set(1 / 24, 1 / 24);
-      own.groundMat.map = groundOverride;
-      own.groundMat.needsUpdate = true;
-    }
-    if (grassOverride) {
-      grassOverride.repeat.set(1 / 6, 1 / 6);
-      own.lawnMat.map = grassOverride;
-      own.lawnMat.color.set('#ffffff');
-      own.lawnMat.needsUpdate = true;
-    }
-    if (asphaltOverride) {
-      asphaltOverride.repeat.set(1 / 6, 1 / 6);
-      own.asphaltMat.map = asphaltOverride;
-      own.asphaltMat.needsUpdate = true;
-    }
-  }, [own, groundOverride, grassOverride, asphaltOverride]);
 
   useEffect(
     () => () => {

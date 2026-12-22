@@ -43,6 +43,7 @@ import type {
 } from '../types/serenity';
 import { Chip, Segmented, Toggle, SectionLabel, cx } from './ui/controls';
 import { HUD, useViewportWidth } from './ui/layout';
+import { SheetGrip, sheetStyle, useSheet } from './ui/MobileSheet';
 
 const TABS: { id: SidebarTab; label: string; icon: ReactNode }[] = [
   { id: 'villas', label: 'Villas', icon: <Home size={15} /> },
@@ -58,6 +59,7 @@ export function ExplorerSidebar() {
   const setSidebarTab = useTourStore((s) => s.setSidebarTab);
   const width = useViewportWidth();
   const narrow = width < HUD.narrowBreakpoint;
+  const sheet = useSheet(`${open}${tab}`);
 
   // Start collapsed on narrow screens.
   useEffect(() => {
@@ -99,8 +101,13 @@ export function ExplorerSidebar() {
     <aside
       aria-label="Explorer"
       className="glass hud-anim-fade pointer-events-auto fixed z-30 flex flex-col overflow-hidden rounded-2xl"
-      style={{ top: HUD.top, bottom: 12, left: 12, ...(narrow ? { right: 12 } : { width: HUD.sidebarWidth }) }}
+      style={narrow ? sheetStyle(sheet.mini) : { top: HUD.top, bottom: 12, left: 12, width: HUD.sidebarWidth }}
     >
+      {narrow && (
+        <SheetGrip title={TABS.find((t) => t.id === tab)?.label ?? 'Explorer'} mini={sheet.mini} onToggle={sheet.toggle} onClose={() => setSidebarOpen(false)} />
+      )}
+      {!(narrow && sheet.mini) && (
+      <>
       <div className="flex items-center gap-1 px-2 pb-2 pt-2">
         <div role="tablist" className="flex flex-1 rounded-xl bg-navy-deep/60 p-0.5">
           {TABS.map((t) => {
@@ -139,6 +146,8 @@ export function ExplorerSidebar() {
         {tab === 'places' && <PlacesTab />}
         {tab === 'layers' && <LayersTab />}
       </div>
+      </>
+      )}
     </aside>
   );
 }

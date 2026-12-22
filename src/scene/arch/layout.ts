@@ -1,5 +1,5 @@
-import type { ClubhouseRecord, RoadRecord, SerenityData, Vec2, VillaRecord } from '../../types/serenity';
-import { distToPolyline, localToWorld, pointInPolygon, polygonCentroid, rectCorners } from '../../lib/geo';
+import type { RoadRecord, SerenityData, Vec2, VillaRecord } from '../../types/serenity';
+import { distToPolyline, pointInPolygon, polygonCentroid, rectCorners } from '../../lib/geo';
 
 /**
  * Shared spatial layout used by several scene layers (parks, water, landscaping) so that
@@ -43,6 +43,8 @@ export interface ParkLayout {
   steppingStones: Vec2[];
   pathways: { pts: Vec2[]; width: number }[];
   sahavasWater: CircleFeature | null;
+  /** amenity codes whose 3D feature was moved to fit inside its park: where it is drawn now */
+  moved: Record<string, Vec2>;
 }
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -78,6 +80,39 @@ function rectsOverlap(a: RectFeature, b: RectFeature, margin = 1): boolean {
   return true;
 }
 
+/**
+ * Moves the stage + amphitheatre group (stage platform at the focus, tiers fanned towards the
+ * amphitheatre) toward the park centroid until all of it lies inside the park with a margin —
+ * its surveyed point sits at the park's edge, so the tiers would otherwise run onto the road.
+ * The margin keeps it clear of the park's perimeter walkway too.
+ */
+function fitAmphitheatre(focus: Vec2, stageSize: Vec2, facing: number, outerR: number, halfArc: number, poly: Vec2[], margin = 3.4): Vec2 {
+  const target = polygonCentroid(poly);
+  const edge = (p: Vec2) => {
+    let d = Infinity;
+    for (let i = 0; i < poly.length; i++) d = Math.min(d, distToPolyline(p, [poly[i], poly[(i + 1) % poly.length]]));
+    return d;
+  };
+  const outline = (c: Vec2): Vec2[] => {
+    const pts: Vec2[] = rectCorners(c, stageSize, 0);
+    for (let k = 0; k <= 16; k++) {
+      const a = facing - halfArc + (2 * halfArc * k) / 16;
+      pts.push([c[0] + Math.cos(a) * outerR, c[1] + Math.sin(a) * outerR]);
+    }
+    return pts;
+  };
+  const fits = (c: Vec2) => outline(c).every((p) => pointInPolygon(p, poly) && edge(p) >= margin);
+  let c: Vec2 = [...focus];
+  for (let i = 0; i < 200 && !fits(c); i++) {
+    const dx = target[0] - c[0];
+    const dz = target[1] - c[1];
+    const L = Math.hypot(dx, dz);
+    if (L < 0.25) break;
+    c = [c[0] + (dx / L) * 0.25, c[1] + (dz / L) * 0.25];
+  }
+  return c;
+}
+
 /** Moves a rect toward the polygon centroid until it fits and doesn't overlap already placed rects. */
 function fitRect(f: RectFeature, poly: Vec2[], placed: RectFeature[]): RectFeature {
   const target = polygonCentroid(poly);
@@ -107,6 +142,7 @@ export function computeParkLayout(data: SerenityData): ParkLayout {
   const am = new Map(data.amenities.map((a) => [a.code, a]));
   const park = new Map(data.parks.map((p) => [p.id, p]));
   const features: RectFeature[] = [];
+  const moved: Record<string, Vec2> = {};
   const pos = (code: string): Vec2 | null => am.get(code)?.positionXZ ?? null;
 
   // ---- Veer Garden courts, fitted inside the triangle ----
@@ -165,11 +201,25 @@ export function computeParkLayout(data: SerenityData): ParkLayout {
   const amph = pos('13');
   if (sah && stage && amph) {
     const facingAngle = Math.atan2(amph[1] - stage[1], amph[0] - stage[0]);
-    amphitheatre = { focus: stage, facingAngle, radii: [5.2, 6.4, 7.6, 8.8, 10.0], halfArc: rad(62) };
-    features.push({ id: 'stage-07', kind: 'stage', center: stage, size: [6, 6], rotationY: 0 });
+    const radii = [5.2, 6.4, 7.6, 8.8, 10.0];
+    const halfArc = rad(62);
+    const stageSize: Vec2 = [6, 6];
+    const focus = fitAmphitheatre(stage, stageSize, facingAngle, radii[radii.length - 1] + 1.15, halfArc, sah.polygonXZ);
+    amphitheatre = { focus, facingAngle, radii, halfArc };
+    features.push({ id: 'stage-07', kind: 'stage', center: focus, size: stageSize, rotationY: 0 });
+    if (focus[0] !== stage[0] || focus[1] !== stage[1]) {
+      moved['07'] = focus;
+      moved['13'] = [amph[0] + focus[0] - stage[0], amph[1] + focus[1] - stage[1]];
+    }
   }
   const cstage = pos('14');
-  if (cstage) features.push({ id: 'covered-stage-14', kind: 'coveredStage', center: cstage, size: [10, 6], rotationY: Math.PI });
+  if (cstage) {
+    const placedSah = features.filter((f) => f.id === 'stage-07');
+    const f = { id: 'covered-stage-14', kind: 'coveredStage' as const, center: cstage, size: [10, 6] as Vec2, rotationY: Math.PI };
+    const fitted = sah ? fitRect(f, sah.polygonXZ, placedSah) : f;
+    features.push(fitted);
+    if (fitted.center[0] !== cstage[0] || fitted.center[1] !== cstage[1]) moved['14'] = fitted.center;
+  }
   const seat08 = pos('08');
   if (seat08) features.push({ id: 'seating-08', kind: 'seating', center: seat08, size: [7, 5], rotationY: 0.4 });
   if (sah) {
@@ -240,7 +290,7 @@ export function computeParkLayout(data: SerenityData): ParkLayout {
     pathways.push({ pts: [...inset, inset[0]], width: 2 });
   }
 
-  return { features, amphitheatre, mounds, steppingStones, pathways, sahavasWater };
+  return { features, amphitheatre, mounds, steppingStones, pathways, sahavasWater, moved };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -255,16 +305,6 @@ export const CLUB_SERENE = {
   pool: { x0: 6.4, x1: 12.6, z0: -12.0, z1: 0.0 },
   waterY: 0.36,
 };
-
-export function clubPoolWorld(club: ClubhouseRecord): Vec2[] {
-  const p = CLUB_SERENE.pool;
-  return ([
-    [p.x0, p.z0],
-    [p.x1, p.z0],
-    [p.x1, p.z1],
-    [p.x0, p.z1],
-  ] as Vec2[]).map((q) => localToWorld(club.positionXZ, club.rotationY, q));
-}
 
 /** Entrance reflection pool (frame: feature wall position/rotation; +Z = signage face). */
 export const FEATURE_WALL = {

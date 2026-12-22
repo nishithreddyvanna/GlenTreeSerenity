@@ -1,8 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { mulberry32 } from '../../lib/geo';
-import { BASIS_PATH, findTexture } from '../../lib/assets';
 
 /** Procedural canvas textures (no external files). Callers own and dispose the returned textures. */
 
@@ -458,74 +455,4 @@ export function makeSignageTexture(): { texture: THREE.CanvasTexture; redraw: ()
     texture.needsUpdate = true;
   };
   return { texture, redraw };
-}
-
-// ---------------------------------------------------------------------------------------------
-// Local drop-in texture overrides (/public/textures/<name>.ktx2|jpg|webp|png)
-// ---------------------------------------------------------------------------------------------
-
-let ktx2: { loader: KTX2Loader; gl: THREE.WebGLRenderer; users: number } | null = null;
-
-/** Shared KTX2 loader (one transcoder worker pool) using the local /basis/ decoder. */
-export function acquireKTX2Loader(gl: THREE.WebGLRenderer): KTX2Loader {
-  if (ktx2 && ktx2.gl === gl) {
-    ktx2.users += 1;
-    return ktx2.loader;
-  }
-  const loader = new KTX2Loader().setTranscoderPath(BASIS_PATH).detectSupport(gl);
-  ktx2 = { loader, gl, users: 1 };
-  return loader;
-}
-
-export function releaseKTX2Loader() {
-  if (!ktx2) return;
-  ktx2.users -= 1;
-  if (ktx2.users <= 0) {
-    ktx2.loader.dispose();
-    ktx2 = null;
-  }
-}
-
-/**
- * Loads /textures/<name>.* if (and only if) it exists in the local asset manifest.
- * Returns null otherwise — no network request is made for missing files.
- */
-export function useTextureOverride(name: string, gl: THREE.WebGLRenderer, srgb = true): THREE.Texture | null {
-  const url = useMemo(() => findTexture(name), [name]);
-  const [tex, setTex] = useState<THREE.Texture | null>(null);
-  useEffect(() => {
-    if (!url) return;
-    let cancelled = false;
-    let loaded: THREE.Texture | null = null;
-    const done = (t: THREE.Texture) => {
-      if (cancelled) {
-        t.dispose();
-        return;
-      }
-      t.wrapS = THREE.RepeatWrapping;
-      t.wrapT = THREE.RepeatWrapping;
-      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = 8;
-      t.needsUpdate = true;
-      loaded = t;
-      setTex(t);
-    };
-    const fail = () => {
-      if (!cancelled) setTex(null);
-    };
-    let usedKtx2 = false;
-    if (url.toLowerCase().endsWith('.ktx2')) {
-      usedKtx2 = true;
-      acquireKTX2Loader(gl).load(url, done, undefined, fail);
-    } else {
-      new THREE.TextureLoader().load(url, done, undefined, fail);
-    }
-    return () => {
-      cancelled = true;
-      loaded?.dispose();
-      setTex(null);
-      if (usedKtx2) releaseKTX2Loader();
-    };
-  }, [url, gl, srgb]);
-  return tex;
 }
